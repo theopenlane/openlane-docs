@@ -18,7 +18,7 @@ import type {
 } from '@docusaurus/plugin-content-docs';
 
 import styles from './styles.module.css';
-import { BoxesIcon, BrickWallShieldIcon, Building2Icon, ChartNetworkIcon, CodeIcon, DatabaseIcon, DatabaseZapIcon, FileIcon, FileJson2Icon, FilePlus2Icon, FilesIcon, FingerprintIcon, FolderGit2, GithubIcon, LibraryIcon, LinkIcon, NetworkIcon, Settings2Icon, ShieldCheckIcon, SlackIcon, TableOfContentsIcon, UsersIcon, WorkflowIcon } from 'lucide-react';
+import { BoxesIcon, BrickWallShieldIcon, Building2Icon, ChartNetworkIcon, CodeIcon, DatabaseIcon, DatabaseZapIcon, FileIcon, FileJson2Icon, FilePlus2Icon, FilesIcon, FingerprintIcon, FolderGit2, GithubIcon, LibraryIcon, LinkIcon, NetworkIcon, Settings2Icon, ShieldCheckIcon, SlackIcon, TableOfContentsIcon, UsersIcon, WorkflowIcon, BotIcon } from 'lucide-react';
 
 
 function useCategoryItemsPluralList() {
@@ -252,6 +252,8 @@ function getIcon(item: PropSidebarItemLink): ReactNode {
                 return <ChartNetworkIcon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
             case "CompanyIcon":
                 return <Building2Icon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
+            case "McpIcon":
+                return <BotIcon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
         }
     }
 
