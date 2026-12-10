@@ -1,0 +1,103 @@
+---
+sidebar_class_name: sidebar-coming-soon
+title: MCP server
+description: Connect an AI assistant such as Claude or Cursor to your Openlane organization so it can answer compliance questions and make changes you confirm
+sidebar_position: 4
+tags:
+  - mcp
+  - ai
+keywords:
+  - mcp server
+  - model context protocol
+  - claude
+  - cursor
+  - ai assistant
+---
+
+import Steps from '@site/src/components/Steps';
+import StatusChip from '@site/src/components/StatusChip';
+import CopyText from '@site/src/components/CopyText';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import McpTools from './_mcp-tools.mdx';
+
+:::info
+The MCP server is in a closed beta. To request access for your organization, contact [support@theopenlane.io](mailto:support@theopenlane.io).
+:::
+
+# MCP server <StatusChip status="coming-soon" />
+
+The Openlane MCP server lets an AI assistant that supports the Model Context Protocol (MCP), such as Claude or Cursor, work with your Openlane organization. Use it when you want to ask about your program in plain language, such as which evidence is due next month or where your SOC 2 gaps are, and get an answer drawn from your own Controls, Evidence, Risks, and Vendors.
+
+## Before you connect
+
+Each person connects their own assistant. The assistant acts as the person who approved it, with the same permissions that person has in the console, so it cannot see or change anything they could not.
+
+## Connect your assistant
+
+The server address is <CopyText value="https://mcp.theopenlane.io/mcp" />. You do not need an API token: the assistant sends you to Openlane to sign in and approve the connection.
+
+<Tabs groupId="mcp-client" queryString>
+<TabItem value="claude" label="Claude">
+
+<Steps>
+
+1. Open **Settings** in Claude and choose **Connectors**.
+1. Select **Add custom connector** and enter `https://mcp.theopenlane.io/mcp` as the URL.
+1. Select **Connect**, sign in to Openlane, and approve the connection.
+
+</Steps>
+
+You should see the Openlane tools in the connector's tool list.
+
+</TabItem>
+<TabItem value="claude-code" label="Claude Code">
+
+<Steps>
+
+1. Add the server:
+
+    ```shell
+    claude mcp add --transport http openlane https://mcp.theopenlane.io/mcp
+    ```
+
+1. Run `/mcp` in Claude Code, select `openlane`, and choose **Authenticate**.
+1. Sign in to Openlane in the browser window that opens, and approve the connection.
+
+</Steps>
+
+</TabItem>
+<TabItem value="other" label="Other assistants">
+
+Add a remote MCP server with the URL `https://mcp.theopenlane.io/mcp`. Cursor, for example, reads `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "openlane": {
+      "url": "https://mcp.theopenlane.io/mcp"
+    }
+  }
+}
+```
+
+The assistant opens a browser window the first time it connects so you can sign in to Openlane and approve the connection.
+
+</TabItem>
+</Tabs>
+
+## What you approve
+
+The approval screen lists what the assistant asks to read and change, such as Controls, Evidence, and Vendors. Clear any item you do not want it to use, and the assistant works without it. Approving never grants more than your own role allows.
+
+A connection stops working when you leave the organization. When you revoke one, the assistant can keep using it for up to 5 minutes before Openlane rejects it.
+
+## Changes you confirm
+
+Every tool that changes data, such as creating evidence or approving a policy, first shows a preview of what it will do and changes nothing. The assistant asks you to confirm, and only then applies the change it previewed. If the data changed in between, the change is refused and the assistant previews it again.
+
+## Tools and prompts
+
+Your assistant chooses the tools on its own based on what you ask. Prompts are guided workflows you start yourself, such as a gap analysis or uploading evidence for a Control. Claude lists them under the **+** menu, and Claude Code lists them as slash commands.
+
+<McpTools />
