@@ -1,0 +1,70 @@
+---
+title: Tools
+description: The tools the Openlane MCP server gives your assistant, for answering questions and making changes you confirm
+sidebar_position: 3
+tags:
+  - mcp
+  - ai
+keywords:
+  - mcp tools
+  - openlane mcp tools
+---
+
+import McpTools from './_mcp-tools.mdx';
+import McpChat, {McpChatGrid} from '@site/src/components/McpChat';
+
+# Tools
+
+Your assistant chooses these tools on its own based on what you ask, so you do not call them by name. To answer "which evidence is due next month?", for example, the assistant picks the evidence renewals tool.
+
+:::note
+
+The MCP server cannot delete records. Update tools can change field values, remove a link between two records, or clear an owner, and each change shows a preview you confirm first.
+
+:::
+
+<McpTools />
+
+## Example conversations
+
+A question gets an answer straight away. A change shows a preview first and happens only after you confirm it.
+
+<McpChatGrid>
+
+<McpChat
+  label="Example vendor conversation: listing overdue vendor reviews, then scoring a vendor from its SOC 2 report after confirming"
+  title="Vendors"
+  turns={[
+    {you: 'Which vendor reviews are overdue?', tool: 'Vendors overdue for review', reply: <>Three vendors are past their review date. <strong>Acme</strong> (Critical tier) is 40 days overdue and owned by Sam.</>},
+    {you: 'Score Acme from their SOC 2 report', tool: 'Score vendor', preview: ['Answer 31 scoring questions from the report', 'Set SOC 2 report date: Oct 31', 'Record vendor review with 2 exceptions'], reply: <>Acme scored <strong>6, Medium</strong>, and I recorded a vendor review with the two exceptions the report lists.</>},
+  ]}
+/>
+
+<McpChat
+  label="Example compliance conversation: finding SOC 2 Security gaps, then uploading evidence for a control after confirming"
+  title="Compliance"
+  turns={[
+    {you: 'Where are my SOC 2 Security gaps?', tool: 'Gap report', reply: <>Seven framework controls have gaps. <strong>CC6.1</strong> has no approved evidence and <strong>CC7.2</strong> has no owner.</>},
+    {you: 'Upload this access review as evidence for CC6.2', tool: 'Create evidence', preview: ['Create evidence: Q4 access review', 'Attach access-review-q4.pdf', 'Link to control CC6.2'], reply: <>Created <strong>Q4 access review</strong> with the file attached and linked it to CC6.2.</>},
+  ]}
+/>
+
+<McpChat
+  label="Example vulnerability conversation: listing vulnerabilities near their SLA, then creating a task to fix one after confirming"
+  title="Vulnerabilities"
+  turns={[
+    {you: 'Which vulnerabilities are close to their SLA?', tool: 'Vulnerabilities nearing SLA', reply: <>Two are past due. The oldest, a critical finding on the <strong>payments API</strong>, is 3 days past its SLA.</>},
+    {you: 'Create a task for Priya to patch the payments API by Friday', tool: 'Create task', preview: ['Create task: Patch payments API', 'Assign to Priya', 'Due Friday'], reply: <>Created <strong>Patch payments API</strong>, assigned to Priya and due Friday.</>},
+  ]}
+/>
+
+<McpChat
+  label="Example policy conversation: listing policies waiting on your approval, then approving one after confirming"
+  title="Policies"
+  turns={[
+    {you: 'Which policies are waiting on my approval?', tool: 'Policies awaiting my approval', reply: <>Two: the <strong>Acceptable Use Policy</strong> and the <strong>Incident Response Policy</strong>.</>},
+    {you: 'Approve the acceptable use policy', tool: 'Approve documents', preview: ['Acceptable Use Policy: Draft → Approved'], reply: <>The <strong>Acceptable Use Policy</strong> is approved.</>},
+  ]}
+/>
+
+</McpChatGrid>

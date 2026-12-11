@@ -1,7 +1,8 @@
 import React from 'react';
-import {BookOpenIcon, RocketIcon, TerminalIcon} from '@theopenlane/animated-icons';
-import Icon from './Icon';
+import { BookOpenIcon, RocketIcon, TerminalIcon } from '@theopenlane/animated-icons';
 import CardArt from './CardArt';
+import QuickLinks, { type QuickLink } from '../QuickLinks';
+import AreaCards, { type AreaCard } from '../AreaCards';
 import '../../css/homepage.css';
 
 /* ------------------------------------------------------------------
@@ -12,13 +13,6 @@ const HERO = {
   title: 'Openlane Documentation',
   subtitle:
     'Frameworks, controls, and evidence in one platform. Automate the repetitive work, drop the spreadsheets, and run SOC 2 through ISO 27001 with the same set of objects.',
-};
-
-type QuickLink = {
-  icon: typeof BookOpenIcon;
-  title: string;
-  description: string;
-  href: string;
 };
 
 const QUICK_LINKS: QuickLink[] = [
@@ -36,26 +30,13 @@ const QUICK_LINKS: QuickLink[] = [
   },
   {
     icon: TerminalIcon,
-    title: 'API & CLI',
-    description: 'GraphQL schema, auth, examples',
-    href: '/docs/api/graph-api',
+    title: 'API, CLI & MCP',
+    description: 'GraphQL schema, using the CLI, and the MCP server',
+    href: '/docs/api',
   },
 ];
 
-type AreaLink = {
-  label: string;
-  href: string;
-};
-
-type Area = {
-  key: string;
-  href: string;
-  title: string;
-  description: string;
-  links: AreaLink[];
-};
-
-const AREAS: Area[] = [
+const AREAS: Omit<AreaCard, 'art'>[] = [
   {
     key: 'grc-fundamentals',
     href: '/docs/platform/grc-fundamentals/overview',
@@ -151,59 +132,26 @@ export default function HomepageFeatures() {
   return (
     <section className="dlSection">
 
-      <div style={{display: 'flex', flexDirection: 'column', gap: '14px'}}>
-        <span style={{fontFamily: '\'Outfit\', sans-serif', fontSize: '44px', fontWeight: '600', letterSpacing: '-0.03em', lineHeight: '1.05', color: 'var(--dl-fg)'}}>{HERO.title}</span>
-        <span style={{fontSize: '17.5px', lineHeight: '1.55', color: 'var(--dl-fg2)', textWrap: 'pretty'}}>{HERO.subtitle}</span>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <span style={{ fontFamily: '\'Outfit\', sans-serif', fontSize: '44px', fontWeight: '600', letterSpacing: '-0.03em', lineHeight: '1.05', color: 'var(--dl-fg)' }}>{HERO.title}</span>
+        <span style={{ fontSize: '17.5px', lineHeight: '1.55', color: 'var(--dl-fg2)', textWrap: 'pretty' }}>{HERO.subtitle}</span>
       </div>
 
-      <div style={{display: 'flex', flexDirection: 'column', gap: '14px'}}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <span style={labelStyle}>Start here</span>
-        <div data-dl-grid="quick" style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px'}}>
-          {QUICK_LINKS.map((q) => (
-            <a key={q.title} href={q.href} className="dlQuick" style={{color: 'inherit', textDecoration: 'none'}}>
-              <span style={{width: '34px', height: '34px', borderRadius: '9px', background: 'var(--dl-accent-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>
-                <q.icon size={17} trigger="a" className="dlQuickIcon" />
-              </span>
-              <span style={{flex: '1', minWidth: '0'}}>
-                <span style={{display: 'block', fontFamily: '\'Outfit\', sans-serif', fontSize: '15.5px', fontWeight: '600', color: 'var(--dl-fg)'}}>{q.title}</span>
-                <span style={{display: 'block', fontSize: '13.5px', color: 'var(--dl-fg2)'}}>{q.description}</span>
-              </span>
-              <Icon n="arrow-right" style={{color: 'var(--dl-accent)'}} />
-            </a>
-          ))}
-        </div>
+        <QuickLinks links={QUICK_LINKS} />
       </div>
 
-      <div style={{display: 'flex', flexDirection: 'column', gap: '18px'}}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
         <span style={labelStyle}>Explore by area</span>
 
-        <div data-dl-grid="areas" style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px'}}>
-          {AREAS.map((area) => (
-            <div key={area.key} className="dlCard">
-              <a href={area.href} className="dlCardMain">
-                <CardArt area={area.key} />
-                <span style={{display: 'flex', flexDirection: 'column', gap: '9px', padding: '20px 22px 0'}}>
-                  <span style={{fontFamily: '\'Outfit\', sans-serif', fontSize: '18px', fontWeight: '600', color: 'var(--dl-fg)'}}>{area.title}</span>
-                  <span style={{fontSize: '14.5px', lineHeight: '1.5', color: 'var(--dl-fg2)', textWrap: 'pretty'}}>{area.description}</span>
-                </span>
-              </a>
-              <span style={{display: 'flex', flexDirection: 'column', gap: '6px', marginTop: 'auto', padding: '12px 22px 22px'}}>
-                {area.links.map((link) => (
-                  <a key={link.label} href={link.href} className="dlLink">
-                    <Icon n="chevron-right" style={{color: 'currentColor', width: '14px', height: '14px'}} />
-                    {link.label}
-                  </a>
-                ))}
-              </span>
-            </div>
-          ))}
-        </div>
+        <AreaCards cards={AREAS.map((area) => ({ ...area, art: <CardArt area={area.key} /> }))} />
       </div>
 
-      <div style={{display: 'flex', justifyContent: 'center', paddingBottom: '22px'}}>
+      <div style={{ display: 'flex', justifyContent: 'center', paddingBottom: '22px' }}>
         <a href={OSS_LINE.href} className="dlOss">
           {OSS_LINE.text}
-          <span style={{color: 'var(--dl-accent)'}}>→</span>
+          <span style={{ color: 'var(--dl-accent)' }}>→</span>
         </a>
       </div>
 

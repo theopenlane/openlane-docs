@@ -18,7 +18,8 @@ import type {
 } from '@docusaurus/plugin-content-docs';
 
 import styles from './styles.module.css';
-import { BoxesIcon, BrickWallShieldIcon, Building2Icon, ChartNetworkIcon, CodeIcon, DatabaseIcon, DatabaseZapIcon, FileIcon, FileJson2Icon, FilePlus2Icon, FilesIcon, FingerprintIcon, FolderGit2, GithubIcon, LibraryIcon, LinkIcon, NetworkIcon, Settings2Icon, ShieldCheckIcon, SlackIcon, TableOfContentsIcon, UsersIcon, WorkflowIcon, BotIcon } from 'lucide-react';
+import { BoxesIcon, BrickWallShieldIcon, Building2Icon, ChartNetworkIcon, CodeIcon, DatabaseIcon, DatabaseZapIcon, FileIcon, FileJson2Icon, FilePlus2Icon, FilesIcon, FingerprintIcon, FolderGit2, GithubIcon, LibraryIcon, LinkIcon, NetworkIcon, Settings2Icon, ShieldCheckIcon, SlackIcon, TableOfContentsIcon, UsersIcon, WorkflowIcon } from 'lucide-react';
+import { McpIcon, PlugZapIcon } from '@theopenlane/animated-icons';
 
 
 function useCategoryItemsPluralList() {
@@ -253,7 +254,9 @@ function getIcon(item: PropSidebarItemLink): ReactNode {
             case "CompanyIcon":
                 return <Building2Icon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
             case "McpIcon":
-                return <BotIcon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
+                return <McpIcon size={28} trigger="a" style={{ display: 'inline-flex', verticalAlign: 'middle', color: 'var(--ifm-color-primary-dark)' }} />;
+            case "PlugZapIcon":
+                return <PlugZapIcon size={28} trigger="a" style={{ display: 'inline-flex', verticalAlign: 'middle', color: 'var(--ifm-color-primary-dark)' }} />;
         }
     }
 

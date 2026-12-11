@@ -13,7 +13,7 @@
     "@mermaid-js/layout-elk": "^1.0.0",
     "@scalar/api-reference": "^1.64.0",
     "@scalar/docusaurus": "^0.8.33",
-    "@theopenlane/animated-icons": "^0.2.2",
+    "@theopenlane/animated-icons": "^0.3.0",
     "@theopenlane/react-animations": "^0.1.0",
     "bufferutil": "4.2.0",
     "clsx": "^2.0.0",

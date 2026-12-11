@@ -197,6 +197,7 @@ const config: Config = {
             label: 'API Specifications',
             position: 'left',
             items: [
+              { label: 'Overview', to: '/docs/api' },
               { label: 'GraphQL', to: '/docs/api/graph-api', activeBasePath: '/docs/api/graph-api' },
               { label: 'OpenAPI Spec', to: '/api-reference' },
               { label: 'GraphQL Explorer', to: '/graphql' },
@@ -239,6 +240,8 @@ const config: Config = {
           { from: "/docs/platform/standards/soc2/framework-subject-matter", to: "/docs/platform/standards/soc2/overview" },
           { from: "/docs/platform/standards/soc2/requireddocumentation", to: "/docs/platform/standards/soc2/example-evidence" },
           { from: "/docs/platform/standards/soc2/security-management-procedures", to: "/docs/platform/standards/soc2/overview" },
+          // MCP server page moved into the API section
+          { from: ["/docs/platform/automation/mcp-server", "/docs/developers/getting-started/mcp-server"], to: "/docs/api/mcp-server" },
           // vendor pages nested under registry/vendors
           { from: "/docs/platform/registry/entities", to: "/docs/platform/registry/vendors/overview" },
           { from: "/docs/platform/registry/vendor-scoring", to: "/docs/platform/registry/vendors/scoring" },

@@ -1,0 +1,73 @@
+---
+title: Connect your assistant
+description: Add the Openlane MCP server to Claude, Claude Code, Cursor, or another assistant and approve the connection
+sidebar_position: 2
+tags:
+  - mcp
+  - ai
+keywords:
+  - mcp server
+  - connect claude
+  - claude code mcp
+  - cursor mcp
+---
+
+import Steps from '@site/src/components/Steps';
+import CopyText from '@site/src/components/CopyText';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Connect your assistant
+
+The server address is <CopyText value="https://mcp.theopenlane.io/mcp" />. When you add it, the assistant sends you to Openlane to sign in and approve the connection.
+
+<Tabs groupId="mcp-client" queryString>
+<TabItem value="claude" label="Claude">
+
+<Steps>
+
+1. Open **Settings** in Claude and choose **Connectors**.
+1. Select **Add custom connector** and enter `https://mcp.theopenlane.io/mcp` as the URL.
+1. Select **Connect**, sign in to Openlane, and approve the connection.
+
+</Steps>
+
+You should see the Openlane tools in the connector's tool list.
+
+</TabItem>
+<TabItem value="claude-code" label="Claude Code">
+
+<Steps>
+
+1. Add the server:
+
+    ```shell
+    claude mcp add --transport http openlane https://mcp.theopenlane.io/mcp
+    ```
+
+1. Run `/mcp` in Claude Code, select `openlane`, and choose **Authenticate**.
+1. Sign in to Openlane in the browser window that opens, and approve the connection.
+
+</Steps>
+
+</TabItem>
+<TabItem value="other" label="Other assistants">
+
+Add a remote MCP server with the URL `https://mcp.theopenlane.io/mcp`. Cursor, for example, reads `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "openlane": {
+      "url": "https://mcp.theopenlane.io/mcp"
+    }
+  }
+}
+```
+
+The assistant opens a browser window the first time it connects so you can sign in to Openlane and approve the connection.
+
+</TabItem>
+</Tabs>
+
+For what the approval screen asks and how to revoke a connection, see [What you approve](./index.mdx#what-you-approve).

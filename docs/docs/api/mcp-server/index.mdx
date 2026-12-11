@@ -1,0 +1,57 @@
+---
+sidebar_class_name: sidebar-coming-soon
+sidebar_label: Overview
+title: MCP server
+description: Connect an AI assistant such as Claude or Cursor to your Openlane organization so it can answer compliance questions and make changes you confirm
+sidebar_position: 1
+sidebar_custom_props:
+  icon: McpIcon
+tags:
+  - mcp
+  - ai
+keywords:
+  - mcp server
+  - model context protocol
+  - claude
+  - cursor
+  - ai assistant
+---
+
+import StatusChip from '@site/src/components/StatusChip';
+import McpConnectAnimation from '@site/src/components/McpConnectAnimation';
+import BetaCallout from '@site/src/components/BetaCallout';
+import {McpIcon} from '@theopenlane/animated-icons';
+
+# MCP server <StatusChip status="coming-soon" />
+
+The Openlane MCP server lets an AI assistant that supports the Model Context Protocol (MCP), such as Claude or Cursor, work with your Openlane organization. Ask about your program in plain language, such as which evidence is due next month, and get answers drawn from your organization's own records.
+
+<BetaCallout
+  title="Bring your compliance program into your assistant"
+  icon={<McpIcon size={26} />}
+  email="support@theopenlane.io"
+  subject="MCP server closed beta access"
+  secondary={{label: 'Connect Your Assistant', to: '/docs/api/mcp-server/connect'}}
+>
+  The MCP server is open to a small group of organizations during the closed beta. Request access and tell us which assistant your team uses, such as Claude or Cursor.
+</BetaCallout>
+
+## Before you connect
+
+Each person connects their own assistant. The assistant acts as the person who approved it, with the same permissions that person has in the console, so it cannot see or change anything they could not. To add the server to your assistant, see [Connect your assistant](./connect.mdx).
+
+<McpConnectAnimation />
+
+## What you approve
+
+The approval screen lists what the assistant asks to read and change, such as Controls, Evidence, and Vendors. Clear any item you do not want it to use, and the assistant works without it. Approving never grants more than your own role allows.
+
+A connection stops working when you leave the organization. When you revoke one, the assistant can keep using it for up to 5 minutes before Openlane rejects it.
+
+## Changes you confirm
+
+Every tool that changes data, such as creating evidence or approving a policy, first shows a preview of what it will do and changes nothing. The assistant asks you to confirm, and only then applies the change it previewed. If the data changed in between, the change is refused and the assistant previews it again.
+
+## Tools and prompts
+
+Your assistant chooses [tools](./tools.mdx) on its own based on what you ask. [Prompts](./prompts.mdx) are guided workflows you start yourself, such as a gap analysis or uploading evidence for a Control.

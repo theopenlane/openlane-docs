@@ -1,0 +1,93 @@
+.terminal {
+  --term-slash: #5a5fd6;
+
+  margin: 0.75rem 0 1.5rem;
+}
+
+:global(html[data-theme='dark']) .terminal {
+  --term-slash: #b1b9f9;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5ch;
+  padding: 0.375rem 0;
+  border-top: 1px solid var(--term-dim);
+  border-bottom: 1px solid var(--term-dim);
+  overflow-wrap: anywhere;
+}
+
+.chevron {
+  margin-right: 0.5ch;
+  color: var(--term-text);
+  user-select: none;
+}
+
+.slash {
+  color: var(--term-slash);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--term-dim);
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+  gap: 0.125rem 1.25rem;
+  padding-left: 0.5rem;
+}
+
+.input {
+  display: contents;
+}
+
+.inputName {
+  color: var(--term-text);
+}
+
+.dim {
+  color: var(--term-dim);
+}
+
+.copy {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--term-dim);
+  cursor: pointer;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  background: var(--term-border);
+  color: var(--term-text);
+}
+
+@media (max-width: 640px) {
+  .inputs {
+    grid-template-columns: max-content 1fr;
+  }
+
+  .inputs .dim:last-child {
+    grid-column: 1 / -1;
+    padding-bottom: 0.25rem;
+  }
+}

@@ -1,0 +1,290 @@
+.root {
+  margin: 1.5rem 0 2rem;
+}
+
+.replay {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--term-dim);
+  cursor: pointer;
+}
+
+.replay:hover {
+  background: var(--term-border);
+  color: var(--term-text);
+}
+
+/* Connection diagram */
+.diagram {
+  display: grid;
+  grid-template-columns: auto minmax(4rem, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px dashed var(--term-border);
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--term-border);
+  border-radius: 8px;
+  background: var(--term-panel);
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.node strong {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.node small {
+  display: block;
+  color: var(--term-dim);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.nodeGlyph {
+  color: var(--term-claude);
+  font-size: 1rem;
+}
+
+.serverNode .nodeGlyph {
+  color: var(--term-accent);
+}
+
+.wire {
+  position: relative;
+  height: 2.25rem;
+}
+
+.track {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 0;
+  border-top: 2px dashed var(--term-idle);
+  transition: border-color 300ms ease;
+}
+
+.packet {
+  position: absolute;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--term-accent);
+  box-shadow: 0 0 10px var(--term-accent);
+  opacity: 0;
+}
+
+.status {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--term-bg);
+  color: var(--term-dim);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Signing in: amber, slow pulse in both directions */
+.auth .track {
+  border-top-color: var(--term-warn);
+  border-top-style: dashed;
+}
+
+.auth .status {
+  color: var(--term-warn);
+}
+
+.auth .packetOut {
+  background: var(--term-warn);
+  box-shadow: 0 0 10px var(--term-warn);
+  animation: travelOut 1.4s ease-in-out infinite;
+}
+
+/* Connected: solid teal line */
+.connected .track,
+.call .track {
+  border-top-style: solid;
+  border-top-color: var(--term-accent);
+}
+
+.connected .status,
+.call .status {
+  color: var(--term-accent);
+}
+
+.connected .node,
+.call .node {
+  border-color: var(--term-accent-ring);
+  box-shadow: 0 0 0 3px var(--term-accent-soft);
+}
+
+/* Calling a tool: request goes out, response comes back */
+.call .packetOut {
+  animation: travelOut 0.8s ease-in infinite;
+}
+
+.call .packetIn {
+  animation: travelBack 0.8s ease-out 0.4s infinite;
+}
+
+@keyframes travelOut {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes travelBack {
+  0% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 0;
+    opacity: 0;
+  }
+}
+
+/* Terminal transcript */
+.body {
+  height: 17.5rem;
+  overflow: hidden;
+  padding: 0.875rem 1.125rem 1rem;
+}
+
+.line {
+  min-height: 1.3em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: lineIn 160ms ease-out;
+}
+
+.gap {
+  height: 0.6rem;
+}
+
+.shell {
+  color: var(--term-accent);
+  user-select: none;
+}
+
+.promptLine {
+  margin: 0.15rem 0;
+  padding: 0.15rem 0.5rem;
+  border-left: 2px solid var(--term-claude);
+  background: var(--term-prompt-bg);
+}
+
+.chevron {
+  color: var(--term-claude);
+}
+
+.ok {
+  color: var(--term-accent);
+}
+
+.dim {
+  color: var(--term-dim);
+}
+
+.tool {
+  color: var(--term-tool);
+}
+
+.toolDot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.15rem;
+  border-radius: 50%;
+  background: var(--term-tool);
+  vertical-align: 0.05em;
+  animation: blink 0.9s ease-in-out infinite;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  background: var(--term-text);
+  vertical-align: -0.15em;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+.caption {
+  margin-top: 0.5rem;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .diagram {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .node small {
+    display: none;
+  }
+
+  .body {
+    height: 20rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .packet,
+  .toolDot,
+  .caret {
+    animation: none;
+  }
+}
