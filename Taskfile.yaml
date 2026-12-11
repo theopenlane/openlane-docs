@@ -60,6 +60,81 @@ tasks:
     cmds:
       - bun dev
 
+  corpus-tidy:
+    dir: tools/corpus
+    desc: tidy the corpus tool go modules
+    cmd: go mod tidy
+
+  corpus-vet:
+    dir: tools/corpus
+    desc: vet the corpus tool
+    cmd: go vet ./...
+
+  corpus-build:
+    dir: tools/corpus
+    desc: build the corpus tool binary to the repo root
+    sources:
+      - "*.go"
+      - go.mod
+      - go.sum
+    generates:
+      - "{{.ROOT_DIR}}/corpus"
+    cmds:
+      - task: corpus-tidy
+      - go build -o {{.ROOT_DIR}}/corpus .
+      - task: corpus-vet
+
+  corpus-extract:
+    desc: extract the built docs site into corpus_out
+    deps: [corpus-build]
+    cmd: ./corpus extract --build docs/build --out corpus_out
+
+  corpus-upload:
+    desc: upload corpus_out to gs://CORPUS_BUCKET/openlane-docs/TAG/
+    deps: [corpus-build]
+    requires:
+      vars: [TAG, CORPUS_BUCKET]
+    cmd: ./corpus upload --source corpus_out --bucket {{.CORPUS_BUCKET}} --prefix openlane-docs/{{.TAG}} {{.CLI_ARGS}}
+
+  corpus-ingest:
+    desc: create the openlane-docs-TAG corpus from the uploaded files and print its ID
+    deps: [corpus-build]
+    requires:
+      vars: [TAG, CORPUS_BUCKET]
+    cmd: ./corpus ingest --gcs-uri gs://{{.CORPUS_BUCKET}}/openlane-docs/{{.TAG}}/ --display-name openlane-docs-{{.TAG}} {{.CLI_ARGS}}
+
+  corpus-verify:
+    desc: check a corpus has files and answers a test query
+    deps: [corpus-build]
+    requires:
+      vars: [CORPUS]
+    cmd: ./corpus verify --corpus {{.CORPUS}} {{.CLI_ARGS}}
+
+  corpus-publish:
+    desc: build the docs, then extract, upload, ingest, and verify the openlane-docs-TAG corpus
+    requires:
+      vars: [TAG]
+    cmds:
+      - task: build
+      - task: corpus-extract
+      - task: corpus-upload
+        vars:
+          TAG: "{{.TAG}}"
+      - |
+        id="$(task corpus-ingest TAG={{.TAG}})"
+        echo "corpus ID: $id"
+        task corpus-verify CORPUS="$id"
+
+  corpus-prune:
+    desc: delete all but the newest release corpora, pass -- --dry-run to preview
+    deps: [corpus-build]
+    cmd: ./corpus prune {{.CLI_ARGS}}
+
+  corpus-prune-local:
+    desc: delete every local test corpus (openlane-docs-test*), pass -- --dry-run to preview
+    deps: [corpus-build]
+    cmd: ./corpus prune --prefix openlane-docs-test --keep 0 {{.CLI_ARGS}}
+
   precommit-full:
     desc: Lint the project against all files
     aliases: [precommit]
