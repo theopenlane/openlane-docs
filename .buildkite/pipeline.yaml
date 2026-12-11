@@ -19,7 +19,6 @@ steps:
       location: "NYC"
     plugins:
       - gcp-workload-identity-federation#v1.6.0:
-          # values come from secrets, envsubst renders them at runtime so they stay out of this public repo
           audience: "$$GCP_WIF_AUDIENCE"
           service-account: "$$GCP_WIF_SERVICE_ACCOUNT"
           render-command: envsubst
