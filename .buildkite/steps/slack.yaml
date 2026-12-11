@@ -1,0 +1,21 @@
+steps:
+  - label: ":slack: docs corpus ready"
+    key: "corpus_notify"
+    command: echo 'Docs corpus for [tag] is [corpusID]'
+    notify:
+      - slack:
+          channels:
+            - "#buildkite-notifications"
+          message: |
+            :books: New docs RAG corpus for openlane-docs [tag] is built and verified
+            *Corpus ID:* `[corpusID]`
+            *Corpus name:* openlane-docs-[tag]
+            *Commit:* ${BUILDKITE_COMMIT}
+            *Build:* ${BUILDKITE_BUILD_URL}
+
+            *To make it live in the console:*
+            1. In Vercel, set `GOOGLE_DOCS_RAG_CORPUS_ID` to `[corpusID]`
+            2. Redeploy the console and check the in-context docs answer
+            3. Run `task corpus-prune` from openlane-docs to delete old release corpora
+
+            The console keeps using the previous corpus until step 1 is done. To roll back, set the previous ID.
