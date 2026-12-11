@@ -1,0 +1,60 @@
+---
+title: Connected Apps (OAuth)
+description: Approve, review, and revoke applications that connect to Openlane through OAuth
+sidebar_position: 3
+sidebar_custom_props:
+  icon: PlugZapIcon
+keywords:
+  - OAuth
+  - connected apps
+  - authorization code
+  - MCP server
+  - app access
+  - revoke access
+tags:
+  - authentication
+  - oauth
+---
+
+import Steps from '@site/src/components/Steps';
+
+# Connected Apps (OAuth)
+
+A connected app reaches Openlane through OAuth: you sign in to Openlane, review what the app asks for, and approve it. The app never sees your password, and you can revoke it at any time. The [MCP server](/docs/api/mcp-server) connects this way.
+
+## Connecting an app
+
+<Steps>
+
+1. Start the connection from the app. It sends you to Openlane to sign in.
+1. Review the app's name and the access it requests.
+1. Choose the access level and approve the connection.
+
+</Steps>
+
+The app then appears under **Developers** > [**Connected Apps**](https://console.theopenlane.io/developers/connected-apps).
+
+## Types of connection
+
+| Type | Acts as | Access |
+|---|---|---|
+| **Personal** | You | **Read** or **Read & write**. The app never exceeds your own role, so it loses access to anything you lose access to |
+| **Organization** | Your organization | `object:action` scopes, the same as [API tokens](./programmatic.mdx#scopes). Only members who can create API tokens can approve one |
+
+## Reviewing connected apps
+
+The Connected Apps list shows each app with its type, access level, scopes, status, and when it was last used. An app you have not used in a while is a good candidate to revoke.
+
+If your organization enforces SSO, authorize a personal connection for SSO before it can reach the organization: open the actions menu on its row and select **Authorize for SSO**.
+
+## Revoking an app
+
+<Steps>
+
+1. Go to **Developers** > [**Connected Apps**](https://console.theopenlane.io/developers/connected-apps).
+1. Open the actions menu on the app's row.
+1. Select **Revoke**, then confirm.
+
+</Steps>
+
+The app's tokens stop working and its status changes to **Revoked**. To remove the app from the list as well, select **Delete**.

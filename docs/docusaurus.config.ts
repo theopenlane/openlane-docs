@@ -197,6 +197,7 @@ const config: Config = {
             label: 'API Specifications',
             position: 'left',
             items: [
+              { label: 'Overview', to: '/docs/api' },
               { label: 'GraphQL', to: '/docs/api/graph-api', activeBasePath: '/docs/api/graph-api' },
               { label: 'OpenAPI Spec', to: '/api-reference' },
               { label: 'GraphQL Explorer', to: '/graphql' },
@@ -239,6 +240,8 @@ const config: Config = {
           { from: "/docs/platform/standards/soc2/framework-subject-matter", to: "/docs/platform/standards/soc2/overview" },
           { from: "/docs/platform/standards/soc2/requireddocumentation", to: "/docs/platform/standards/soc2/example-evidence" },
           { from: "/docs/platform/standards/soc2/security-management-procedures", to: "/docs/platform/standards/soc2/overview" },
+          // MCP server page moved into the API section
+          { from: ["/docs/platform/automation/mcp-server", "/docs/developers/getting-started/mcp-server"], to: "/docs/api/mcp-server" },
           // vendor pages nested under registry/vendors
           { from: "/docs/platform/registry/entities", to: "/docs/platform/registry/vendors/overview" },
           { from: "/docs/platform/registry/vendor-scoring", to: "/docs/platform/registry/vendors/scoring" },
@@ -257,7 +260,6 @@ const config: Config = {
           { from: ["/docs/api/rest-api/start-impersonation", "/docs/api/rest-api/tfa-validation", "/docs/api/rest-api/trust-center-anonymous-jwt", "/docs/api/rest-api/web-authn-well-known", "/docs/api/rest-api/webauthn-authentication", "/docs/api/rest-api/webauthn-authentication-verification", "/docs/api/rest-api/webauthn-registration", "/docs/api/rest-api/webauthn-registration-verification"], to: "/api-reference" },
           { from: ["/docs/api/rest-api/webfinger"], to: "/api-reference" },
           // generated per-endpoint pages replaced by the Scalar reference at /api-reference
-          { from: "/docs/api", to: "/api-reference" },
           { from: ["/docs/api/rest-api/account-access", "/docs/api/rest-api/account-features", "/docs/api/rest-api/account-features-by-id", "/docs/api/rest-api/account-roles", "/docs/api/rest-api/account-roles-me", "/docs/api/rest-api/account-roles-organization", "/docs/api/rest-api/account-roles-organization-by-id", "/docs/api/rest-api/api-docs"], to: "/api-reference" },
           { from: ["/docs/api/rest-api/assign-organization-roles", "/docs/api/rest-api/configure-integration-provider", "/docs/api/rest-api/create-group", "/docs/api/rest-api/create-user", "/docs/api/rest-api/delete-group", "/docs/api/rest-api/delete-organization-roles", "/docs/api/rest-api/delete-user", "/docs/api/rest-api/disconnect-integration"], to: "/api-reference" },
           { from: ["/docs/api/rest-api/forgot-password", "/docs/api/rest-api/get-group-by-id", "/docs/api/rest-api/get-questionnaire", "/docs/api/rest-api/get-resource-type-by-name", "/docs/api/rest-api/get-resource-types", "/docs/api/rest-api/get-schema-by-uri", "/docs/api/rest-api/get-schemas", "/docs/api/rest-api/get-service-provider-config"], to: "/api-reference" },

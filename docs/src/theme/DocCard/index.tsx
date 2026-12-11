@@ -19,6 +19,7 @@ import type {
 
 import styles from './styles.module.css';
 import { BoxesIcon, BrickWallShieldIcon, Building2Icon, ChartNetworkIcon, CodeIcon, DatabaseIcon, DatabaseZapIcon, FileIcon, FileJson2Icon, FilePlus2Icon, FilesIcon, FingerprintIcon, FolderGit2, GithubIcon, LibraryIcon, LinkIcon, NetworkIcon, Settings2Icon, ShieldCheckIcon, SlackIcon, TableOfContentsIcon, UsersIcon, WorkflowIcon } from 'lucide-react';
+import { McpIcon, PlugZapIcon } from '@theopenlane/animated-icons';
 
 
 function useCategoryItemsPluralList() {
@@ -252,6 +253,10 @@ function getIcon(item: PropSidebarItemLink): ReactNode {
                 return <ChartNetworkIcon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
             case "CompanyIcon":
                 return <Building2Icon size={28} style={{ color: 'var(--ifm-color-primary-dark)' }} />;
+            case "McpIcon":
+                return <McpIcon size={28} trigger="a" style={{ display: 'inline-flex', verticalAlign: 'middle', color: 'var(--ifm-color-primary-dark)' }} />;
+            case "PlugZapIcon":
+                return <PlugZapIcon size={28} trigger="a" style={{ display: 'inline-flex', verticalAlign: 'middle', color: 'var(--ifm-color-primary-dark)' }} />;
         }
     }
 

@@ -1,0 +1,84 @@
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.turn + .turn {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.you {
+  align-self: flex-start;
+  max-width: 80%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px 12px 12px 2px;
+  background: var(--ifm-color-emphasis-200);
+  font-weight: 500;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.6875rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.confirmHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.previewList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--ifm-color-emphasis-300);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--ifm-font-color-base);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.confirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  align-self: flex-end;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 1.5rem 0;
+}
+
+.grid .chat > figure {
+  margin: 0;
+}
+
+.chat > figure > div {
+  background: var(--ifm-card-background-color);
+}
+
+.reply {
+  max-width: 90%;
+  line-height: 1.5;
+}

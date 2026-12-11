@@ -11,7 +11,8 @@ type Props = {
 
 const COPIED_RESET_MS = 2000;
 
-export default function CopyText({value, children, label}: Props): ReactNode {
+// Copy button for a value, with a screen reader status when it copies
+export function CopyButton({value, label, className}: {value: string; label?: string; className?: string}): ReactNode {
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -31,14 +32,22 @@ export default function CopyText({value, children, label}: Props): ReactNode {
   const buttonLabel = copied ? 'Copied' : (label ?? `Copy ${value}`);
 
   return (
-    <span className={styles.wrapper}>
-      <code className={styles.code}>{children ?? value}</code>
-      <button type="button" className={styles.button} onClick={handleCopy} aria-label={buttonLabel} title={buttonLabel}>
+    <>
+      <button type="button" className={className ?? styles.button} onClick={handleCopy} aria-label={buttonLabel} title={buttonLabel}>
         {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
       </button>
       <span className={styles.status} role="status" aria-live="polite">
         {copied ? 'Copied to clipboard' : ''}
       </span>
+    </>
+  );
+}
+
+export default function CopyText({value, children, label}: Props): ReactNode {
+  return (
+    <span className={styles.wrapper}>
+      <code className={styles.code}>{children ?? value}</code>
+      <CopyButton value={value} label={label} />
     </span>
   );
 }
