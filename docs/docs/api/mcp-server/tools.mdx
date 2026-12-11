@@ -36,7 +36,7 @@ A question gets an answer straight away. A change shows a preview first and happ
   title="Vendors"
   turns={[
     {you: 'Which vendor reviews are overdue?', tool: 'Vendors overdue for review', reply: <>Three vendors are past their review date. <strong>Acme</strong> (Critical tier) is 40 days overdue and owned by Sam.</>},
-    {you: 'Score Acme from their SOC 2 report', tool: 'Score vendor', preview: ['Answer 31 scoring questions from the report', 'Set SOC 2 report date: Oct 31', 'Record vendor review with 2 exceptions'], reply: <>Acme scored <strong>6, Medium</strong>, and I recorded a vendor review with the two exceptions the report lists.</>},
+    {you: 'Score Acme from their SOC 2 report', tool: 'Score vendor', preview: ['Answer 31 scoring questions from the report', 'Set SOC 2 report date: October 31, 2026', 'Record vendor review with 2 exceptions'], reply: <>Acme scored <strong>6, Medium</strong>, and I recorded a vendor review with the two exceptions the report lists.</>},
   ]}
 />
 
@@ -45,7 +45,7 @@ A question gets an answer straight away. A change shows a preview first and happ
   title="Compliance"
   turns={[
     {you: 'Where are my SOC 2 Security gaps?', tool: 'Gap report', reply: <>Seven framework controls have gaps. <strong>CC6.1</strong> has no approved evidence and <strong>CC7.2</strong> has no owner.</>},
-    {you: 'Upload this access review as evidence for CC6.2', tool: 'Create evidence', preview: ['Create evidence: Q4 access review', 'Attach access-review-q4.pdf', 'Link to control CC6.2'], reply: <>Created <strong>Q4 access review</strong> with the file attached and linked it to CC6.2.</>},
+    {you: 'Upload this access review as evidence for CC6.1', tool: 'Create evidence', preview: ['Create evidence: Q4 access review', 'Attach access-review-q4.pdf', 'Link to control CC6.1'], reply: <>Created <strong>Q4 access review</strong> with the file attached and linked it to CC6.1.</>},
   ]}
 />
 
@@ -53,7 +53,7 @@ A question gets an answer straight away. A change shows a preview first and happ
   label="Example vulnerability conversation: listing vulnerabilities near their SLA, then creating a task to fix one after confirming"
   title="Vulnerabilities"
   turns={[
-    {you: 'Which vulnerabilities are close to their SLA?', tool: 'Vulnerabilities nearing SLA', reply: <>Two are past due. The oldest, a critical finding on the <strong>payments API</strong>, is 3 days past its SLA.</>},
+    {you: 'Which vulnerabilities are past or near their SLA?', tool: 'Vulnerabilities nearing SLA', reply: <>Two are past due. The oldest, a critical vulnerability on the <strong>payments API</strong>, is 3 days past its SLA.</>},
     {you: 'Create a task for Priya to patch the payments API by Friday', tool: 'Create task', preview: ['Create task: Patch payments API', 'Assign to Priya', 'Due Friday'], reply: <>Created <strong>Patch payments API</strong>, assigned to Priya and due Friday.</>},
   ]}
 />

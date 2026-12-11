@@ -4,10 +4,10 @@ import McpPromptCommand from '@site/src/components/McpPromptCommand';
 
 ## Approve a policy
 
-Review a policy with its linked controls and procedures, then approve it, or list the policies waiting for approval and approve the ones I choose.
+Review a policy with its linked controls and procedures, then approve it, or list the policies waiting for approval and approve the ones you choose.
 
 <McpPromptCommand name="approve-policy" inputs={[
-  {"name": "policy", "required": false, "description": "the policy's name or display ID, e.g. Access Control Policy"}
+  {"name": "policy", "required": false, "description": "the policy's name or display ID, such as Access Control Policy"}
 ]} />
 
 Or ask in your own words: *Review and approve the Access Control Policy*
@@ -27,7 +27,7 @@ Or ask in your own words: *Assess Acme from the SOC 2 report I attached*
 Find a control, risk, policy, vendor, or other record and explain it with everything linked to it.
 
 <McpPromptCommand name="describe-record" inputs={[
-  {"name": "record", "required": true, "description": "a name, ref code, display ID, or CVE, e.g. CC6.1"}
+  {"name": "record", "required": true, "description": "a name, ref code, display ID, or CVE, such as CC6.1"}
 ]} />
 
 Or ask in your own words: *Explain CC6.1 and everything linked to it*
@@ -37,8 +37,8 @@ Or ask in your own words: *Explain CC6.1 and everything linked to it*
 Export a record, such as a policy, to a PDF or other file and keep that file as evidence for the controls it supports.
 
 <McpPromptCommand name="export-to-evidence" inputs={[
-  {"name": "record", "required": false, "description": "the record to export, e.g. Access Control Policy"},
-  {"name": "control", "required": false, "description": "the control the evidence supports, e.g. CC6.1"}
+  {"name": "record", "required": false, "description": "the record to export, such as the Access Control Policy"},
+  {"name": "control", "required": false, "description": "the control the evidence supports, such as CC6.1"}
 ]} />
 
 Or ask in your own words: *Export the Access Control Policy to PDF as evidence for CC6.1*
@@ -58,7 +58,7 @@ Or ask in your own words: *Plan the evidence renewals due in the next 60 days*
 Show how your own controls map to a framework, which framework controls nothing covers, and where coverage is thin.
 
 <McpPromptCommand name="control-matrix" inputs={[
-  {"name": "framework", "required": true, "description": "e.g. SOC 2, ISO 27001"}
+  {"name": "framework", "required": true, "description": "such as SOC 2 or ISO 27001"}
 ]} />
 
 Or ask in your own words: *Show me our ISO 27001 control matrix and where coverage is thin*
@@ -78,7 +78,7 @@ Or ask in your own words: *Which vulnerabilities are past or near their SLA in t
 Add evidence for a control with its files attached, or attach new files to evidence that already exists, such as a renewal.
 
 <McpPromptCommand name="upload-evidence" inputs={[
-  {"name": "control", "required": false, "description": "the control the evidence supports, e.g. CC6.1"}
+  {"name": "control", "required": false, "description": "the control the evidence supports, such as CC6.1"}
 ]} />
 
 Or ask in your own words: *Upload this quarter's access review as evidence for CC6.2*
@@ -88,8 +88,8 @@ Or ask in your own words: *Upload this quarter's access review as evidence for C
 Walk through a gap analysis for a framework, from scope and findings to the most important gaps and a remediation plan, optionally turned into tasks.
 
 <McpPromptCommand name="gap-analysis" inputs={[
-  {"name": "framework", "required": true, "description": "e.g. SOC 2, ISO 27001"},
-  {"name": "domains", "required": false, "description": "comma separated, e.g. security, availability"}
+  {"name": "framework", "required": true, "description": "such as SOC 2 or ISO 27001"},
+  {"name": "domains", "required": false, "description": "comma-separated, such as security, availability"}
 ]} />
 
 Or ask in your own words: *Walk me through a SOC 2 gap analysis for security and availability*

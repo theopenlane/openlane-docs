@@ -185,7 +185,7 @@ export default function McpConnectAnimation(): ReactNode {
     >
       <TerminalWindow
         aria-hidden="true"
-        title="claude code · openlane"
+        title="Claude Code · Openlane"
         action={
           !reduced && (
             <button

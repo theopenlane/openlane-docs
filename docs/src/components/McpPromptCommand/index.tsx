@@ -16,7 +16,7 @@ export default function McpPromptCommand({name, inputs = []}: {name: string; inp
   return (
     <TerminalWindow
       className={styles.terminal}
-      title="claude code"
+      title="Claude Code"
       action={<CopyButton value={command} label={`Copy ${command}`} className={styles.copy} />}>
       <div className={styles.body}>
         <div className={styles.command}>

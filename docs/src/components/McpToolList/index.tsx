@@ -25,7 +25,7 @@ export type McpTool = {
 
 const actions: Record<McpToolAction, {label: string; icon: ReactNode}> = {
   read: {label: 'Read only', icon: <Search size={14} />},
-  add: {label: 'Adds new records', icon: <Plus size={14} />},
+  add: {label: 'Adds records or files', icon: <Plus size={14} />},
   edit: {label: 'Changes existing records', icon: <Pencil size={14} />},
 };
 
