@@ -16,6 +16,7 @@ keywords:
   - onboarding
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -56,6 +57,9 @@ Open [Import controls](https://console.theopenlane.io/import?type=control) and f
 1. Select the checkbox on the top of each page until you have selected all controls
 1. Select `Bulk Edit (count)`
 1. Choose the `Program` field and select your program
+
+   <Screenshot src="/img/screenshots/controls/bulk_edit_program" alt="Bulk edit dialog with the Program field chosen for the selected controls" />
+
 1. Click `Save`
 
 </Steps>
@@ -128,10 +132,14 @@ The above will clone the `AC-1` control from `NIST 800-53`, set the status of th
 
 1. Login to [console](https://console.theopenlane.io/)
 1. Navigate to the [controls table](https://console.theopenlane.io/controls) by clicking on `Controls` and then toggle to the table view.
-1. Click the `...` and select `Upload From Standard`
-1. You should now have a dialog where you can either use the file selector or drag and drop your csv
-1. Once you've selected your csv, click `Upload`. Depending on the number of controls this may take a little bit of time. If you have issues with timeouts, try breaking your csv into smaller chunks and uploading multiple times.
-1. When it is complete, the dialog will close and you should see a success message; the table should now be populated with your controls
+1. Click **Action** and select **Upload From Standard**. The **Import controls from standards** page opens.
+
+   <Screenshot src="/img/screenshots/controls/upload_from_standard" alt="Import controls from standards page with a CSV upload area" />
+
+1. Drag your CSV onto the upload area, or click the upload area to choose the file.
+1. Click **Continue** to match your columns to control fields, then **Continue** again to review what will be imported.
+1. Start the import from the **Review** step. Large files take longer, so if the import times out, split the CSV into smaller files and import each one.
+1. When the import finishes, a success message appears and the new controls show in the controls table.
 
 </Steps>
 

@@ -13,6 +13,7 @@ compliance:
   - "ISO 27001:2022 A.8.1"
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -71,12 +72,14 @@ The `users:read` scope is required for the health check to succeed, even if you 
 <Steps>
 
 1. Go to **Automation** > **Integrations** and find **Tailscale**.
-1. Click **Configure** and enter the required fields:
+1. Click **View** on its card, then under **Connect**, enter the required fields:
 
    | Field | Required | Purpose |
    |---|---|---|
    | `clientId` | Yes | OAuth client ID from the Tailscale trust credential |
    | `clientSecret` | Yes | OAuth client secret from the Tailscale trust credential |
+
+   <Screenshot src="/img/screenshots/integrations/tailscale_configure" alt="Tailscale integration page in Openlane with the connection settings" />
 
 1. Click **Save**.
 
@@ -132,7 +135,7 @@ To remove this integration:
 
 1. Go to **Automation** > **Integrations**
 1. Select the **Installed** tab
-1. Open the menu on the integration card and select **Disconnect**
+1. Click **Disconnect** on the integration card
 1. Go to **Settings** > **Trust credentials** in the Tailscale admin panel to revoke the OAuth credential
 
 </Steps>

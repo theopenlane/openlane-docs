@@ -19,6 +19,7 @@ tags:
   - authz
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -61,25 +62,25 @@ You can manage group permissions directly through the Openlane user interface wi
 1. **Select a Group:**
   Click on the group you want to manage. This opens the group's detail page.
 
-  ![Group Detail](../../../../../static/img/screenshots/groups/group_members.png)
+  <Screenshot src="/img/screenshots/groups/group_members" alt="Group detail panel listing its members, with actions to add members, assign roles and permissions, and inherit permissions" />
 
 1. **Manage Members:**
-  - Use the "Add Members" tab to add or remove users from the group.
-  - Assign roles (e.g., viewer, editor, owner) to each member as needed.
+  - Click **Add members** to add people to the group. To remove someone, click the trash icon on their row.
+  - Set each member's role from the **Role** column.
 
 1. **Assign Permissions to Objects:**
-  - In the group's detail view, locate the "Permissions" tab.
-  - Select the object type (e.g., Program, Control) you want to manage.
+  - In the group's detail view, click **Assign permissions to group**.
+  - Under **Select object**, choose the object type (for example, Program or Control), then click **Next**.
   - Assign the desired permission level (viewer, editor, owner) for each object.
 
-  ![Assign Permissions](../../../../../static/img/screenshots/groups/assign_permissions.png)
+  <Screenshot src="/img/screenshots/groups/assign_permissions" alt="Assign permissions dialog with an object selector" />
 
 1. **Inherit Permissions from Another Group:**
   - In the group's detail view, you can configure the group to inherit permissions from another group.
-  - Use the "Inherit Permissions" option to select the group whose permissions should be inherited.
-    ![Inherit Permissions](../../../../../static/img/screenshots/groups/inherit_permissions.png)
-  - Members of the current group will automatically receive the permissions assigned to the other group.
-  ![Inherit Permissions](../../../../../static/img/screenshots/groups/inherit_permission_confirmation.png)
+  - Click **Inherit permission**, choose the group to inherit from, and click **Next**.
+    <Screenshot src="/img/screenshots/groups/inherit_permissions" alt="Inherit permission dialog with a group selector" />
+  - Review the confirmation and click **Inherit**. Members of the current group then receive the permissions assigned to the other group.
+  <Screenshot src="/img/screenshots/groups/inherit_permission_confirmation" alt="Inherit permission confirmation explaining that members of this group get access to the same objects as the chosen group" />
 
 </Steps>
 

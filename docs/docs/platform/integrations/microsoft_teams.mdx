@@ -8,6 +8,7 @@ compliance:
   - "SOC 2 CC7.3"
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -32,7 +33,10 @@ Openlane posts as the Microsoft account that connected the integration and can o
 
 <Steps>
 
-1. Go to **Automation** > **Integrations**, find **Microsoft Teams**, and click **Configure**.
+1. Go to **Automation** > **Integrations**, find **Microsoft Teams**, and click **View** on its card.
+
+   <Screenshot src="/img/screenshots/integrations/microsoft_teams_configure" alt="Microsoft Teams integration page in Openlane with the connection settings" />
+
 1. Click **Continue to Authorization**. You will be redirected to Microsoft.
 1. Sign in and approve the requested permissions. Openlane asks to read your profile and the teams and channels you belong to, and to send channel messages.
 1. You are redirected back to Openlane and the connection is saved.
@@ -63,7 +67,7 @@ Openlane does not import data from Teams. It reads the list of teams and channel
 
 ## Disconnect
 
-To remove this integration, go to **Automation** > **Integrations** and select the **Installed** tab. Open the menu on the integration card and select **Disconnect**. Openlane removes its stored credential and stops sending messages. To revoke access fully, remove the Openlane app from **Enterprise applications** in Microsoft Entra ID.
+To remove this integration, go to **Automation** > **Integrations** and select the **Installed** tab. Click **Disconnect** on the integration card. Openlane removes its stored credential and stops sending messages. To revoke access fully, remove the Openlane app from **Enterprise applications** in Microsoft Entra ID.
 
 ## Troubleshooting
 

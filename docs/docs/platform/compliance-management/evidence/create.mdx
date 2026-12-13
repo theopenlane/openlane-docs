@@ -4,6 +4,7 @@ description: How to create and manage evidence
 sidebar_position: 2
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Supademo from '@site/src/components/Supademo';
 import Term from '@site/src/components/Term';
@@ -19,12 +20,15 @@ Submit evidence whenever a <Term t="controls">control</Term> needs proof that it
 1. **Log in** to the Openlane Console.
 1. Navigate to [Evidence](https://console.theopenlane.io/evidence)
 1. Click the **Submit Evidence** button.
-1. Fill in the details. Three fields do the heavy lifting for audit readiness:
-    - **Collection Procedure** and **Source** are what let an auditor (or a teammate re-collecting next quarter) reproduce the evidence; write them for that reader
-    - **Renewal Date** is what turns evidence from a one-time upload into a maintained artifact; most evidence goes stale, so set it
-    - **Associated Controls** connect the artifact to what it proves; unlinked evidence helps nobody at audit time
 
-    ![Evidence upload screenshot](../../../../static/img/screenshots/evidence/evidence_file_upload.png)
+   <Screenshot src="/img/screenshots/evidence/evidence_list" alt="Evidence Center listing evidence records with the Submit Evidence button" />
+
+1. Fill in the details. Three fields do the heavy lifting for audit readiness:
+    - **Linked Control(s)** connect the evidence to what it proves. The form requires at least one.
+    - **Collection Procedure**, under **Additional details**, tells an auditor or a teammate how to collect the same evidence again, so write it for that reader.
+    - **Renewal settings**, also under **Additional details**, set when the evidence needs collecting again. Without them, the record stays as it was on the day you uploaded it.
+
+    <Screenshot src="/img/screenshots/evidence/evidence_file_upload" alt="Submit evidence form with name, linked controls, and file upload" />
 1. Click **Submit for review** to create the evidence record.
 
 </Steps>

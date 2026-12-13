@@ -14,6 +14,7 @@ tags:
   - questionnaires
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import StatusChip from '@site/src/components/StatusChip';
 import Term from '@site/src/components/Term';
@@ -45,6 +46,9 @@ Support for policies managed in [OneDrive](../../integrations/onedrive.mdx) is c
 1. Open a policy and select **Send acknowledgment request** from the `...` menu. The policy you opened is already selected. To start a request without a policy selected, use the same option in the `...` menu on the **Policies** table.
 1. Add any other policies the request should cover. One request can include up to 10 policies, and recipients sign once for all of them.
 1. Review the name and the acknowledgment statement. The name defaults to the policy name, and the statement defaults to "I acknowledge that I’ve read and understand the documents above." Edit either one to match your own wording.
+
+   <Screenshot src="/img/screenshots/policies/acknowledgment_request" alt="Send acknowledgment request panel with the policies, name, and acknowledgment statement" />
+
 1. Select **Save draft** to create the questionnaire without sending it, or select **Send now** to continue.
 1. Add recipients by choosing personnel or entering email addresses, and set a due date if you need one. Select **Preview** to open the questionnaire as recipients will see it.
 1. Select **Create & send**.

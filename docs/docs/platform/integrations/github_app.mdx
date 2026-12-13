@@ -9,6 +9,7 @@ compliance:
   - "ISO 27001:2022 A.8.8"
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -34,7 +35,10 @@ We recommend the GitHub App integration as the way to connect your repositories 
 <Steps>
 
 1. Go to **Automation** > **Integrations** and find **GitHub App**.
-1. Click **Configure**.
+1. Click **View** on its card.
+
+   <Screenshot src="/img/screenshots/integrations/github_app_configure" alt="GitHub App integration page in Openlane with the connection settings" />
+
 1. Click **Continue to Authorization**. You will be redirected to GitHub. There are no credentials to enter manually.
 1. On GitHub, choose the organization where you want to install the app.
 1. Choose repository access scope:
@@ -105,7 +109,7 @@ To remove this integration:
 
 1. Go to **Automation** > **Integrations**
 1. Select the **Installed** tab
-1. Open the menu on the integration card and select **Disconnect**.
+1. Click **Disconnect** on the integration card
 
 </Steps>
 

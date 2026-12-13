@@ -1,0 +1,26 @@
+.figure {
+  margin: 1.5rem 0;
+}
+
+/* No display rule here: Docusaurus hides the image for the other theme with
+   display: none, and a display value on this class would override it and show
+   both. The border keeps light screenshots from blending into a light page and
+   dark ones into a dark page. */
+.image {
+  max-width: 100%;
+  vertical-align: top;
+  height: auto;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+[data-theme='dark'] .image {
+  box-shadow: none;
+}
+
+.caption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ifm-color-emphasis-700);
+}
