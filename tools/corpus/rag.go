@@ -8,8 +8,12 @@ import (
 
 	aiplatform "cloud.google.com/go/aiplatform/apiv1beta1"
 	"cloud.google.com/go/aiplatform/apiv1beta1/aiplatformpb"
+	"github.com/googleapis/gax-go/v2"
 	"google.golang.org/api/option"
 )
+
+// dataAPIVersion is the API version the RAG data client calls
+const dataAPIVersion = "v1beta1"
 
 // ragClient wraps the Vertex AI RAG Engine clients for one project and location
 type ragClient struct {
@@ -67,7 +71,7 @@ func (r *ragClient) createCorpus(ctx context.Context, displayName string) (*aipl
 		return nil, err
 	}
 
-	return op.Wait(ctx)
+	return op.Wait(ctx, pollPath(op.Name()))
 }
 
 // importFiles imports every file under a GCS URI into the corpus
@@ -92,7 +96,7 @@ func (r *ragClient) importFiles(ctx context.Context, corpus, gcsURI string, chun
 		return nil, err
 	}
 
-	return op.Wait(ctx)
+	return op.Wait(ctx, pollPath(op.Name()))
 }
 
 func (r *ragClient) countFiles(ctx context.Context, corpus string) (int, error) {
@@ -130,7 +134,7 @@ func (r *ragClient) deleteCorpus(ctx context.Context, corpus string) error {
 		return err
 	}
 
-	return op.Wait(ctx)
+	return op.Wait(ctx, pollPath(op.Name()))
 }
 
 // retrieve runs a retrieval query against one corpus
@@ -154,4 +158,9 @@ func (r *ragClient) retrieve(ctx context.Context, corpus, query string) ([]*aipl
 // corpusID returns the trailing ID of a corpus resource name
 func corpusID(name string) string {
 	return name[strings.LastIndex(name, "/")+1:]
+}
+
+// pollPath overrides the REST client's /ui/ operation path, which the regional endpoint answers with a 404
+func pollPath(operation string) gax.CallOption {
+	return gax.WithPath("/" + dataAPIVersion + "/" + operation)
 }
