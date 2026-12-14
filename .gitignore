@@ -24,3 +24,9 @@ yarn-error.log*
 
 .vscode/settings.json
 corpus_out/*
+
+# docs corpus tool build output
+/corpus
+/corpus_out/
+/tools/corpus/corpus
+/.task/

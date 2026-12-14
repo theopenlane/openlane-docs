@@ -4,8 +4,62 @@ env:
 secrets:
   - GITHUB_TOKEN
   - GITHUB_SSH_PRIVATE_KEY
+  - GCP_WIF_AUDIENCE
+  - GCP_WIF_SERVICE_ACCOUNT
+  - GCP_PROJECT
+  - CORPUS_BUCKET
 
 steps:
+  - label: ":google-cloud: publish docs RAG corpus"
+    key: "corpus"
+    if: build.tag != null
+    agents:
+      queue: $LARGE_RUNNER_QUEUE
+      size: $RUNNER_LARGE
+      location: "NYC"
+    plugins:
+      - gcp-workload-identity-federation#v1.6.0:
+          audience: "$$GCP_WIF_AUDIENCE"
+          service-account: "$$GCP_WIF_SERVICE_ACCOUNT"
+          render-command: envsubst
+      - docker#v5.14.0:
+          image: "ghcr.io/theopenlane/build-image:latest"
+          always_pull: true
+          propagate-environment: true
+          expand-volume-vars: true
+          volumes:
+            - "$$BUILDKITE_OIDC_TMPDIR:$$BUILDKITE_OIDC_TMPDIR:ro"
+          environment:
+            - "GOOGLE_APPLICATION_CREDENTIALS"
+            - "BUILDKITE_AGENT_ACCESS_TOKEN"
+            - "GCP_PROJECT"
+            - "CORPUS_BUCKET"
+    command: |
+      #!/bin/bash
+      set -euo pipefail
+
+      tag="${BUILDKITE_TAG}"
+
+      echo "--- building docs"
+      task bun-install && task build
+
+      echo "--- extracting corpus"
+      task corpus-extract
+
+      echo "--- uploading corpus files for $$tag"
+      task corpus-upload TAG="$$tag"
+
+      echo "--- creating corpus"
+      corpusID="$$(task corpus-ingest TAG="$$tag")"
+      buildkite-agent meta-data set corpus-id "$$corpusID"
+
+      echo "--- verifying corpus $$corpusID"
+      task corpus-verify CORPUS="$$corpusID"
+
+      echo "--- notifying slack"
+      buildkite-agent annotate --style success "Docs corpus for \`$$tag\`: set \`GOOGLE_DOCS_RAG_CORPUS_ID=$$corpusID\` in Vercel"
+      sed -e "s|\[tag\]|$$tag|g" -e "s|\[corpusID\]|$$corpusID|g" .buildkite/steps/slack.yaml | buildkite-agent pipeline upload
+
   - label: ":docusaurus: generate branch changes"
     key: "generate"
     agents:

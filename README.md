@@ -21,6 +21,60 @@ be certain to follow the documented [style guide](docs/docs/developers/contribut
 * Ensure your added section fits logically into the left hand nav ordering and/or adjust the ordering appropriately
 * Use the provided Taskfile and automation to locally render / view your changes prior to creating a PR
 
+## Console docs corpus
+
+The in-context docs in the Openlane console are answered from a Vertex AI RAG corpus built from this site.
+The [corpus tool](tools/corpus) turns the built site into plain text files,
+uploads them to `openlane-docs/<tag>/` in the corpus bucket, and creates a corpus named `openlane-docs-<tag>` from them.
+
+### Release flow
+
+Tagging a release in GitHub runs the `publish docs RAG corpus` step in the [pipeline](.buildkite/pipeline.yaml).
+It authenticates to GCP with workload identity federation, builds and verifies a new corpus, and posts the new corpus ID to Slack.
+The GCP project, bucket, and workload identity settings come from the `GCP_WIF_AUDIENCE`, `GCP_WIF_SERVICE_ACCOUNT`, `GCP_PROJECT`, and `CORPUS_BUCKET` Buildkite secrets.
+
+Once the message arrives, set `GOOGLE_DOCS_RAG_CORPUS_ID` in Vercel to the new ID and redeploy the console. To roll back, set it to the previous ID.
+
+Old corpora are never deleted automatically. After Vercel points at the new ID, run `task corpus-prune` to keep the 3 newest release corpora (`openlane-docs-v*`)
+and delete the rest. Preview it first with `task corpus-prune -- --dry-run`.
+
+### Running it locally
+
+The upload, ingest, verify, and prune tasks call GCP, so log in with application default credentials first:
+
+```bash
+gcloud auth application-default login
+```
+
+Then export the project and bucket. Ask the team for the values, they are kept out of this repo:
+
+```bash
+export GCP_PROJECT=<project-id>
+export CORPUS_BUCKET=<bucket-name>
+```
+
+Use a `TAG` starting with `test` for local runs so the release prune never counts them and `task corpus-prune-local` can clean them up.
+
+To build the docs and publish a corpus in one go (everything except prune):
+
+```bash
+task corpus-publish TAG=test-local
+```
+
+Or run the steps one at a time:
+
+```bash
+task build                           # build the docs site
+task corpus-extract                  # write corpus_out/ from docs/build
+task corpus-upload TAG=test-local    # upload to openlane-docs/test-local/ in the bucket
+task corpus-ingest TAG=test-local    # create openlane-docs-test-local and print its ID
+task corpus-verify CORPUS=<id>       # check the file count and run a test query
+task corpus-prune -- --dry-run       # list the corpora a prune would delete
+task corpus-prune-local              # delete every test corpus (openlane-docs-test*)
+```
+
+Each corpus task builds the tool first. Run `task corpus-build` on its own to tidy, build, and vet it.
+
 ## Contributing
 
 See the stock [contributing guide](.github/CONTRIBUTING.md) and the documentation specific [contributing guide](docs/docs/developers/contributing/styleguide.mdx) for more information.
