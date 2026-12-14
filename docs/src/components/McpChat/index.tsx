@@ -1,6 +1,5 @@
 import type {ReactNode} from 'react';
 import {Check, Wrench} from 'lucide-react';
-import {MockupFrame, Badge} from '@site/src/components/ConsoleMockup';
 import styles from './styles.module.css';
 
 // Illustrative assistant exchanges with the Openlane MCP server. Replies use sample records, not real data
@@ -19,8 +18,9 @@ export function McpChatGrid({children}: {children: ReactNode}): ReactNode {
 
 export default function McpChat({label, title, turns}: {label: string; title: string; turns: ChatTurn[]}): ReactNode {
   return (
-    <div className={styles.chat}>
-    <MockupFrame label={label} title={title}>
+    <figure className={styles.chat} role="img" aria-label={label}>
+    <div className={styles.window} aria-hidden="true">
+      <span className={styles.title}>{title}</span>
       {turns.map((turn) => (
         <div key={turn.you} className={styles.turn}>
           <span className={styles.you}>{turn.you}</span>
@@ -33,7 +33,7 @@ export default function McpChat({label, title, turns}: {label: string; title: st
               <span className={styles.confirm}>
                 <span className={styles.confirmHead}>
                   Nothing has changed yet.
-                  <Badge tone="info">Preview</Badge>
+                  <span className={styles.badge}>Preview</span>
                 </span>
                 <span className={styles.previewList}>
                   {turn.preview.map((line) => (
@@ -47,7 +47,7 @@ export default function McpChat({label, title, turns}: {label: string; title: st
           <span className={styles.reply}>{turn.reply}</span>
         </div>
       ))}
-    </MockupFrame>
     </div>
+    </figure>
   );
 }

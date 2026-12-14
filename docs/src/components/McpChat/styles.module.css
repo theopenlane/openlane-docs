@@ -70,12 +70,43 @@
   margin: 1.5rem 0;
 }
 
-.grid .chat > figure {
+.chat {
+  margin: 1.5rem 0;
+}
+
+.grid .chat {
   margin: 0;
 }
 
-.chat > figure > div {
+.window {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
   background: var(--ifm-card-background-color);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+  user-select: none;
+}
+
+.title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid var(--ifm-color-info-dark);
+  border-radius: 999px;
+  background: var(--ifm-color-info-contrast-background);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--ifm-color-info-contrast-foreground);
 }
 
 .reply {
