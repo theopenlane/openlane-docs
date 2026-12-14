@@ -19,6 +19,8 @@ tags:
 
 The GraphQL API is the primary programmatic interface to Openlane: every object you work with in the console (controls, risks, campaigns, vendors, evidence) is available through a single endpoint with a strongly typed schema. A smaller [REST API](/api-reference) covers authentication flows, account operations, and System for Cross-domain Identity Management (SCIM) provisioning.
 
+To connect an AI assistant such as Claude or Cursor without writing code, use the [MCP server](/docs/api/mcp-server), currently in closed beta. The assistant acts with your own permissions, and you sign in through OAuth so there is no token to create.
+
 ## Endpoint and Authentication
 
 All GraphQL operations are HTTP POST requests to:
@@ -58,4 +60,4 @@ The object pages throughout the platform docs also carry `Examples` sections wit
 
 ## Clients
 
-The [Go client](https://github.com/theopenlane/go-client) is generated from this schema and is what the [CLI](https://github.com/theopenlane/core/releases) is built on. For other languages, any standard GraphQL client works against the endpoint; introspection is enabled, so codegen tooling can generate types directly from the API.
+The [Go client](https://github.com/theopenlane/go-client) is generated from this schema and is what the [CLI](/docs/developers/getting-started/cli-auth) is built on. For other languages, any standard GraphQL client works against the endpoint; introspection is enabled, so codegen tooling can generate types directly from the API.

@@ -33,6 +33,8 @@ Openlane gives you flexible and secure ways to authenticate users, ranging from 
 | Social Login          | Small teams, contractors, open-source contributors                           | No password to manage<br/>Uses trusted provider MFA settings                                              | Limited control over user lifecycle (must remove users manually if they leave your company)         |
 | Credentials (Password)| Legacy scenarios or fallback when other methods unavailable                  | Universal and simple                                                                                       | Not recommended (weakest security posture)<br/>Encourage MFA or migration to passkeys/SSO         |
 
+For access outside the console, see [Programmatic Authentication](./programmatic.mdx) for API tokens and personal access tokens, and [Connected Apps](./oauth.mdx) for applications you approve through OAuth.
+
 ## Requiring Multi-Factor Authentication
 
 You can require individual members to set up two-factor authentication (2FA). Go to `User Management` → `Members`, open the actions menu on the member's row, and select **Mark as 2FA Enforced**. You can add an optional reason, such as privileged access, which shows in the members table and export. The member is prompted to set up 2FA the next time they sign in. To lift the requirement, select **Remove 2FA Enforcement** from the same menu.

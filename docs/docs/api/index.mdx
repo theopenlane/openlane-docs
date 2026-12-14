@@ -1,0 +1,30 @@
+---
+sidebar_position: 1
+sidebar_label: Overview
+title: Work outside the console
+description: Work with Openlane from code, a terminal, or an AI assistant using the GraphQL API, the CLI, or the MCP server
+keywords:
+  - Openlane API
+  - Openlane CLI
+  - MCP server
+  - GraphQL API
+  - automation
+tags:
+  - api
+  - cli
+  - mcp
+---
+
+import AreaCards, {IconArt} from '@site/src/components/AreaCards';
+import StatusChip from '@site/src/components/StatusChip';
+import {McpIcon, TerminalIcon, WaypointsIcon} from '@theopenlane/animated-icons';
+
+# Work outside the console
+
+Besides the console, you can work with Openlane from code, a terminal, or an AI assistant. Pick the one that matches who or what is doing the work.
+
+<AreaCards cards={[
+  {key: 'graphql', title: 'GraphQL API', description: 'Write integrations and scheduled scripts against every object in the console.', href: '/docs/api/graph-api', art: <IconArt><WaypointsIcon size={40} trigger=".dlCard" /></IconArt>},
+  {key: 'cli', title: 'CLI', description: 'Run one-off commands from a terminal or a CI job.', href: '/docs/developers/getting-started/cli-auth', art: <IconArt><TerminalIcon size={40} trigger=".dlCard" /></IconArt>},
+  {key: 'mcp', title: 'MCP server', badge: <StatusChip status="coming-soon" />, description: 'Ask an AI assistant about your program and confirm the changes it makes.', href: '/docs/api/mcp-server', art: <IconArt><McpIcon size={40} trigger=".dlCard" /></IconArt>},
+]} />

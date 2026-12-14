@@ -127,6 +127,12 @@ html[data-theme='dark'] {
   text-decoration: none;
 }
 
+/* Cards used inside doc pages: undo the markdown link underline */
+article .markdown .dlCardMain,
+article .markdown .dlQuick {
+  text-decoration: none;
+}
+
 /* Link rows inside a card */
 .dlLink {
   display: flex;
@@ -196,17 +202,17 @@ html[data-theme='dark'] {
 
 /* Responsive: three up, then two, then one */
 @media (max-width: 1100px) {
-  .dlSection [data-dl-grid='areas'] {
+  [data-dl-grid='areas'] {
     grid-template-columns: repeat(2, 1fr) !important;
   }
-  .dlSection [data-dl-grid='quick'] {
+  [data-dl-grid='quick'] {
     grid-template-columns: repeat(2, 1fr) !important;
   }
 }
 
 @media (max-width: 700px) {
-  .dlSection [data-dl-grid='areas'],
-  .dlSection [data-dl-grid='quick'] {
+  [data-dl-grid='areas'],
+  [data-dl-grid='quick'] {
     grid-template-columns: 1fr !important;
   }
 }

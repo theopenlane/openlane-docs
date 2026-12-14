@@ -93,7 +93,11 @@ Config contains the configuration for the core server
             "google": {},
             "webauthn": {}
         },
-        "supportaccess": {}
+        "supportaccess": {},
+        "oauthserver": {
+            "apps": {},
+            "clients": {}
+        }
     },
     "authz": {
         "credentials": {},
@@ -747,6 +751,7 @@ Auth settings including oauth2 providers and token configuration
 |**supportedproviders**|`string[]`|||
 |**providers**|`object`|OauthProviderConfig represents the configuration for OAuth providers such as Github and Google<br/>||
 |**supportaccess**|`object`|SupportAccessConfig contains configuration for the Openlane support access flow. The support<br/>||
+|**oauthserver**|`object`|Config contains configuration for the OAuth authorization server that third-party apps connect through<br/>||
 
 **Additional Properties:** not allowed 
 **Example**
@@ -767,7 +772,11 @@ Auth settings including oauth2 providers and token configuration
         "google": {},
         "webauthn": {}
     },
-    "supportaccess": {}
+    "supportaccess": {},
+    "oauthserver": {
+        "apps": {},
+        "clients": {}
+    }
 }
 ```
 
@@ -1040,6 +1049,120 @@ identity provider configuration, since both authentications must occur together
 |**alloweddomain**|`string`|AllowedDomain restricts which email domain may complete the second factor (e.g. theopenlane.io)<br/>||
 
 **Additional Properties:** not allowed 
+ 
+<a name="defsoauthserverconfig"></a>
+### $defs/oauthserver\.Config: object
+
+Config contains configuration for the OAuth authorization server that third-party apps connect through
+
+
+**Properties**
+
+|Name|Type|Description|Required|
+|----|----|-----------|--------|
+|**enabled**|`boolean`|Enabled turns on the OAuth endpoints, and requires the API token keyring under auth.token.apitokens<br/>||
+|**apps**|`object`|||
+|**clients**|`object`|||
+|**registeredclientsonly**|`boolean`|RegisteredClientsOnly rejects any client_id not listed under clients<br/>||
+|**apiapp**|`string`|APIApp is the name of the app whose tokens the core API accepts, tokens for other apps must be exchanged for one first<br/>||
+
+**Additional Properties:** not allowed 
+**Example**
+
+```json
+{
+    "apps": {},
+    "clients": {}
+}
+```
+
+ 
+<a name="defsmapstringoauthserverapp"></a>
+#### $defs/map\[string\]oauthserver\.App: object
+
+**Additional Properties**
+
+|Name|Type|Description|Required|
+|----|----|-----------|--------|
+|**Additional Properties**|`object`|App is an application served behind a resource URL that tokens may be issued for<br/>||
+
+ 
+<a name="defsoauthserverapp"></a>
+##### $defs/oauthserver\.App: object
+
+App is an application served behind a resource URL that tokens may be issued for
+
+
+**Properties**
+
+|Name|Type|Description|Required|
+|----|----|-----------|--------|
+|**resource**|`string`|Resource is the exact resource URL of the application, such as the API or MCP server URL<br/>||
+|**modules**|`string[]`|||
+|**introspectionsecret**|`string`|IntrospectionSecret is the bearer secret the application's resource server presents to the introspection endpoint, empty disables introspection for it<br/>||
+|**exchangeto**|`string[]`|||
+|**displayname**|`string`|DisplayName is the name shown in the console, empty keeps the app out of the console list<br/>||
+|**description**|`string`|Description is the summary shown in the console<br/>||
+|**iconurl**|`string`|IconURL is the logo shown in the console<br/>||
+
+**Additional Properties:** not allowed 
+ 
+<a name="defsmodelsorgmodule"></a>
+###### $defs/\[\]models\.OrgModule: array
+
+**Items**
+
+**Item Type:** `string` 
+ 
+<a name="defsstring"></a>
+###### $defs/\[\]string: array
+
+**Items**
+
+**Item Type:** `string` 
+ 
+<a name="defsmapstringoauthserverclient"></a>
+#### $defs/map\[string\]oauthserver\.Client: object
+
+**Additional Properties**
+
+|Name|Type|Description|Required|
+|----|----|-----------|--------|
+|**Additional Properties**|`object`|Client is a known application that connects through the OAuth server, listed for the console<br/>||
+
+ 
+<a name="defsoauthserverclient"></a>
+##### $defs/oauthserver\.Client: object
+
+Client is a known application that connects through the OAuth server, listed for the console
+
+
+**Properties**
+
+|Name|Type|Description|Required|
+|----|----|-----------|--------|
+|**clientid**|`string`|ClientID is the application's client_id, the URL of its client metadata document<br/>||
+|**displayname**|`string`|DisplayName is the name shown in the console<br/>||
+|**description**|`string`|Description is the summary shown in the console<br/>||
+|**iconurl**|`string`|IconURL is the logo shown in the console<br/>||
+|**apps**|`string[]`|||
+|**modules**|`string[]`|||
+
+**Additional Properties:** not allowed 
+ 
+<a name="defsstring"></a>
+###### $defs/\[\]string: array
+
+**Items**
+
+**Item Type:** `string` 
+ 
+<a name="defsmodelsorgmodule"></a>
+###### $defs/\[\]models\.OrgModule: array
+
+**Items**
+
+**Item Type:** `string` 
  
 <a name="defsfgaxconfig"></a>
 ## $defs/fgax\.Config: object
