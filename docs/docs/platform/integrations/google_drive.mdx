@@ -13,18 +13,17 @@ import Term from '@site/src/components/Term';
 
 If your organization stores policies and compliance documents in Google Drive, this integration surfaces them directly in Openlane, with no copying between systems and no version drift. Documents remain editable in Drive; Openlane displays them read-only and keeps them in sync automatically.
 
-## Key Capabilities
+## Key capabilities
 
-- **OAuth Connectivity:** Connects to Google Drive using a workspace admin OAuth flow, with no service account credentials or API keys to manage.
-- **Policy Document Sync:** Syncs documents from a specified Drive folder into Openlane so policies are always current without manual uploads.
-- **Read-Only Display in Openlane:** Documents sourced from Drive are marked as managed by the integration; edits are made in Google Drive and reflected automatically in Openlane.
-- **Primary Document Manager:** Designate Google Drive as your primary document source so new policies default to Drive-managed documents.
-- **Scoped Folder Sync:** Limit ingestion to a specific Drive folder so only your compliance documents are synced rather than your entire Drive.
+- Connects through a workspace admin OAuth flow, with no service account credentials or API keys to manage.
+- Syncs only the Google Docs you pick in the Google document picker, so the rest of your Drive stays out of Openlane.
+- Shows Drive documents read-only in Openlane. Edits happen in Google Drive and flow back to Openlane on the next sync.
+- Lets you set Google Drive as the primary document manager, so new policies default to Drive-managed documents.
 
 ## Prerequisites
 
 - Google Workspace super admin account to authorize Drive access during OAuth.
-- The Google Drive folder ID or URL for the folder containing your policy documents.
+- Policies written as Google Docs. The picker lists Google Docs only, so Sheets, PDFs, and uploaded Word files cannot be selected.
 
 ## Step-by-Step Setup
 
@@ -38,28 +37,32 @@ If your organization stores policies and compliance documents in Google Drive, t
    <Screenshot src="/img/screenshots/integrations/google_drive_configure" alt="Google Drive integration page in Openlane with the connection settings" />
 
 1. Click **Continue to Authorization**. You will be redirected to Google. There are no credentials to enter manually.
-1. Sign in with a Google Workspace account that has access to the target Drive folder.
+1. Sign in with a Google Workspace account that can open the documents you plan to sync.
 1. Grant the requested Drive permissions.
 1. After authorization, you are redirected back to Openlane and the connection is saved.
 
 </Steps>
 
-### Step 2: Configure Sync Behavior
+### Step 2: Choose documents
 
-After authorizing, configure which documents Openlane pulls in and how they are managed:
+Openlane syncs only the documents you pick. It does not read whole folders.
 
-| Setting | Description |
-|---|---|
-| **Folder ID** | The Google Drive folder ID to sync; only documents within this folder are ingested. Leave blank to sync from the root of My Drive |
-| **Primary Document Manager** | Designate Google Drive as the primary document source for your organization; new policies default to Drive-managed documents |
+<Steps>
 
-:::tip
-To find a folder ID, open the folder in Google Drive. The ID is the string at the end of the URL: `https://drive.google.com/drive/folders/<FOLDER_ID>`.
-:::
+1. Go to **Automation** > **Integrations** and select the **Installed** tab.
+1. Click **Choose Documents** on the Google Drive card. The Google **Select documents** picker opens.
+1. Find your policies under **Google Drive**, **Shared with me**, or **Shared drives**. Folders open so you can browse, but only Google Docs can be selected.
+1. Select one or more documents and click **Select**.
 
-### Step 3: Link Documents to Policies
+</Steps>
 
-Once the integration is connected and a folder is synced, Drive documents automatically appear in Openlane as policies. Policies linked to a Drive document show a **Google Drive** banner with a direct link to open and edit the source file.
+The selected documents appear under **Documents** on the card. To add more, click **Choose Documents** again. New picks join the existing list. To stop syncing a document, click the **X** next to its name.
+
+To make Google Drive the primary document source for your organization, turn on **Primary Document Manager** in the integration settings. New policies then default to Drive-managed documents.
+
+### Step 3: Link documents to policies
+
+Once documents are selected and synced, they appear in Openlane as policies. Policies linked to a Drive document show a **Google Drive** banner with a direct link to open and edit the source file.
 
 ![google drive policy view in openlane](./assets/screenshots/google_drive_policy.png)
 
@@ -73,7 +76,7 @@ After saving, Openlane runs a health check against the Drive API and displays th
 
 | Resource | Source | Notes |
 |---|---|---|
-| **Policy Documents** | Google Drive folder | Synced from the configured folder; documents are read-only in Openlane |
+| **Policy Documents** | Google Docs selected in the picker | Read-only in Openlane |
 
 Policy content is surfaced inline in Openlane alongside your compliance controls and <Term t="evidence">evidence</Term>, eliminating the need to maintain separate document stores or manually attach PDFs during audits.
 
@@ -93,13 +96,13 @@ This removes stored credentials and stops document sync. Existing policies that 
 
 ## Troubleshooting
 
-- **Authorization errors:** verify the authorizing account has access to the target Drive folder and that all requested OAuth scopes were granted.
-- **No documents syncing:** verify the folder ID is correct and that the authorizing account has access to the folder.
-- **Documents not updating:** refresh the page; updates should appear immediately.
-- **Drive API errors:** verify that the Google Drive API is enabled in the Google Cloud project associated with your Workspace.
+- If authorization fails, check that the authorizing account can open the documents you plan to sync and that every requested OAuth scope was granted.
+- If no documents sync, check that at least one document is listed under **Documents** on the integration card. An empty list means nothing has been picked yet, so click **Choose Documents**.
+- If a file is missing from the picker, it is probably not a Google Doc. Convert Word files or PDFs to Google Docs in Drive, then pick the converted copy.
+- If documents are not updating, refresh the page. Updates should appear immediately.
+- If Drive API errors appear, check that the Google Drive API is enabled in the Google Cloud project associated with your Workspace.
 
 ## References
 
 - [Google Drive API overview](https://developers.google.com/drive/api/guides/about-sdk)
 - [Google Workspace OAuth scopes](https://developers.google.com/identity/protocols/oauth2/scopes#drive)
-- [Find a Google Drive folder ID](https://support.google.com/drive/answer/2494822)
