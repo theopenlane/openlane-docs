@@ -14,7 +14,7 @@ keywords:
   - framework import
 ---
 
-import CreateFrameworkPreview from '@site/src/components/CreateFrameworkPreview';
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -59,13 +59,17 @@ You need the Owner, Super Admin, or Admin role, or the Compliance Manager [funct
 
 1. Go to **Compliance** > **Standards Catalog** and click `Create framework`.
 1. On **Details**, enter a `Name`, a `Short name`, and a `Category`, then click `Continue`. The short name labels the framework's controls across the console, so choose one that no other framework uses. Do not use `CUSTOM`, which identifies org controls.
+
+   <Screenshot src="/img/screenshots/standards/create_framework" alt="Create framework form on the Details step with name, short name, and category" />
+
 1. On **Icon**, upload an image of up to 2 MB, or click `Continue` to use a badge generated from the short name.
 1. On **Controls**, choose [how to add controls](#choose-how-to-add-controls) and click `Continue`.
 1. On **Review**, check the details and click `Create framework`. If you chose to import from CSV, the button reads `Create and import controls`.
 
-</Steps>
+   <Screenshot src="/img/screenshots/standards/create_framework_review" alt="Review step of the Create framework form summarizing the details before the framework is created" />
 
-<CreateFrameworkPreview />
+
+</Steps>
 
 The console opens the framework's page, or the import page if you chose CSV. Back in the Standards Catalog, the framework has a `Custom` badge, and the `Custom` tab shows only the frameworks your organization owns. Custom frameworks added from the [Trust Center](../trust-center/frameworks.mdx#custom-frameworks) appear there too.
 

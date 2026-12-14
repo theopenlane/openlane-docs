@@ -11,6 +11,7 @@ compliance:
   - "ISO 27001:2022 A.5.36"
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -40,7 +41,10 @@ Openlane offers two ways to connect, and both give Openlane the built-in **Secur
 
 <Steps>
 
-1. Go to **Automation** > **Integrations**, find **Microsoft Defender for Cloud**, and click **Configure**.
+1. Go to **Automation** > **Integrations**, find **Microsoft Defender for Cloud**, and click **View** on its card.
+
+   <Screenshot src="/img/screenshots/integrations/azure_security_center_configure" alt="Microsoft Defender for Cloud integration page in Openlane with the connection settings" />
+
 1. Select **Azure Lighthouse**. The form shows a connection code and a template to deploy in Azure. Copy the template.
 1. In the Azure portal, open **Service providers** > **Service provider offers** and select **Add offer** > **Add via template**.
 1. Paste the template, choose the subscription to delegate, and enter the connection code from Openlane as the `connectionCode` parameter. A subscription Owner deploys the template once for each subscription you want Openlane to read.
@@ -55,7 +59,7 @@ Openlane checks that at least one subscription in your tenant is delegated with 
 
 <Steps>
 
-1. Go to **Automation** > **Integrations**, find **Microsoft Defender for Cloud**, and click **Configure**.
+1. Go to **Automation** > **Integrations**, find **Microsoft Defender for Cloud**, and click **View** on its card.
 1. Select **Azure Admin Consent** and click **Continue to Authorization**. You will be redirected to Microsoft.
 1. Sign in with an account that can grant admin consent and approve the request. You are redirected back to Openlane and the connection is saved.
 1. In the Azure portal, open each subscription you want Openlane to read, go to **Access control (IAM)**, and assign the **Security Reader** role to the Openlane enterprise application. The application ID is shown on the Openlane connection form.
@@ -88,7 +92,7 @@ Openlane collects on a recurring schedule, and each sync updates the records fro
 
 ## Disconnect
 
-To remove this integration, go to **Automation** > **Integrations** and select the **Installed** tab. Open the menu on the integration card and select **Disconnect**. Collection stops and Openlane removes its stored connection.
+To remove this integration, go to **Automation** > **Integrations** and select the **Installed** tab. Click **Disconnect** on the integration card. Collection stops and Openlane removes its stored connection.
 
 What happens in Azure depends on how you connected. For an Azure Lighthouse connection, Openlane also removes its delegation from every subscription delegated with your connection code. If that removal fails, remove the Openlane Defender for Cloud offer from **Service providers** in the Azure portal. For an admin consent connection, remove the Openlane enterprise application and its subscription role assignments in Azure to revoke access fully.
 

@@ -15,6 +15,7 @@ tags:
   - notifications
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -53,7 +54,7 @@ Resend is currently the only supported email provider.
 <Steps>
 
 1. Go to **Automation** > **Integrations** and find **Email**.
-1. Click **Configure** and provide the following:
+1. Click **View** on its card, then under **Connect**, provide the following:
 
    | Field | Required | Description |
    |---|---|---|
@@ -62,6 +63,8 @@ Resend is currently the only supported email provider.
    | `fromEmail` | Yes | The address your emails are sent from |
    | `companyName` | Yes | Company display name shown in the email footer |
    | `companyAddress` | No | Company mailing address shown in the footer for CAN-SPAM compliance |
+
+   <Screenshot src="/img/screenshots/integrations/email_configure" alt="Email integration page in Openlane with the connection settings" />
 
 1. Click **Save & Connect**.
 
@@ -96,7 +99,7 @@ To remove this integration:
 
 1. Go to **Automation** > **Integrations**
 1. Select the **Installed** tab
-1. Open the menu on the integration card and select **Disconnect**.
+1. Click **Disconnect** on the integration card
 
 </Steps>
 

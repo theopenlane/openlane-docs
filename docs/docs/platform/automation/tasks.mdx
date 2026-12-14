@@ -8,6 +8,7 @@ compliance:
   - "ISO 27001"
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Steps from '@site/src/components/Steps';
@@ -60,8 +61,14 @@ To create a template:
 <Steps>
 
 1. On the [Tasks page](https://console.theopenlane.io/automation/tasks), select **Create** → **From Scratch**.
+
+   <Screenshot src="/img/screenshots/tasks/create_menu" alt="Tasks page with the Create menu open on From Scratch and From Template" />
+
 1. Fill in the task the way you want every copy to start. An "Employee offboarding" template might hold the offboarding checklist in its details and link to your access control policy and its controls.
 1. Turn on **This is a template**.
+
+   <Screenshot src="/img/screenshots/tasks/template_form" alt="New task form with the This is a template switch" />
+
 1. Click **Save as template**, or click **Save as template and use** to also create the first task from it.
 
 </Steps>
@@ -72,6 +79,9 @@ To create a task from a template:
 
 1. Select **Create** → **From Template** and search for the template.
 1. Pick the template to open a new task form filled in from it.
+
+   <Screenshot src="/img/screenshots/tasks/template_picker" alt="Template picker for creating a task from a saved template" />
+
 1. Change what is specific to this task, such as the person being offboarded, then set the due date and the assignee if the template left it blank, and save.
 
 </Steps>

@@ -5,17 +5,35 @@ sidebar_position: 1
 sidebar_label: Overview
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Integrations Overview
 
 We built integrations to connect the tools you already run, such as identity providers, cloud platforms, code hosts, and collaboration tools, so their data feeds directly into Openlane. Each provider below links to its setup guide.
 
-To manage integrations, go to **Automation** > **Integrations**. The page is organized into three tabs:
+To manage integrations, go to **Automation** > **Integrations**. The page has two tabs.
 
-- **All:** available integrations you can connect now.
-- **Coming Soon:** integrations visible but not yet configurable.
-- **Installed:** integrations you have already connected, with health status and configuration details.
+**Browse Integrations** lists every integration, grouped by category. Filter by status (**All**, **Not Installed**, or **Coming Soon**) or by tag, or search by name, description, or tag. Each card opens the integration's page, where you connect it. Select a provider from the [list below](#providers) for its setup guide.
 
-Use the search bar to filter by name, description, or tags. Select a provider from the list below for its setup guide.
+<Screenshot src="/img/screenshots/integrations/catalog" alt="Integrations catalog in Automation with a card for each integration" />
+
+**Installed** shows one card for each integration you have connected. Filter by health (**All**, **Unhealthy**, or **Healthy**) to find connections that need attention. Each card shows where the integration is installed, when its last health check ran, a bar of recent runs, the credential it uses, and who installed it and when. From the card you can manage connections, view health, run a health check, or disconnect.
+
+<Screenshot src="/img/screenshots/integrations/installed" alt="Installed tab of the Integrations page listing connected integrations with their health" />
+
+## Health checks
+
+After you save a connection, Openlane runs a health check to confirm it can reach the provider. To check a connection again, select **Health Check** on its card.
+
+To see how a connection is doing over time, select **View Health**. The health page shows the connection's status, its last successful run, how many runs it had in the last 30 days, and when it last passed a health check. **Operations** shows each operation the integration runs, such as a directory sync, with its own health and the counts from its last run. **Run history** lists every run with its status, trigger, start time, duration, and how many records it persisted, changed, or failed to write.
+
+<Screenshot src="/img/screenshots/integrations/health" alt="Health page for an installed integration with status tiles, its operations, and run history" />
+
+Select a run to see its details: when it was queued, started, and finished, how long it took, and how many records it processed or failed. **Records written by this run** lists the records the run created or changed, grouped by type. A Google Workspace directory sync, for example, groups them into directory accounts, directory groups, and directory memberships. Records the run found unchanged are not listed.
+
+<Screenshot src="/img/screenshots/integrations/health_run" alt="Detail of the latest run of an integration with its status and the records it wrote" />
+
+## Filters and record ownership
 
 Some integrations accept a filter expression to narrow which records they ingest; see [Writing CEL Expressions](./cel) for a tutorial and common recipes.
 

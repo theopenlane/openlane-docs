@@ -14,6 +14,7 @@ tags:
   - dns
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 
 # Custom Domain
@@ -27,6 +28,8 @@ Setting up a vanity domain requires adding two DNS records with your domain prov
 <Steps>
 
 1. **Enter your domain.** In the Domain settings, enter your desired subdomain (e.g., `trust.yourcompany.com`) and click **Set**. You should see the DNS records you need to add.
+
+   <Screenshot src="/img/screenshots/trustcenter/custom_domain" alt="Domain settings with the preview and default Trust Center URLs and the vanity domain setup" />
 
 1. **Add a CNAME record** with your domain provider. It routes traffic to the Openlane infrastructure:
 

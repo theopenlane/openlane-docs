@@ -16,6 +16,7 @@ tags:
   - tokens
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -31,7 +32,7 @@ API Tokens are organization-scoped credentials designed for system integrations,
 To create any tokens, your organization must have a payment method on file.
 :::
 
-![API Tokens list](../../../../static/img/screenshots/auth/api_tokens_list.png)
+<Screenshot src="/img/screenshots/auth/api_tokens_list" alt="API Tokens page listing tokens with their scopes and expiration dates" />
 
 ### Scopes
 
@@ -57,7 +58,7 @@ We recommend following the principle of least privilege: grant only the minimum 
 1. Click **Create**
 1. Name the token and set an **Expiration**. Every production token should have one; **Never expires** is for break-glass cases you have a rotation plan for
 
-   ![Create API token form](../../../../static/img/screenshots/auth/api_tokens_create.png)
+   <Screenshot src="/img/screenshots/auth/api_tokens_create" alt="Create new token form with name, description, expiration, and permissions" />
 
 1. Under **Permissions**, expand each object type and select the actions the token should be allowed to perform. Use the search box to filter by object name, or click **SELECT ALL** to enable every scope (not recommended for production tokens).
 1. Click **Create Token** and copy the token value immediately; it is only shown once.
@@ -85,6 +86,9 @@ PATs provide user-specific programmatic access to Openlane APIs. They inherit th
 1. Select [**Personal Access Tokens**](https://console.theopenlane.io/developers/personal-access-tokens)
 1. Click **Create**
 1. Name the token, select the **Authorized Organizations** it can access (a PAT works across every organization you authorize it for), and set an expiration
+
+   <Screenshot src="/img/screenshots/auth/pat_create" alt="Create new token form for a personal access token with authorized organizations" />
+
 1. Click **Create Token** and copy the token value immediately; it is only shown once
 1. If a selected organization requires SSO enforcement, authorize the token for SSO access
 

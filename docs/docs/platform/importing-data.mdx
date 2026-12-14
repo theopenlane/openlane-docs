@@ -17,7 +17,8 @@ keywords:
   - import contacts
 ---
 
-import ImportPreview from '@site/src/components/ImportPreview';
+import Screenshot from '@site/src/components/Screenshot';
+
 
 # Import data from CSV
 
@@ -37,13 +38,13 @@ The import walks you through three steps: **Upload**, **Map fields**, and **Revi
 
 Drag and drop your CSV, or click to choose it. Files up to 10MB are accepted, and comma, semicolon, tab, and pipe delimiters are detected automatically. Openlane reads the header row and lists the columns it found. If some rows have a different number of values than the header, a warning tells you to check them in the preview before importing.
 
-<ImportPreview step="upload" />
+<Screenshot src="/img/screenshots/import/upload" alt="Import page for tasks with the CSV upload area" />
 
 ### Map fields
 
 Each column in your file is shown with example values and a suggested Openlane field. Openlane matches columns by exact name, by known aliases (for example `Vendor Name`, `Company Name`, and `Account Name` all map to `Name`), and by names that differ only in wording. The **Match** column shows how each suggestion was made, or `Manual` when you picked the field yourself.
 
-<ImportPreview step="map" />
+<Screenshot src="/img/screenshots/import/map" alt="Column mapping step matching CSV columns to task fields" />
 
 Pick a different field from the **Import as** dropdown to change a mapping, or choose `Ignore this column` to leave a column out. Extra columns can stay in your file, and empty columns are skipped. On a large file, use the tabs above the list or search by column name to find the columns that still need attention.
 
@@ -63,7 +64,7 @@ Anything that would block the import, such as a missing required column, two col
 
 The review step summarizes how many records will be created, how many fields are mapped, which columns are ignored, and what Openlane fills in for you, such as the source of each record. A preview shows the first rows as they will be imported, along with any values that were remapped or dates that were converted.
 
-<ImportPreview step="review" />
+<Screenshot src="/img/screenshots/import/review" alt="Review step previewing the tasks before they are imported" />
 
 If something in the preview looks wrong, click `Edit mapping` or `Back` to return to the previous step. When it looks right, click `Import`. Openlane shows a success message and returns you to the table you started from.
 

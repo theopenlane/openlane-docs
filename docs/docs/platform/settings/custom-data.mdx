@@ -13,6 +13,7 @@ tags:
   - configuration
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -24,7 +25,7 @@ Custom Data lets you shape how your compliance data is categorized without chang
 
 Custom Enums let you define structured dropdown values that shape how compliance data is categorized across Openlane: object types such as environments, scopes, control kinds, risk categories, and more.
 
-![Create Enum Screenshot](../../../static/img/screenshots/customdata/custom_enums.png)
+<Screenshot src="/img/screenshots/customdata/custom_enums" alt="Custom Enums tab listing enum values by category" />
 
 A Custom Enum is a predefined list of selectable values used throughout the platform to classify objects consistently. Unlike free-form fields, enums:
 
@@ -66,11 +67,11 @@ You are free to use system-managed values, ignore them, or supplement them with 
 1. Navigate to Organization Settings → Custom Data → Custom Enums
 1. Select the enum category (e.g., Environments)
 1. Click Create Enum, give the value a name (e.g., "Production"), and optionally a description and a color for dropdowns and reports
-1. Click Save
+1. Click **Create**
 
 </Steps>
 
-![Create Enum Screenshot](../../../static/img/screenshots/customdata/create_enum.png)
+<Screenshot src="/img/screenshots/customdata/create_enum" alt="Create enum form with name, description, and color" />
 
 You should see the new value in dropdowns across the platform immediately.
 
@@ -99,7 +100,10 @@ Tags allow teams to adapt quickly without requiring governance changes.
 
 1. Navigate to Organization Settings → Custom Data → Custom Tags
 1. Click Create Tag, name it, and optionally add a description and color. The field worth attention is **Aliases**: alternative names that resolve to the same tag, which keeps your taxonomy from fragmenting into near-duplicates ("hipaa", "HIPAA")
-1. Click Save
+
+   <Screenshot src="/img/screenshots/customdata/create_tag" alt="Create tag form with name, aliases, description, and color" />
+
+1. Click **Create**
 
 </Steps>
 

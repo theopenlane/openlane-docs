@@ -287,8 +287,8 @@ Anything the site emits as structured data follows the same rules as visible cop
   that is referencing it, or within the `/img/` directory
 * Filenames should be lowercase and descriptive of what they are referencing, with `_` used as work breaks
 * Avoid excessively large images
-* Prefer the real product over abstract art. To show a console view, use the theme-aware mockup components built on `ConsoleMockup` (such as `ImportPreview` or `ProgramWorkPreview`) instead of screenshots, so the image follows light and dark mode and carries no customer data
-* Never use screenshots that show customer names, customer data, or real people without anonymizing them first
+* Prefer the real product over abstract art. Show a console view with a screenshot pair in light and dark mode, placed with the `Screenshot` component so it follows the reader's theme (see [Screenshots](#screenshots))
+* Never use screenshots that show customer names, customer data, or real people. Capture console screens from the demo organization, which holds only fictional data
 * Use [lucide](https://lucide.dev/icons/) icons only; no emoji and no PNG icons
 
 Images function mostly the same as hyperlinks, but preceded by an exclamation
@@ -298,11 +298,29 @@ point and with alt text in place of the link text.
 ![Alt text](../img/.png)
 ```
 
+### Screenshots
+
+Console screenshots live in `static/img/screenshots/<area>/` as two files with the same name, `<name>.light.png` and `<name>.dark.png`. The `Screenshot` component loads both and shows the one that matches the reader's theme.
+
+```mdx
+import Screenshot from '@site/src/components/Screenshot';
+
+<Screenshot
+  src="/img/screenshots/auth/api_tokens_create"
+  alt="Create API token form with name, expiration, and permissions"
+/>
+```
+
+`src` is the shared path without the theme suffix or the extension. Place the screenshot under the step it illustrates, and crop it to the dialog, form, or panel that step names rather than the whole window.
+
+Screens from other products, such as the Tailscale admin console, keep a single image next to the page, since their theme is not ours to set.
+
+The build runs `task check-screenshots`, which fails when either file of a pair is missing or a `Screenshot` has no alt text. It also lists single-theme images still under `static/img/screenshots/` that need a pair.
+
 ## Accessibility
 
 * Meaningful images get alt text that describes the view they show ("Findings queue filtered to critical severity"), never "Screenshot" or "Dashboard"
 * Decorative images that sit beside their own visible label get empty alt text
-* Mockup components set `role="img"` with a one-sentence `aria-label` describing the view
 * Link text is unique on the page: name the destination instead of repeating "Learn more"
 * Every icon-only control has an `aria-label` that names its object
 
@@ -353,7 +371,7 @@ Examples:
 | Lists | No definition bullets; each list all fragments or all sentences; every list earns its place |
 | Claims | Every claim is specific and true of the product as it ships; nothing coming soon is described as live |
 | Terminology | Product names and objects match the terminology table |
-| Images | Mockups or anonymized screenshots, lucide icons, specific alt text |
+| Images | Console screenshots in light and dark pairs through `Screenshot`, demo organization data only, lucide icons, specific alt text |
 
 ## Attribution
 

@@ -15,6 +15,7 @@ keywords:
   - member management
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Steps from '@site/src/components/Steps';
 import Term from '@site/src/components/Term';
 
@@ -26,13 +27,15 @@ People become members of your organization through an invitation, by auto-joinin
 
 <Steps>
 
-1. Click **Invite Member**
+1. Click **Invite member**
 
 1. Enter the person's email address and select their role (see [Roles](#roles) below)
 
 1. Optionally assign them to specific groups
 
-1. Click **Send Invitation**
+   <Screenshot src="/img/screenshots/members/invite_member" alt="Invite member form with email addresses, role, and groups" />
+
+1. Click **Invite**
 
 </Steps>
 
@@ -63,6 +66,8 @@ Admins, members, and auditors can also hold additional roles, such as Compliance
 ## Managing members
 
 The Members section lists every current member, their role, and when they joined. The actions menu on each member's row holds the per-member controls: **Change Base Role**, **Manage Additional Roles**, **Mark as SSO Exempt**, **Mark as 2FA Enforced**, and **Remove Member**. Members can also leave the organization themselves at any time.
+
+<Screenshot src="/img/screenshots/members/members_list" alt="Members page listing people in the organization with their roles" />
 
 ## Joining automatically
 

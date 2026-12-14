@@ -16,10 +16,9 @@ tags:
   - programs
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
 import Supademo from '@site/src/components/Supademo';
 import Term from '@site/src/components/Term';
-import CreateProgramPreview from '@site/src/components/CreateProgramPreview';
-import ProgramWorkPreview from '@site/src/components/ProgramWorkPreview';
 
 # Programs
 
@@ -52,7 +51,7 @@ The program wizard walks you through setup and offers six starting points:
 
 If you chose frameworks during onboarding, the matching template is marked **Recommended** when you create your first program.
 
-<CreateProgramPreview />
+<Screenshot src="/img/screenshots/programs/create_program" alt="Create program wizard on the Select a Framework step" />
 
 To create one:
 
@@ -71,7 +70,7 @@ A program's status tracks the effort from planning through completion. The one b
 
 The **Work** tab on a program lists everything still to be done for it in one place. It covers every kind of object linked to the program, so you can see what is outstanding without opening each section of the console.
 
-<ProgramWorkPreview view="table" />
+<Screenshot src="/img/screenshots/programs/work_table" alt="Work tab of a program in table view" />
 
 ### Work status
 
@@ -102,7 +101,7 @@ The summary cards at the top count outstanding items by type. Click a card to sh
 
 Use the **My Work** quick filter to see items you own, or **Overdue tasks** to see tasks past their due date. The full filters cover status, object type, owner, and overdue tasks, and the search box matches names, titles, and ref codes.
 
-<ProgramWorkPreview view="board" />
+<Screenshot src="/img/screenshots/programs/work_board" alt="Work tab of a program in board view with items grouped by status" />
 
 :::info
 The Work tab loads up to 100 items per object type. When more than that match your filters, a message tells you how many are hidden. Narrow the filters to see the rest.
