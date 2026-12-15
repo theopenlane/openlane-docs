@@ -1,0 +1,119 @@
+---
+title: Email Templates
+description: Write and brand the emails your campaigns send
+sidebar_position: 3.5
+keywords:
+  - email template
+  - campaign email
+  - questionnaire email
+  - email branding
+tags:
+  - automation
+  - campaigns
+  - email
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+import Steps from '@site/src/components/Steps';
+
+# Email templates
+
+[Campaign](./campaigns.mdx) recipients are often vendors and customers outside your organization, and the email is the first thing they see of your request. An email template sets what that email says and how it looks, so the request arrives under your organization's name and branding. A questionnaire campaign can send without one, and a campaign without a questionnaire needs one to send anything.
+
+## Template types
+
+Every template has a type, chosen when you create it. The type decides which campaigns can use the template and how much of the email you write yourself.
+
+| Type | Used by | What you control |
+|---|---|---|
+| General | Every campaign without a questionnaire, such as an announcement or a reminder that links to a page outside Openlane | The whole email, including the button, its link, and the footer |
+| Questionnaire | Campaigns that send a [questionnaire](./assessments.mdx) | The wording around the questionnaire: subject, preview text, headline, body paragraphs, the button label, logos, and colors |
+
+A general template is a branded message in your organization's name. The footer carries your company identity, legal links, and an unsubscribe link, so recipients see your organization instead of Openlane.
+
+A questionnaire template keeps one part fixed: the button always opens the recipient's personal access link to the questionnaire. Openlane adds that link to every email it sends, so a customized questionnaire email always opens the questionnaire. You change the words and the branding around it.
+
+<Screenshot
+  src="/img/screenshots/campaigns/email_templates_list"
+  alt="Email Templates page listing templates with their status, author, and the number of campaigns that use each one"
+/>
+
+## Create a template
+
+<Steps>
+
+1. Go to **Automation** > **Email Templates** and click **Create Email Template**.
+1. Enter a **Name** and choose a **Type**. The type cannot be changed after you save the template.
+1. Fill in the **Configuration** fields. The form starts from default wording, and the **Preview** panel updates as you type.
+1. To personalize the email, copy a token from the **Variables** card, such as the recipient's first name or the campaign's due date, and paste it into any field.
+1. Leave **Active** on if campaigns should be able to use the template now, then click **Save Draft**.
+
+</Steps>
+
+You should see the template in the list with an **Active** badge, or a **Draft** badge if you turned **Active** off.
+
+<Screenshot
+  src="/img/screenshots/campaigns/email_template_editor"
+  alt="Create Email Template page with the name and type fields, configuration form, and a live preview of the email"
+/>
+
+### Personalize with variables
+
+A variable is a token such as `{{ .firstName }}` that Openlane replaces with a value for each recipient when the campaign sends. General templates can use details about the recipient, the campaign, and your company. Questionnaire templates can also use your organization's name and the questionnaire's name. The **Variables** card lists the tokens available for the template type you chose, each with a **Copy** button.
+
+Recipient names come from the name entered for each recipient when you add them to the campaign, split at the first space into a first and last name. A recipient added with only an email address has a blank name, and so does every test email. A blank variable renders as nothing, so "Hi `{{ .firstName }}`," arrives as "Hi ,". Write `` {{ .firstName | default `there` }} `` to fall back to a word of your choice when the name is missing. Wrap the fallback in backticks, not double quotes, because Openlane escapes double quotes when it saves the template.
+
+The **Preview** panel fills in a sample recipient with a name, so it never shows the fallback. To check it, send a test email from the campaign, which has no recipient name.
+
+### Match your brand colors
+
+Click **Detect Branding from Domain** in the **Configuration** card to pull the colors and logo from your website. Choose one of your organization's domains and click **Detect branding**. The scan can take a few minutes, and if the domain was scanned recently you can click **Use detected branding** to skip a new scan.
+
+When the scan finishes, review the detected values, clear any you do not want, and click **Apply to template**. Nothing is saved until you save the template, and your [Trust Center](../trust-center/branding.mdx) branding is not changed.
+
+<Screenshot
+  src="/img/screenshots/campaigns/email_template_detect_branding"
+  alt="Detect branding from domain dialog with a domain selected"
+/>
+
+If your website uses a dark theme, Openlane leaves the background and text colors unselected by default, because many email clients display dark emails poorly. To undo color changes, click **Reset colors** on a section of the form, or the reset button beside a single color.
+
+Detecting branding runs a domain scan, so it needs at least one domain on your organization and permission to run scans. If you cannot run scans, ask an organization admin to detect the branding for you.
+
+## Manage templates
+
+The **Email Templates** list shows each template's status, who created it, and how many campaigns use it. From a template's actions menu you can:
+
+* Mark it active or disable it. Only active templates appear when you choose an email for a campaign, and disabling a template does not change campaigns that already use it.
+* Duplicate it, which creates an inactive copy you can edit without touching the original.
+* Preview the rendered email.
+* Delete it.
+
+Click **Used in** on a template to see the campaigns linked to it, and to link or unlink a campaign from there.
+
+## Template, branding, and sender
+
+The template controls what the email says and how it looks. The [email integration](../integrations/email.mdx) controls the address it comes from, so recipients see your sending domain instead of a shared Openlane address. Trust Center update emails do not use a template and take their look from your [Trust Center branding](../trust-center/branding.mdx).
+
+## FAQ
+
+<details>
+<summary>Can I use one template for both questionnaire and non-questionnaire campaigns?</summary>
+
+No. A questionnaire campaign accepts only a questionnaire template, and other campaigns accept only a general template. Create one template of each type if you run both kinds of campaign.
+
+</details>
+
+<details>
+<summary>Do I have to create a template before sending a questionnaire?</summary>
+
+No. A questionnaire campaign sends the system email by default, which names your organization and the questionnaire and contains the recipient's access link. Create a questionnaire template only when you want to change that wording or branding.
+
+</details>
+
+<details>
+<summary>Why does my template not appear when I choose an email for a campaign?</summary>
+
+The list shows only active templates of the type that campaign accepts. Check that the template is marked active and that its type matches the campaign.
+
+</details>

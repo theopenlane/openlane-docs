@@ -12,6 +12,7 @@ compliance:
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Term from '@site/src/components/Term';
+import Screenshot from '@site/src/components/Screenshot';
 
 # Campaigns
 
@@ -19,16 +20,15 @@ A campaign sends one request to many recipients and tracks every response: a pol
 
 ## Campaign Types
 
-The type tells the campaign what kind of work it is coordinating and what gets attached:
+The type follows from what the campaign sends. Choosing a questionnaire makes it a questionnaire campaign, and a campaign without one sends only an email.
 
-| Type | What it sends | Typically attached |
-| ---- | ------------- | ------------------ |
-| Questionnaire | A questionnaire built from an [assessment](./assessments.mdx) | The assessment definition |
-| Policy attestation | An acknowledgement request for a policy | The policy content or template |
-| Training | A training acknowledgement | Training material |
-| Vendor assessment | A due-diligence questionnaire aimed at third parties | An assessment plus vendor contacts |
-| Trust center update | A notification to your trust center subscribers | Your trust center |
-| Custom | Anything else you need to distribute and track | An email template |
+| Type | What it sends | Use it for |
+| ---- | ------------- | ---------- |
+| Questionnaire | A [questionnaire](./assessments.mdx) each recipient completes through a personal link | Anything that needs a recorded response, such as a policy sign-off, a training acknowledgement, or a vendor security review |
+| Custom | An [email template](./email-templates.mdx) with no questionnaire | Announcements and reminders that link to a page outside Openlane |
+| Trust Center update | A notification to your Trust Center subscribers | Telling customers about changes to your [Trust Center](../trust-center/notifications.mdx) |
+
+A policy sign-off is a questionnaire campaign that sends an existing questionnaire linked to the policy, so each completed response attests to that policy.
 
 ## The Campaign Lifecycle
 
@@ -64,9 +64,29 @@ This is what keeps quarterly policy attestations and annual vendor reviews runni
 
 ## Email Delivery and Branding
 
-Campaign email goes out through the [email integration](../integrations/email.mdx), so you control the sender address rather than everything arriving from a shared Openlane one. Content comes from an email template, which can carry file attachments (a policy PDF alongside its attestation request, for example). Branding is configurable end to end: logo, colors, footer, company details, and the legal links in the message.
+A campaign uses either a questionnaire or an email template, never both, and that choice decides which emails it can send. The content of every campaign email comes from an [email template](./email-templates.mdx), and the [email integration](../integrations/email.mdx) controls the address it comes from, so recipients see your sending domain rather than a shared Openlane address.
 
-For questionnaire campaigns, the email each recipient receives contains their personal access link to the questionnaire; how that link works, and how recipients respond without needing an Openlane account, is covered in [Assessments](./assessments.mdx#how-recipients-respond).
+### Campaigns with an email template
+
+A campaign without a questionnaire, such as an announcement or a reminder that links to a page outside Openlane, sends a general email template. The template carries the whole message, including the button and where it links, along with your logo, colors, and footer. In the **Create Campaign** sheet, choose the template on the **Email Template** step. If you do not see the one you need, click **Create an email template** to open the editor in a new tab.
+
+<Screenshot
+  src="/img/screenshots/campaigns/campaign_email_template_step"
+  alt="Email Template step of the Create Campaign sheet with the email template selector"
+/>
+
+### Campaigns with a questionnaire
+
+A questionnaire campaign sends an email that contains each recipient's personal access link. On the **Email Template** step, choose **System email** to send the default questionnaire email, which names your organization and the questionnaire and needs no setup. Choose **Customize email** to send a questionnaire email template instead, either an existing one or a new one you write in place with **Create new**, prefilled with the default wording.
+
+<Screenshot
+  src="/img/screenshots/campaigns/campaign_questionnaire_email_step"
+  alt="Email Template step of the Create Campaign sheet for a questionnaire campaign with System email and Customize email options"
+/>
+
+A questionnaire template changes the wording and branding around the access link, never the link itself, so a customized email always opens the questionnaire. How the link works, and how recipients respond without an Openlane account, is covered in [Questionnaires](./assessments.mdx#how-recipients-respond).
+
+Openlane checks the pairing whenever a campaign's template or type changes: a questionnaire campaign accepts only a questionnaire template, and every other campaign accepts only a general template. To change the email after the campaign is created, open the campaign and use the **Email template** card in its setup view.
 
 ## FAQ
 
@@ -99,8 +119,8 @@ Yes. Each recipient tracks delivery, open, and click events reported by the emai
 ```csv
 # Create campaign
 Name,CampaignType,Status,DueDate,IsRecurring,RecurrenceFrequency
-Q2 Security Policy Acknowledgment,POLICY_ATTESTATION,DRAFT,2026-04-15T00:00:00Z,true,QUARTERLY
-Vendor Security Questionnaire 2026,VENDOR_ASSESSMENT,DRAFT,2026-05-01T00:00:00Z,false,
+Q2 Security Policy Acknowledgment,QUESTIONNAIRE,DRAFT,2026-04-15T00:00:00Z,true,QUARTERLY
+Vendor Security Questionnaire 2026,QUESTIONNAIRE,DRAFT,2026-05-01T00:00:00Z,false,
 ```
 
 ```csv
@@ -118,7 +138,7 @@ mutation {
   createCampaign(
     input: {
       name: "Q2 Security Policy Acknowledgment"
-      campaignType: POLICY_ATTESTATION
+      campaignType: QUESTIONNAIRE
       status: DRAFT
       isRecurring: true
     }
@@ -178,12 +198,12 @@ if err != nil {
 ```bash
 openlane campaign create \
   --name "Q2 Security Policy Acknowledgment" \
-  --type POLICY_ATTESTATION \
+  --type QUESTIONNAIRE \
   --status DRAFT
 
 openlane campaign create-with-targets \
   --name "Vendor Security Questionnaire 2026" \
-  --type VENDOR_ASSESSMENT \
+  --type QUESTIONNAIRE \
   --targets-file targets.csv
 
 openlane campaign update \
