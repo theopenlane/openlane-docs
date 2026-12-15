@@ -10,13 +10,11 @@ secrets:
   - CORPUS_BUCKET
 
 steps:
-  - label: ":google-cloud: publish docs RAG corpus"
+  - label: ":googlecloud: publish docs RAG corpus"
     key: "corpus"
     if: build.tag != null
     agents:
-      queue: $LARGE_RUNNER_QUEUE
-      size: $RUNNER_LARGE
-      location: "NYC"
+      queue: self-hosted-standard
     plugins:
       - gcp-workload-identity-federation#v1.6.0:
           audience: "$$GCP_WIF_AUDIENCE"
@@ -65,7 +63,6 @@ steps:
     agents:
       queue: $LARGE_RUNNER_QUEUE
       size: $RUNNER_LARGE
-      location: "NYC"
     cancel_on_build_failing: true
     plugins:
       - docker#v5.14.0:
