@@ -22,7 +22,7 @@
     "estree-util-value-to-estree": "^3.4.0",
     "lucide-react": "^1.0.0",
     "mdast-util-to-string": "^4.0.0",
-    "motion": "^14.2.0",
+    "motion": "^15.0.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
