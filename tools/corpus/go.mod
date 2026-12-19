@@ -3,7 +3,7 @@ module github.com/theopenlane/openlane-docs/tools/corpus
 go 1.27.4
 
 require (
-	cloud.google.com/go/aiplatform v1.127.1
+	cloud.google.com/go/aiplatform v1.128.0
 	cloud.google.com/go/storage v1.72.0
 	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.2
 	github.com/PuerkitoBio/goquery v1.14.0
