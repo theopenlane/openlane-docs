@@ -1,0 +1,45 @@
+---
+title: "CDS-CSO-IRP"
+description: "Include Relevant Policies"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-IRP
+
+<ControlMeta
+  refCode={"CDS-CSO-IRP"}
+  name={"Include Relevant Policies"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply all relevant policies and procedures in the FedRAMP <Term t="certification-data">Certification Data</Term>, including a human-readable and <Term t="machine-readable">machine-readable</Term> reference that explains at least the following about each included policy and procedure:
+
+</ControlMeta>
+
+## Following information
+
+- Name of policy or procedure
+- Name of file, document, web page, etc.
+- Brief summary of policy or procedure
+- Word count of document
+- Current version
+- Date of last update
+- Related <Term t="fedramp-practices">FedRAMP Practices</Term> (if applicable)
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Explanation of how to access this information. |
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **FedRAMP Practices** - The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc. that are expected to be in place by FedRAMP to demonstrate that information resources are properly protected, expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules.
+- **Machine-Readable** - Has the meaning from 44 U.S. Code § 3502 (18) which is "the term "machine-readable", when used with respect to data, means data in a format that can be easily processed by a computer without human intervention while ensuring no semantic meaning is lost"

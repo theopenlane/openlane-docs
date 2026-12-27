@@ -1,0 +1,206 @@
+---
+title: Runs and history
+sidebar_label: Runs and history
+sidebar_position: 5
+sidebar_class_name: sidebar-coming-soon
+description: What starts a workflow run, how it moves through its actions, and how to read its timeline
+keywords:
+  - workflow runs
+  - workflow instance
+  - workflow history
+  - workflow timeline
+  - workflow cooldown
+tags:
+  - workflows
+  - automation
+  - audit
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import StatusChip from '@site/src/components/StatusChip';
+
+# Runs and history <StatusChip status="coming-soon" />
+
+A run is one execution of a workflow definition for one object. The API calls it a workflow instance. Each run keeps its state, the assignments it created, and a timeline of events, so you can see what a workflow did and why it stopped.
+
+## What starts a run
+
+A run starts when an object is created, updated, or deleted and the change matches a definition for that object type. The engine checks the following, in order:
+
+1. The definition is active and is not a draft.
+1. One of the definition's triggers matches the operation and the fields or relationships that changed.
+1. Every condition in the definition evaluates to true.
+1. No run of the same definition is already in progress for the object, and the definition's cooldown has passed.
+
+A change that fails any of these checks starts no run for that definition, and nothing is recorded for it. Runs start from changes only. A definition cannot start a run on a schedule.
+
+### One run at a time
+
+While a run is running or paused, the same definition does not start a second run for the same object. For pre-commit approvals the check is made for each set of gated fields, so approvals for different field sets on one object can be open together.
+
+### Cooldown
+
+A definition's `cooldownSeconds` sets a quiet period per object. After a run starts, the same definition does not start another run for that object until the cooldown has passed, measured from when the earlier run was created. A cooldown of `0` turns the check off.
+
+## How a run moves
+
+A run executes its actions in the order the definition lists them.
+
+```mermaid
+flowchart TD
+    A[Run starts] --> B[Next action]
+    B --> C{when expression}
+    C -->|False| D[Action skipped]
+    C -->|True or not set| E{Approval or review?}
+    E -->|No| F[Action executes]
+    E -->|Yes| G[Assignments created, run paused]
+    G --> H{Decisions}
+    H -->|Requirement met| I[Run resumes]
+    H -->|Rejected| J[Run fails]
+    F -->|Error| J
+    F -->|Success| K{More actions?}
+    D --> K
+    I --> K
+    K -->|Yes| B
+    K -->|No| L[Run completes]
+```
+
+A run is in one of these states:
+
+| State | Meaning |
+| ----- | ------- |
+| `RUNNING` | The run is executing actions |
+| `PAUSED` | The run is waiting on approval or review assignments |
+| `COMPLETED` | Every action finished or was skipped, or an admin force-completed the run |
+| `FAILED` | An action failed, a required approval was rejected, or the run was cancelled |
+
+An `INTEGRATION` action also holds the run until its operation finishes. See [workflow actions](./actions.mdx#integration).
+
+## When a run fails
+
+A run fails when one of its actions returns an error, such as a webhook that fails on every attempt or an email action with no recipients. It also fails when a required approver rejects. The actions after the failure do not run, and a change that was held for approval is not applied.
+
+A failed run no longer blocks the object. The next matching change starts a new run, subject to the cooldown.
+
+An organization admin can cancel a run that is in progress or force it to complete. See [what an admin can do](./approvals.mdx#what-an-admin-can-do).
+
+## The definition snapshot
+
+When a run starts, it stores a copy of the definition document as it was at that moment. The run reads its actions from that copy, so editing a definition does not change the actions of runs that are already in progress.
+
+There is one exception. When the fields waiting on a pre-commit approval are edited again, the run restarts from its first action and takes the definition as it is at that point.
+
+## The timeline
+
+Every run records events as it goes. Each event has a type, a time, and a payload with the details.
+
+| Event type | Recorded when |
+| ---------- | ------------- |
+| `WORKFLOW_TRIGGERED` | The run starts |
+| `ASSIGNMENT_CREATED` | An approval or review assignment is created |
+| `ACTION_COMPLETED` | An action finishes. The payload says whether it succeeded, was skipped, or failed, and for approvals it includes the counts. |
+| `ASSIGNMENT_INVALIDATED` | Decisions are reset because the proposal was edited |
+| `WORKFLOW_COMPLETED` | The run ends, including when an admin cancels or force-completes it |
+
+## Reading runs and events
+
+List runs with the `workflowInstances` query and filter by state, by definition, or by the object the run is for. A run's events and assignments are available on the run itself.
+
+<Tabs groupId="api-format" queryString>
+  <TabItem value="graphql" label="GraphQL">
+
+```graphql
+query {
+  workflowInstances(
+    first: 20
+    where: { controlID: "01J9CTRL111111111111111111", stateIn: [RUNNING, PAUSED] }
+    orderBy: [{ field: created_at, direction: DESC }]
+  ) {
+    edges {
+      node {
+        id
+        state
+        workflowDefinitionID
+        currentActionIndex
+        createdAt
+      }
+    }
+  }
+}
+```
+
+```graphql
+query {
+  workflowInstance(id: "01J9WFRUN11111111111111111") {
+    id
+    state
+    definitionSnapshot
+    workflowEvents(first: 50, orderBy: [{ field: created_at, direction: ASC }]) {
+      edges {
+        node {
+          eventType
+          createdAt
+          payload
+        }
+      }
+    }
+    workflowAssignments(first: 50) {
+      edges {
+        node {
+          id
+          label
+          status
+          decidedAt
+        }
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="go-client" label="Go Client">
+
+```go
+first := int64(20)
+paused := enums.WorkflowInstanceStatePaused
+controlID := "01J9CTRL111111111111111111"
+
+runs, err := client.GetWorkflowInstances(ctx, &first, nil, nil, nil, &graphclient.WorkflowInstanceWhereInput{
+ ControlID: &controlID,
+ State:     &paused,
+}, nil)
+if err != nil {
+ return err
+}
+
+for _, edge := range runs.WorkflowInstances.Edges {
+ fmt.Println(edge.Node.ID, edge.Node.State)
+}
+
+runID := "01J9WFRUN11111111111111111"
+eventsFirst := int64(50)
+
+events, err := client.GetWorkflowEvents(ctx, &eventsFirst, nil, nil, nil, &graphclient.WorkflowEventWhereInput{
+ WorkflowInstanceID: &runID,
+}, nil)
+if err != nil {
+ return err
+}
+
+for _, edge := range events.WorkflowEvents.Edges {
+ fmt.Println(edge.Node.CreatedAt, edge.Node.EventType)
+}
+```
+
+  </TabItem>
+  <TabItem value="cli" label="CLI">
+
+```bash
+openlane workflowInstance get --first 20
+openlane workflowInstance get --id "01J9WFRUN11111111111111111" --show-assignments
+```
+
+  </TabItem>
+</Tabs>

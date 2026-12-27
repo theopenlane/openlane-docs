@@ -1,0 +1,31 @@
+---
+title: "CCM-OCR-LSI"
+description: "Limit Sensitive Information"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-OCR-LSI
+
+<ControlMeta
+  refCode={"CCM-OCR-LSI"}
+  name={"Limit Sensitive Information"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Ongoing Certification Reports"}
+  requirementLevel={"MUST NOT"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST NOT"}, {class: "B", applicable: true, level: "MUST NOT"}, {class: "C", applicable: true, level: "MUST NOT"}, {class: "D", applicable: true, level: "MUST NOT"}]}
+>
+
+Providers MUST NOT irresponsibly disclose sensitive information in an <Term t="ongoing-certification-report">Ongoing Certification Report</Term> that would <Term t="likely">likely</Term> have an adverse effect on the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certification Report** - A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.
+- **Likely** - A reasonable degree of probability based on context.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Ongoing Certification Report (OCR)** - A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

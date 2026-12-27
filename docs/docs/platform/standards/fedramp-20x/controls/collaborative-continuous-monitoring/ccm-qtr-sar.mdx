@@ -1,0 +1,37 @@
+---
+title: "CCM-QTR-SAR"
+description: "Schedule Around Reports"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-QTR-SAR
+
+<ControlMeta
+  refCode={"CCM-QTR-SAR"}
+  name={"Schedule Around Reports"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Quarterly Reviews"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD <Term t="regularly">regularly</Term> schedule <Term t="quarterly-review">Quarterly Reviews</Term> to occur at least 3 business days after releasing an <Term t="ongoing-certification-report">Ongoing Certification Report</Term> AND within 10 business days of such release.
+
+</ControlMeta>
+
+## Timeframes
+
+| Timeframe |
+| --- |
+| 3 to 10 bizdays |
+
+## Defined terms
+
+- **FedRAMP Certification Report** - A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Ongoing Certification Report (OCR)** - A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.
+- **Regularly** - Performing the activity on a consistent, predictable, and repeated basis, at set intervals, automatically if possible, following a documented plan. These intervals may vary as appropriate between different activities.

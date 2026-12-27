@@ -1,0 +1,79 @@
+---
+title: "CDS-CSO-UTC"
+description: "Use Trust Centers"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-UTC
+
+<ControlMeta
+  refCode={"CDS-CSO-UTC"}
+  name={"Use Trust Centers"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+/>
+
+## Statements
+
+- Providers MAY use a FedRAMP-compatible trust center to store and share FedRAMP <Term t="certification-data">Certification Data</Term> with <Term t="all-necessary-parties">all necessary parties</Term>.
+- Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP <Term t="certification-data">Certification Data</Term> with <Term t="all-necessary-parties">all necessary parties</Term>.
+
+## Class requirements
+
+<details>
+<summary>Class A</summary>
+
+Providers MAY use a FedRAMP-compatible trust center to store and share FedRAMP <Term t="certification-data">Certification Data</Term> with <Term t="all-necessary-parties">all necessary parties</Term>.
+
+**Guidance**
+
+- If a provider already uses a basic trust center service that isn't FedRAMP-compatible, it may continue to do so but should be aware of the limitations and plan to transition to a more advanced trust center that will support federal assurance requirements in the long run. Some sort of trust center is still necessary, please don't expect to just email security materials back and forth!
+
+</details>
+
+<details>
+<summary>Class B</summary>
+
+Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP <Term t="certification-data">Certification Data</Term> with <Term t="all-necessary-parties">all necessary parties</Term>.
+
+**Guidance**
+
+- Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC).
+
+</details>
+
+<details>
+<summary>Class C</summary>
+
+Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP <Term t="certification-data">Certification Data</Term> with <Term t="all-necessary-parties">all necessary parties</Term>.
+
+**Guidance**
+
+- Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC).
+
+</details>
+
+<details>
+<summary>Class D</summary>
+
+Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP <Term t="certification-data">Certification Data</Term> with <Term t="all-necessary-parties">all necessary parties</Term>.
+
+**Guidance**
+
+- Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC).
+
+</details>
+
+## Artifact schema
+
+- [FedRAMP Certification Package Overview (FRC-CSO-PKG)](https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json)
+
+## Defined terms
+
+- **All Necessary Parties** - All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications. This always includes FedRAMP and any agency customer who is using the cloud service offering, but may include additional parties depending on agreements made by the cloud service provider (such as consultants or independent assessors). Potential agency customers or third-party cloud service providers should also be included in most cases but this is not a mandatory requirement under FedRAMP because the cloud service provider may choose who they wish to do business with.
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Trust Center** - A secure repository or service used by cloud service providers to store and share FedRAMP Certification Data. Trust centers are the complete and definitive source for FedRAMP Certification Data and must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible.

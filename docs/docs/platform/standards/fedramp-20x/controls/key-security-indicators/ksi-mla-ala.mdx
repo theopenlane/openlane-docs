@@ -1,0 +1,95 @@
+---
+title: "KSI-MLA-ALA"
+description: "Authorizing Log Access"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-MLA-ALA
+
+<ControlMeta
+  refCode={"KSI-MLA-ALA"}
+  name={"Authorizing Log Access"}
+  category={"Key Security Indicators"}
+  subcategory={"Monitoring, Logging, and Auditing"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+A least-privileged, role and attribute-based, and just-in-time access authorization model is used and <Term t="persistently">persistently</Term> reviewed for access to log data based on organizationally defined data sensitivity.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI asks who can read your audit logs, and the acceptable answer is "nobody, until they justify it." You need to prove:
+
+1. No human identity has **standing** read access to log data. No user or group carries an attached policy that can read your audit trail whenever it likes; log access is earned at need through just-in-time role assumption.
+2. The roles that *do* grant log-read are trust-scoped, assumable only by enumerated accounts, an SSO provider, or specific services, never by `Principal: *`.
+3. The places logs land are themselves locked down: no public exposure, no wildcard grants on the bucket or store that holds the audit trail.
+4. The just-in-time authorization model exists as a documented, reviewed workflow, not just an accident of your IAM layout.
+
+One scope note grounded in the FRMR JSON: this indicator varies by class, it is marked **Optional** for Class B and required for Class C.
+
+The most common way CSPs fail it: a long-lived "read-only" policy attached to an ops group for convenience, which quietly includes `s3:GetObject` or `logs:*` over the CloudTrail destination, standing log access for every member of the group.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+What you need in place:
+
+- **No standing log-read on users or groups.** Any attached policy that allows a log-read action, `s3:GetObject`, `logs:GetLogEvents`, `logs:FilterLogEvents`, `logs:StartQuery`, `logs:GetQueryResults`, `cloudtrail:LookupEvents`, or wildcards like `s3:Get*`, `logs:*`, `cloudtrail:*`, `*`, on a log destination ARN (or on `Resource: *`) fails the identity. Groups fail with the member count reported, since one grant multiplies across every member.
+- **Trust-scoped log-read roles.** Roles whose attached policies grant log-read pass only if their trust policy is scoped (specific accounts, SAML provider, or services). A trust policy allowing assumption by `Principal: *` fails. Service roles are excluded from scoring.
+- **Protected log buckets.** Every S3 bucket that is a CloudTrail destination must have all four public-access-block flags on (`block_public_acls`, `ignore_public_acls`, `block_public_policy`, `restrict_public_buckets`) and no bucket policy statement granting a log-read action to a wildcard principal.
+- **No god-mode policies.** Attached customer-managed policies that allow a log-read action on `Resource: *` fail regardless of who holds them. AWS-managed and unattached policies are excluded.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+- **No broad-reader assignments at root scope.** A role assignment fails when it grants one of the broad log-reading built-in roles, Reader, Log Analytics Reader, Monitoring Reader, Storage Blob Data Reader, Owner, or Contributor, at scope `/` to a User, Group, or ForeignGroup. Assignments at narrower scopes, or to service principals, are excluded.
+- **No broadly assignable custom log-reader roles.** A custom role fails when its permissions include `*` or actions under log-read prefixes (`Microsoft.OperationalInsights/workspaces/`, `Microsoft.Insights/logs/`, `Microsoft.Insights/logProfiles/`, `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/`) *and* its assignable scopes include `/`.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+All other bindings are excluded from scoring.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+A passing evaluation contains, per signal:
+
+- `aws:iam_users`: no in-scope IAM user holds standing log-read on a CloudTrail destination (assertion `aws_iam_user_no_standing_log_read`). Users with no log-read grant do not appear at all.
+- `aws:iam_groups`: same assertion for groups, with affected member counts (`aws_iam_group_no_standing_log_read`).
+- `aws:iam_roles`: each non-service role that grants log-read shows a scoped-trust summary such as "trust scoped to account 123456789012, SAML provider (JIT path)" (`aws_iam_role_log_read_trust_scoped`).
+- `aws:s3_buckets`: each CloudTrail destination bucket blocks public access and has no broad bucket-policy grant (`aws_s3_log_bucket_protections`).
+- `aws:iam_policies`: no attached customer-managed policy grants log-read on `Resource: *` (`aws_iam_policy_no_broad_log_read`).
+- `azure:iam`: no broad-reader role assignment at root scope and no broadly assignable custom log-reader role.
+- `gcp:iam`: no public-principal binding to a log-reader role.
+- `manual:log_access_authorization`: your uploaded JIT log-access workflow evidence, no older than 365 days.
+
+Scope is per-resource and filter-first: only resources relevant to log access count toward the score, and the manual signal always adds one item to the denominator. The manual evidence is the only freshness-gated input (365 days); cloud signals reflect the latest connector scan.
+
+## Common gaps
+
+1. **Standing user grants.** An IAM user with an attached policy allowing `s3:GetObject` on the trail bucket, or `logs:*` on `Resource: *`.
+2. **Group-amplified access.** One log-read policy on an ops group silently authorizes every member, the finding reports how many people are affected.
+3. **Wildcard trust on the break-glass role.** The log-read role exists for JIT, but its trust policy allows `Principal: *`, anyone can assume it, so it is not JIT at all.
+4. **Unprotected log bucket.** The CloudTrail destination bucket is missing one of the four public-access-block flags, or its bucket policy grants `s3:Get*` to a wildcard principal.
+5. **Root-scope broad readers (Azure) / public log-viewer bindings (GCP).** Reader, Owner, or Contributor assigned to a user or group at `/`; or `roles/logging.viewer`-class roles bound to `allUsers` / `allAuthenticatedUsers`.
+6. **Missing or stale JIT workflow evidence.** No `manual:log_access_authorization` upload, or the latest one is older than 365 days, the manual slot fails even if every cloud signal passes.
+
+## References
+
+- NIST SP 800-53 Rev 5: SI-11

@@ -1,0 +1,52 @@
+---
+title: "CDS-CSO-RIS"
+description: "Responsible Information Sharing"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-RIS
+
+<ControlMeta
+  refCode={"CDS-CSO-RIS"}
+  name={"Responsible Information Sharing"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST provide sufficient information in FedRAMP <Term t="certification-data">Certification Data</Term> to support agency authorization decisions but SHOULD NOT include sensitive information that would <Term t="likely">likely</Term> enable a threat actor to gain unauthorized access, cause harm, disrupt operations, or otherwise have a negative adverse impact on the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Examples
+
+### Tips on sensitive information in FedRAMP Certification Data
+
+**Key tests**
+
+- Passwords, API keys, access credentials, etc.
+- Excessive detail about methodology that exposes weaknesses
+- Personally identifiable information about employees
+
+**Examples**
+
+- DON'T: "In an emergency, an administrator with physical access to a system can log in using "secretadmin" with the password "pleasewutno""
+- DO: "In an emergency, administrators with physical access can log in directly."
+- DON'T: "All backup MFA credentials are stored in a SuperSafe Series 9000 safe in the CEOs office."
+- DO: "All backup MFA credentials are stored in a UL Class 350 safe in a secure location with limited access."
+- DON'T: "During an incident, the incident response team lead by Jim Smith (555-0505) will open a channel at the conference line (555-0101 #97808 passcode 99731)..."
+- DO: "During an incident, the incident response team will coordinate over secure channels."
+
+## Guidance
+
+- This is not a license to exclude accurate risk information, but specifics that would likely lead to compromise should be abstracted. A breach of confidentiality with FedRAMP Certification Data should be anticipated by a secure cloud service provider.
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Likely** - A reasonable degree of probability based on context.

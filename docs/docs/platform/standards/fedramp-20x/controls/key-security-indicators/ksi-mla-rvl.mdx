@@ -1,0 +1,57 @@
+---
+title: "KSI-MLA-RVL"
+description: "Reviewing Logs"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# KSI-MLA-RVL
+
+<ControlMeta
+  refCode={"KSI-MLA-RVL"}
+  name={"Reviewing Logs"}
+  category={"Key Security Indicators"}
+  subcategory={"Monitoring, Logging, and Auditing"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Logs are <Term t="persistently">persistently</Term> reviewed and audited.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+Collecting logs is the other MLA indicators' job; this one asks whether anyone **looks at them**, persistently. Review is proven by the state of your alerting and triage tooling, not by a policy document:
+
+1. Alerts derived from logs actually reach humans, every notification route ends at a real receiver (a person, channel, or on-call integration), not a dead end.
+2. Security detections get triaged: nothing sits in "new" status, because "new" means no human has looked.
+3. High-impact detections are driven to closure, not just acknowledged, critical and high findings must be resolved, not merely moved out of the inbox.
+4. Incidents raised from log review move through a workflow with recorded state changes.
+
+Because review lives in this tool layer, coverage is provider-neutral: the same signals attest review of logs originating from AWS, Azure, and GCP alike. The most common way CSPs fail it: a healthy pipeline feeding a detection queue where findings pile up in "new" for weeks, collection without review.
+
+## Evidence example
+
+A passing evaluation contains three per-resource signals (no manual-evidence slot; results reflect the latest connector scan):
+
+- `grafana:alert_rules`: evaluated here against Grafana notification policies: each policy has a receiver configured, so firing alerts reach someone (assertion `grafana_alert_rules`). A policy with no receiver fails with "alerts won't reach anyone."
+- `crowdstrike:detections`: each detection has been triaged past `new` status, **and** any detection with `critical` or `high` severity also has a closed timestamp (assertion `crowdstrike_detections`). Untriaged or unresolved high-severity detections fail.
+- `servicenow:incidents`: each incident has moved beyond the New state (state `1`/`new` fails), someone reviewed and progressed it (assertion `servicenow_incidents`).
+
+## Common gaps
+
+1. **Receiver-less notification policies.** The alert rule fires, the notification policy matches, and the alert goes nowhere, a routing tree edited during an org change and never re-pointed at a contact.
+2. **Detections stuck in "new."** The EDR queue accumulates findings no analyst has opened. Every detection still in `new` (or with no status at all) fails, this is the single clearest "logs are not reviewed" signal.
+3. **Acknowledged-but-never-closed criticals.** A critical or high detection moved to "in progress" months ago with no closure.
+4. **Incidents parked in New.** ServiceNow tickets auto-created from alerts that nobody picks up, state `1` is treated as unreviewed.
+5. **Review happens, tooling disconnected.** Analysts triage in a tool the platform cannot see, so no automated evidence exists. Connect the tools where triage actually occurs, or the KSI has nothing to score.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-2(4), AC-6(9), AU-2, AU-6, AU-6(1), SI-4, SI-4(4)

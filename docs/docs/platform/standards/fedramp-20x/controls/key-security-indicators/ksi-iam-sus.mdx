@@ -1,0 +1,77 @@
+---
+title: "KSI-IAM-SUS"
+description: "Responding to Suspicious Activity"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-IAM-SUS
+
+<ControlMeta
+  refCode={"KSI-IAM-SUS"}
+  name={"Responding to Suspicious Activity"}
+  category={"Key Security Indicators"}
+  subcategory={"Identity and Access Management"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Accounts with privileged access are disabled or otherwise secured in <Term t="vulnerability-response">response</Term> to suspicious activity.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Vulnerability Response** - The systematic process of tracking, evaluating, mitigating, monitoring, remediating, assessing exploitation, reporting, and otherwise managing detected vulnerabilities.
+
+## Plain English
+
+This KSI is the response half of identity security: when something looks wrong on a privileged account, it gets disabled or otherwise secured, automatically. Three things to prove:
+
+1. **A detection layer is actually on.** Per provider, at least one automated suspicious-activity detector is live: GuardDuty or Security Hub in AWS, Security Defaults (Smart Lockout + risk-based sign-in) in Azure, Security Command Center in GCP.
+2. **The automatic-disable workflow, with its timing, is documented and demonstrated.** AC-2(13)'s response window and the detector-to-disable wiring cannot be read from a cloud API; they are proven by uploaded artifacts (incident timestamps, runbook output, SIEM rule exports).
+
+The most common failure: detection exists but nothing shows the *response* is automatic, GuardDuty findings pile up while account disabling remains a Slack conversation.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **GuardDuty**: at least one detector with status `ENABLED` (any-pass across detectors); a suspended detector fails.
+- **Security Hub**: active (not `DISABLED`) so findings aggregate into one place a response workflow can key off.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Security Command Center**: must be enabled on the project; SCC is GCP's threat-detection layer (Event Threat Detection findings, anomalous IAM grants, credential misuse).
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Scoring is any-pass within each signal: one enabled detector or active policy per signal satisfies it, because the question is "does a live detection/response path exist," not "is every optional detector on."
+
+- `aws:guardduty`: a GuardDuty detector is ENABLED (automated threat detection)
+- `aws:securityhub`: Security Hub active (aggregated findings layer for response)
+- `azure:entra_mfa`: Security Defaults enabled (Smart Lockout / risk-based sign-in)
+- `gcp:scc`: Security Command Center enabled on the project
+- `okta:users`: users are in documented lifecycle states (STAGED / PROVISIONED / ACTIVE / RECOVERY / LOCKED_OUT / PASSWORD_EXPIRED / SUSPENDED / DEPROVISIONED), proving the disable/suspend API can act on them
+- `okta:signin_policies`: a sign-in/password policy is ACTIVE, enforcing lockout on suspicious sign-in behavior
+- `manual:account_management`: required upload proving the automated-disable workflow and its response timing (AC-2(13)); missing evidence is a failing assertion, and anything older than 365 days fails freshness
+
+## Common gaps
+
+1. **GuardDuty present but not ENABLED.** Detectors created during a trial and later suspended still exist, status is what counts.
+2. **No findings aggregation.** GuardDuty on, Security Hub off: detections exist but there is no aggregated layer a response workflow subscribes to.
+3. **Security Defaults switched off.** Common in tenants that moved to Conditional Access, if Defaults are your account-securing story for this KSI, they must actually be enabled.
+4. **SCC never enabled.** GCP projects where Security Command Center was simply never turned on, no threat detection signal at all.
+5. **Capability without workflow.** Everything above green, but no `manual:account_management` upload proving detection wires to automatic disabling within your stated window, capability alone does not satisfy "in response to suspicious activity."
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-2, AC-2(1), AC-2(3), AC-2(13), AC-7, PS-4, PS-8

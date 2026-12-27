@@ -1,0 +1,38 @@
+---
+title: "SCN-CSO-NOM"
+description: "Notification Mechanisms"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCN-CSO-NOM
+
+<ControlMeta
+  refCode={"SCN-CSO-NOM"}
+  name={"Notification Mechanisms"}
+  category={"Significant Change Notification"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MAY"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MAY"}, {class: "D", applicable: true, level: "MAY"}]}
+>
+
+Providers MAY notify necessary parties in a variety of ways as long as the mechanism for notification is clearly documented in the FedRAMP <Term t="certification-package">Certification Package</Term> and easily accessible.
+
+</ControlMeta>
+
+## Guidance
+
+- The sharing mechanism should be designed based on the needs of the provider and their customers and may vary between providers.
+- The default sharing mechanism for most providers during the SCN beta was to send an email to agency customers and upload a copy of the notification to the provider's secure sharing location.
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Current list of available notification mechanisms |
+
+## Defined terms
+
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."

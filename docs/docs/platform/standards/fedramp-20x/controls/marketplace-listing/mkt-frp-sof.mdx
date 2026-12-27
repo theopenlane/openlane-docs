@@ -1,0 +1,31 @@
+---
+title: "MKT-FRP-SOF"
+description: "Scope of FedRAMP"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# MKT-FRP-SOF
+
+<ControlMeta
+  refCode={"MKT-FRP-SOF"}
+  name={"Scope of FedRAMP"}
+  category={"Marketplace Listing"}
+  subcategory={"FedRAMP Responsibilities"}
+  requirementLevel={"MUST NOT"}
+  affects={["FedRAMP"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST NOT"}, {class: "B", applicable: true, level: "MUST NOT"}, {class: "C", applicable: true, level: "MUST NOT"}, {class: "D", applicable: true, level: "MUST NOT"}]}
+>
+
+FedRAMP MUST NOT list <Term t="cloud-service-offering">cloud service offerings</Term> in the Marketplace or perform any FedRAMP Certification activities unless it determines the cloud service offering is within the scope of FedRAMP.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+
+## Framework references
+
+- [Scope of FedRAMP](https://fedramp.gov/scope)

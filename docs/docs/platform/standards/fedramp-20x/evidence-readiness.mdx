@@ -1,0 +1,125 @@
+---
+title: FedRAMP 20x Evidence Readiness
+sidebar_label: Evidence Readiness
+sidebar_position: 3
+description: A readiness checklist for FedRAMP 20x evidence, covering scope, implementation and effectiveness evidence, the Security Decision Record, and package maintenance by Certification Class
+keywords:
+  - FedRAMP 20x
+  - FedRAMP 20x evidence
+  - evidence readiness
+  - Security Decision Record
+  - Certification Package
+  - Key Security Indicators
+  - independent verification and validation
+tags:
+  - FedRAMP
+  - FedRAMP 20x
+  - evidence
+  - federal compliance
+  - compliance
+---
+
+# FedRAMP 20x evidence readiness
+
+Before an assessor or FedRAMP opens your Certification Package, check that someone outside your team can follow each security measure from its description to proof that it works. The checks below are a preparation aid drawn from the FedRAMP Consolidated Rules for 2026 (CR26). They do not replace the rules that apply to your Certification Profile, and FedRAMP does not publish them as a checklist.
+
+Rule codes such as `IVV-CSO-SEI` appear next to each requirement so you can read the source text in the [control inventory](./controls/index.mdx) or on [fedramp.gov](https://www.fedramp.gov/2026/rules/).
+
+## What a reviewer receives
+
+A 20x reviewer does not receive a System Security Plan, a Security Assessment Plan, and a Security Assessment Report. Two records carry the package instead.
+
+The Certification Package Overview describes the offering: its public information and service list, the policies you supply, the information resources in scope, and, for Class B and Class C, the assessor's overall summary (`CPO-CSO-OVR`, `CPO-CSO-OSA`). The Security Decision Record (SDR) explains, rule by rule and indicator by indicator, what you implemented, how you verified and validated it, and what the independent assessor concluded (`SDR-CSO-FRR`, `SDR-CSX-KSI`). FedRAMP states that it does not require a separate assessment plan or assessment report for 20x, because the assessor's summaries go into the SDR (`IVV-IAS-SUM`).
+
+You supply both records in human-readable and JSON formats, and you must use automation to keep the two formats consistent (`CDS-CSO-CBF`).
+
+## Two kinds of evidence
+
+CR26 separates evidence that a measure exists from evidence that it works. Class B and Class C providers supply both to every assessor involved. Class A has no separate FedRAMP independent assessment (`IVV-CSX-AIA`), but the SDR still has to explain each implementation.
+
+| | Evidence of implementation | Evidence of effectiveness |
+| --- | --- | --- |
+| Rule | `IVV-CSO-SEI` | `IVV-CSO-SEE` |
+| Produced by | Verification | Validation |
+| Question it answers | Is the measure you documented in place? | Does the measure have the intended outcome? |
+| FedRAMP's example | Firewall rules that block traffic are deployed | Traffic is being blocked, shown by metrics on blocked and allowed traffic |
+
+Assessors are told to review the measures themselves at a technical level, including underlying code where appropriate, and not to rely on documentation or screenshots alone (`IVV-IAS-VIM`, `IVV-IAS-VEF`). FedRAMP's own example of good implementation evidence is letting the assessor see how configurations deploy from a source of truth.
+
+If you verify or validate against a sample instead of every resource, document the sample and explain why it is representative (`IVV-CSO-USR`, `IVV-CSO-DUS`).
+
+## Readiness checklist
+
+Work through the table for the offering as a whole, then use the [trace](#trace-one-measure-end-to-end) below to test individual measures.
+
+| Check | Passes when | Rule |
+| --- | --- | --- |
+| Scope | Every information resource likely to handle federal customer data, or to affect its confidentiality, integrity, or availability, is identified as part of the offering | `MAS-CSO-IIR` |
+| Flows and categories | Information flows and security categories are documented and explained for all resources in the offering (Class B and Class C) | `MAS-CSO-FLO` |
+| Third-party resources | Each one has its usage, justification, mitigation measures, and compensating controls written down (Class B and Class C) | `MAS-CSO-TPR` |
+| Rule coverage | The SDR has an entry for each applicable rule, explaining the implementation or the reason and customer risk for not implementing it | `SDR-CSO-FRR` |
+| Indicator coverage | The SDR has a short summary for each applicable Key Security Indicator (KSI), including an explanation for any indicator with no measures available | `SDR-CSX-KSI` |
+| Implementation evidence | Each documented measure has verification evidence your assessor can reach (Class B and Class C) | `IVV-CSO-SEI` |
+| Effectiveness evidence | Each implemented measure has validation evidence your assessor can reach (Class B and Class C) | `IVV-CSO-SEE` |
+| Assessment results | Assessor findings appear in the package with their intent unchanged; reformatting is allowed (Class B and Class C) | `IVV-CSO-ICP` |
+| Policies | Each policy and procedure is in the package with an index entry in both formats | `CDS-CSO-IRP` |
+| Format consistency | The human-readable and JSON versions are generated from the same source and agree | `CDS-CSO-CBF` |
+| Sensitive detail | The package supports an agency decision without credentials, personal details of employees, or specifics that would likely enable a compromise | `CDS-CSO-RIS` |
+| Record metadata | The SDR shows its version, the date and time of the last update, and the source of the update | `SDR-CSO-MTD` |
+| FedRAMP ID | Every report and record carries the offering's FedRAMP ID, or a placeholder until FedRAMP assigns one | `CDS-CSO-FID` |
+
+### What each indicator summary contains
+
+`SDR-CSX-KSI` asks for short, high-level summaries. For every applicable KSI the SDR explains the measures and their objectives, the cycle for any measure that runs persistently, the verification that the measures demonstrate the indicator, the verification that your automation is accurate and sufficient (or that automation is unnecessary for that measure), and the validation that the measures are in place and working.
+
+An indicator you cannot demonstrate still needs an entry. State the reason and the resulting risk to customers, and show that the reason was accepted and is valid. A missing entry reads as an oversight; a documented gap is a decision a reviewer can evaluate.
+
+### What the policy index contains
+
+For each policy and procedure, `CDS-CSO-IRP` requires the name, the file or page it lives in, a brief summary, the word count, the current version, the date of the last update, and the related FedRAMP Practices where applicable.
+
+## What changes by class
+
+The checklist applies to every class unless a row says otherwise. The cadences and several force levels differ.
+
+| | Class A | Class B | Class C |
+| --- | --- | --- | --- |
+| SDR entry per rule (`SDR-CSO-FRR`) | Implementation or reason, with resolvable links to supporting material | Adds verification, validation, independent verification and validation, and your responses to assessor comments | Same as Class B |
+| Historical KSI metrics (`SDR-CSX-KMT`) | MAY include | SHOULD include a 30-day summary and a summary of up to the past year | MUST include both summaries plus all daily metric data, including persistent validation status, for up to the past year |
+| Package kept up to date and complete (`CPO-CSX-CPM`) | SHOULD, at least every 3 months | MUST, at least every month | MUST, at least every 2 weeks |
+| Machine-based resources verified and validated (`VDR-TFR-MVX`) | SHOULD, at least every month | MUST, at least every 7 days | MUST, at least every 3 days |
+| Independent assessment (`IVV-CSX-AIA`) | Meet the expectations of your underlying framework | All KSIs in a FedRAMP independent assessment at least once per year | Same as Class B |
+
+Two notes in the rules affect how you read this table. The package maintenance rule expects automation to update the package as changes occur and says it does not require a person to review every document on that cadence. The metrics rule recognizes that a new applicant may not have a year of history: you need the mechanisms in place and an agreement to meet the requirement, so do not reconstruct history to fill a chart.
+
+A SHOULD rule still creates work when you depart from it. FedRAMP's definition requires you to explain in your security documentation how you handle every SHOULD rule.
+
+## Trace one measure end to end
+
+Counting artifacts does not test what an assessor will test. Pick a measure, hand it to a colleague who did not build it, and ask them to complete the steps below without your help.
+
+1. Find the SDR summary for the indicator the measure supports and confirm it names the measure and its objective.
+1. Open the implementation evidence and identify which in-scope resources it covers.
+1. Open the effectiveness evidence and confirm it tests the same resources and the same version of the configuration.
+1. Compare the dates. Treat evidence older than the verification cadence for your class as stale.
+1. List any in-scope resource the evidence does not cover, and check that the SDR says so.
+1. Open the same indicator in the JSON version and confirm the status and referenced evidence match.
+
+You should end with either a clean trace or a list of gaps that each have an owner. Repeat the trace for a measure from a different KSI theme, and include one that depends on a person instead of a machine. Class B and Class C providers must verify and validate non-machine-based resources, which include processes people run, at least every 3 months (`VDR-TFR-NMV`).
+
+:::info[Important]
+An out-of-date statement in the SDR is itself a vulnerability under CR26, and you must detect and remediate it like any other (`VDR-CSO-DET`). See [vulnerability response](./vulnerability-response.mdx) for the timeframes.
+:::
+
+## Dates that apply
+
+For 20x, the rulesets cited here are effective July 4, 2026 for obtaining an initial certification and January 1, 2027 for maintaining one. FedRAMP lists a grace period that ends at the first FedRAMP independent assessment started after January 1, 2027. `VDR-TFR-MVX` belongs to the Vulnerability Detection and Response ruleset, which has its own dates: effective December 7, 2026, with a grace period that ends March 7, 2027.
+
+Record the rules release you prepared against. The figures on this page come from release CR26.v33, dated December 3, 2026, and FedRAMP updates the rules between releases. See the [roadmap](./roadmap.mdx) for how the dates fit together.
+
+## Additional resources
+
+* [FedRAMP Security Decision Record rules](https://www.fedramp.gov/2026/reference/security-decision-record/)
+* [FedRAMP Independent Verification and Validation rules](https://www.fedramp.gov/2026/reference/independent-verification-and-validation/)
+* [FedRAMP Certification Package Overview rules](https://www.fedramp.gov/2026/reference/certification-package-overview/)
+* [FedRAMP Minimum Assessment Scope rules](https://www.fedramp.gov/2026/reference/minimum-assessment-scope/)

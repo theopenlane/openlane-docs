@@ -1,0 +1,29 @@
+---
+title: "IVV-CSO-STE"
+description: "Supply Technical Explanations"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-CSO-STE
+
+<ControlMeta
+  refCode={"IVV-CSO-STE"}
+  name={"Supply Technical Explanations"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD supply <Term t="all-necessary-assessors">all necessary assessors</Term> with technical explanations, demonstrations, and other relevant supporting information about the technical capabilities they employ to address FedRAMP rules; this SHOULD be supplied as necessary to ensure the assessor can effectively complete <Term t="verification">verification</Term> and <Term t="validation">validation</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **All Necessary Assessors** - All entities who participate in the FedRAMP assessment of a cloud service offering in the context of a FedRAMP Certification. This always includes FedRAMP and any FedRAMP Recognized independent assessor contracted by a provider to perform a FedRAMP assessment.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

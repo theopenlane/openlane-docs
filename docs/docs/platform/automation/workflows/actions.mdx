@@ -1,0 +1,263 @@
+---
+title: Workflow actions
+sidebar_label: Actions
+sidebar_position: 3
+sidebar_class_name: sidebar-coming-soon
+description: Reference for the actions a workflow definition can run, with the parameters and behavior of each
+keywords:
+  - workflow actions
+  - approval action
+  - webhook action
+  - workflow notifications
+  - workflow email
+tags:
+  - workflows
+  - automation
+  - reference
+---
+
+import StatusChip from '@site/src/components/StatusChip';
+
+# Workflow actions <StatusChip status="coming-soon" />
+
+Actions are the steps a workflow run performs after a change matches its definition. A definition lists them in order, and each one is an entry in the `actions` array with a `key`, a `type`, and `params` for that type. See [authoring workflow definitions](./workflow-definitions.mdx) for the rest of the document.
+
+## How actions run
+
+A run executes its actions in the order they are listed. An approval or review action pauses the run until enough people decide, and the actions after it wait. Every other action finishes and hands off to the next one.
+
+Any action can carry a `when` expression, written in Common Expression Language (CEL). The action runs when the expression is true and is skipped when it is false.
+
+When an action fails, the run fails and the actions after it do not run.
+
+The seven types on this page are the ones the engine executes. No other action type is supported.
+
+## Request approval
+
+`REQUEST_APPROVAL` asks people to approve a change to specific fields. It creates one assignment for each user its targets resolve to and pauses the run.
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `targets` | Who is asked. See [targets](./workflow-definitions.mdx#targets). |
+| `fields` | The fields this approval gates. Required, and each must be workflow-eligible for the object type. |
+| `required` | Whether the approval blocks the run. Defaults to `true`. |
+| `required_count` | How many approvals satisfy the action. `0`, the default, means everyone asked must decide. |
+| `label` | A name for the approval that appears on its assignments |
+
+```json
+{
+  "key": "compliance_approval",
+  "type": "REQUEST_APPROVAL",
+  "params": {
+    "targets": [{ "type": "GROUP", "id": "01J9GROUP11111111111111111" }],
+    "fields": ["status"],
+    "required_count": 2,
+    "label": "Compliance approval"
+  }
+}
+```
+
+If none of the targets resolve to a user, the action is skipped and the run moves on. [Approvals and reviews](./approvals.mdx) covers how decisions are counted and what approvers can do.
+
+## Request review
+
+`REQUEST_REVIEW` asks people to review an object without gating specific fields. It creates assignments and pauses the run the same way an approval does.
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `targets` | Who is asked |
+| `required` | Whether the review blocks the run. Defaults to `true`. |
+| `required_count` | How many approvals satisfy the action. `0`, the default, means everyone asked must decide. |
+| `label` | A name for the review that appears on its assignments |
+
+```json
+{
+  "key": "security_review",
+  "type": "REQUEST_REVIEW",
+  "params": {
+    "targets": [{ "type": "RESOLVER", "resolver_key": "CONTROL_AUDITOR" }],
+    "label": "Security review"
+  }
+}
+```
+
+## Notify
+
+`NOTIFY` creates an in-app notification for each user its targets resolve to. It does not send email or chat messages. Use [send email](#send-email) or [integration](#integration) for those.
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `targets` | Who is notified |
+| `title` | The notification title. Defaults to "Workflow notification" followed by the action key. |
+| `body` | The notification text |
+| `topic` | An optional topic recorded on the notification |
+| `data` | Optional extra values stored with the notification |
+
+```json
+{
+  "key": "notify_creator",
+  "type": "NOTIFY",
+  "when": "assignments.by_action[\"compliance_approval\"].status == \"APPROVED\"",
+  "params": {
+    "targets": [{ "type": "RESOLVER", "resolver_key": "OBJECT_CREATOR" }],
+    "title": "Change approved",
+    "body": "Your change to {{.object_type}} {{.object_id}} was approved."
+  }
+}
+```
+
+The title and body are templates. Variables start with a dot inside double braces:
+
+| Variable | Value |
+| -------- | ----- |
+| `{{.object_id}}` | ID of the object the run is for |
+| `{{.object_type}}` | Type of that object |
+| `{{.instance_id}}` | ID of the run |
+| `{{.definition_id}}` | ID of the workflow definition |
+| `{{.action_key}}` | Key of this action |
+| `{{.data.name}}` | A value from the action's `data`, where `name` is its key |
+
+A variable that has no value renders as empty text. A template written without the leading dot, such as `{{object_id}}`, does not parse, and the action fails. The values in `data` are stored as written and are not treated as templates.
+
+A `NOTIFY` action with no targets does nothing. When the action has a `when` expression, the engine evaluates it again each time an assignment in the run is decided, and sends the notification the first time it is true.
+
+## Update field
+
+`UPDATE_FIELD` sets fields on the object the run is for.
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `updates` | A map of field name to new value. Required. |
+
+```json
+{
+  "key": "mark_reviewed",
+  "type": "UPDATE_FIELD",
+  "params": {
+    "updates": {
+      "status": "APPROVED"
+    }
+  }
+}
+```
+
+Each field must be workflow-eligible for the object type, and the action fails if one is not. The engine applies the update directly, so it is not held for approval.
+
+Text values can include tokens that are replaced before the update is applied. The tokens use double braces with no leading dot, which is different from `NOTIFY` templates:
+
+* `{{object_id}}` and `{{object_type}}` for the object's ID and type
+* `{{field}}` or `{{object.field}}` for the current value of one of the object's fields, such as `{{object.title}}`
+
+Fields that hold a list are not available as tokens.
+
+## Send email
+
+`SEND_EMAIL` sends an email built from one of your organization's [email templates](../email-templates.mdx).
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `emailTemplateId` or `emailTemplateKey` | The template to send. Give one of the two, not both. |
+| `targets` | Users to send to, resolved the same way as approval targets |
+| `to` | Email addresses to send to, in addition to any targets |
+| `from` | A sender address to use in place of the default |
+| `replyTo` | A reply-to address |
+
+```json
+{
+  "key": "email_owner",
+  "type": "SEND_EMAIL",
+  "params": {
+    "emailTemplateKey": "control-status-changed",
+    "targets": [{ "type": "RESOLVER", "resolver_key": "OBJECT_CREATOR" }],
+    "to": ["compliance@example.com"],
+    "replyTo": "compliance@example.com"
+  }
+}
+```
+
+The template must belong to your organization and be active. The action fails when the template cannot be found, when both an ID and a key are given, or when neither is.
+
+Recipients are the `to` addresses together with the email addresses of the users the targets resolve to, with duplicates removed. The action fails if that leaves no recipients.
+
+The email is sent through the email integration linked to the template. If the template has none, your organization's own [email integration](../../integrations/email.mdx) sends it, and if your organization has not set one up, the Openlane sender does. The `from` parameter applies only when your organization's own email integration sends the message.
+
+## Webhook
+
+`WEBHOOK` sends an HTTP request to a URL you choose.
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `url` | Where to send the request. Required. |
+| `method` | The HTTP method. Defaults to `POST`. |
+| `headers` | Extra request headers |
+| `payload_expr` | A CEL expression that returns an object, merged into the request body |
+| `secret` | A shared secret used to sign the request body |
+| `timeout_ms` | How long to wait for a response. Defaults to 10 seconds. |
+| `retries` | How many times to retry after a failed attempt. Defaults to 2. |
+| `idempotency_key` | A value to send as the idempotency key in place of the generated one |
+
+```json
+{
+  "key": "notify_ticketing",
+  "type": "WEBHOOK",
+  "when": "object.status == \"APPROVED\"",
+  "params": {
+    "url": "https://hooks.example.com/openlane",
+    "secret": "replace-with-a-shared-secret",
+    "payload_expr": "{\"text\": \"Control approved: \" + object.id}",
+    "timeout_ms": 5000
+  }
+}
+```
+
+The request body is JSON. It always includes `instance_id`, `definition_id`, `object_id`, `object_type`, `action_key`, `approved_by`, and `initiator`, along with details of the object, and the result of `payload_expr` is merged in. A literal `payload` parameter is not accepted, so build custom fields with `payload_expr`.
+
+Every request carries these headers:
+
+| Header | Value |
+| ------ | ----- |
+| `Idempotency-Key` and `X-Workflow-Idempotency-Key` | The same key on every attempt of one delivery, so a receiver can ignore repeats |
+| `X-Workflow-Delivery-Attempt` | The attempt number, starting at 1 |
+| `X-Workflow-Signature` | Present when `secret` is set. A hex-encoded HMAC-SHA256 of the request body, keyed with the secret. |
+
+To verify a request, compute the HMAC-SHA256 of the raw body with your secret and compare it to the signature header.
+
+A failed attempt is retried with a short, growing delay between attempts, starting at 200 milliseconds and capped at 2 seconds. With the default of 2 retries, a delivery makes up to 3 attempts. Responses in the 300 and 400 ranges are not retried, and redirects are not followed. When every attempt fails, the action fails.
+
+Webhook URLs must point to a public address. A definition whose webhook targets a private or internal address is rejected when you save it, unless a self-hosted deployment is configured to allow private addresses.
+
+## Integration
+
+`INTEGRATION` runs an operation of a connected integration, such as posting a message to [Slack](../../integrations/slack.mdx) or [Microsoft Teams](../../integrations/microsoft_teams.mdx).
+
+| Parameter | Purpose |
+| --------- | ------- |
+| `operation_name` | The operation to run. Required. |
+| `installation_id` or `definition_id` | Which integration to use. One of the two is required. |
+| `config` | The input for the operation |
+| `scope_expression` | A CEL expression that must be true for the operation to run |
+| `scope_payload`, `scope_resource` | Extra values made available to `scope_expression` |
+| `force_client_rebuild` | Skips the cached connection for the installation and builds a new one |
+
+```json
+{
+  "key": "post_to_slack",
+  "type": "INTEGRATION",
+  "params": {
+    "definition_id": "def_01K0SLACK000000000000000001",
+    "operation_name": "MessageSendOperation",
+    "config": {
+      "channel": "C01234567",
+      "text": "A control status change was approved."
+    }
+  }
+}
+```
+
+Use `installation_id` to name one connected integration. Use `definition_id` to name the kind of integration and let the engine pick the connection. It uses your organization's connected installation of that kind, and when there are several, the one marked as the default for messaging.
+
+The `workflowMetadata` query lists the integrations and operations available to workflows, along with the input each operation accepts.
+
+When your organization has no connected installation of the integration, the action is skipped and the run continues. The same happens when `scope_expression` evaluates to false. This lets one definition work in organizations that have not connected the integration.
+
+The operation runs in the background. The run waits for it and moves to the next action when the operation ends.

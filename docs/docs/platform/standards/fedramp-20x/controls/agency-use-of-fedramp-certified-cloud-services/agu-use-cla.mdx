@@ -1,0 +1,28 @@
+---
+title: "AGU-USE-CLA"
+description: "Using FedRAMP Class A Certifications"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-CLA
+
+<ControlMeta
+  refCode={"AGU-USE-CLA"}
+  name={"Using FedRAMP Class A Certifications"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"SHOULD NOT"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD NOT"}, {class: "B", applicable: true, level: "SHOULD NOT"}, {class: "C", applicable: true, level: "SHOULD NOT"}, {class: "D", applicable: true, level: "SHOULD NOT"}]}
+>
+
+Agencies SHOULD NOT authorize the use of a FedRAMP Class A <Term t="fedramp-certified">Certified</Term> <Term t="cloud-service-offering">cloud service offering</Term> for more than 12 months UNLESS the cloud service offering is actively seeking a FedRAMP Class B, C, or D Certification.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certified** - The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.

@@ -1,0 +1,32 @@
+---
+title: "CCM-OCR-RPS"
+description: "Responsible Public Certification Report Sharing"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-OCR-RPS
+
+<ControlMeta
+  refCode={"CCM-OCR-RPS"}
+  name={"Responsible Public Certification Report Sharing"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Ongoing Certification Reports"}
+  requirementLevel={"MAY"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MAY"}, {class: "D", applicable: true, level: "MAY"}]}
+>
+
+Providers MAY <Term t="responsibly">responsibly</Term> supply some or all of the information an <Term t="ongoing-certification-report">Ongoing Certification Report</Term> to the public or other parties if the provider determines doing so will NOT <Term t="likely">likely</Term> have an adverse effect on the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certification Report** - A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.
+- **Likely** - A reasonable degree of probability based on context.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Ongoing Certification Report (OCR)** - A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.
+- **Responsibly** - In a way that shows that you have good judgment and the ability to act correctly and make decisions on your own.

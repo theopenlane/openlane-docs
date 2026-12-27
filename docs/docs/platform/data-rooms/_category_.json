@@ -1,0 +1,9 @@
+{
+  "label": "Data Rooms",
+  "position": 10.5,
+  "link": {
+    "type": "doc",
+    "id": "platform/data-rooms/overview"
+  },
+  "collapsed": true
+}

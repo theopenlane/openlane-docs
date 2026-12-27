@@ -1,0 +1,31 @@
+---
+title: "SCN-CSO-ARI"
+description: "Additional Relevant Information"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCN-CSO-ARI
+
+<ControlMeta
+  refCode={"SCN-CSO-ARI"}
+  name={"Additional Relevant Information"}
+  category={"Significant Change Notification"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MAY"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MAY"}, {class: "D", applicable: true, level: "MAY"}]}
+>
+
+Providers MAY include additional relevant information in <Term t="significant-change">Significant Change</Term> Notifications.
+
+</ControlMeta>
+
+## Guidance
+
+- This allows providers to convey whatever additional information they think is relevant without worrying about negative consequences from not following an exact template.
+
+## Defined terms
+
+- **Significant Change** - Has the meaning given in NIST SP 800-37 Rev. 2 which is "a change that is likely to substantively affect the security or privacy posture of a system."

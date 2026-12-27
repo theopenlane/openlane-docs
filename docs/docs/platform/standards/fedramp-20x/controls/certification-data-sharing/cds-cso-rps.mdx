@@ -1,0 +1,36 @@
+---
+title: "CDS-CSO-RPS"
+description: "Responsible Public Package Sharing"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-RPS
+
+<ControlMeta
+  refCode={"CDS-CSO-RPS"}
+  name={"Responsible Public Package Sharing"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MAY"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MAY"}, {class: "D", applicable: true, level: "MAY"}]}
+>
+
+Providers MAY <Term t="responsibly">responsibly</Term> share some or all of the information in a FedRAMP <Term t="certification-package">Certification Package</Term> publicly or with other parties if the provider determines doing so will NOT <Term t="likely">likely</Term> have an adverse effect on the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Explanation of if and how this information is shared with other parties. |
+
+## Defined terms
+
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Likely** - A reasonable degree of probability based on context.
+- **Responsibly** - In a way that shows that you have good judgment and the ability to act correctly and make decisions on your own.

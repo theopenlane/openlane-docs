@@ -1,0 +1,34 @@
+---
+title: "IVV-IAS-OSA"
+description: "Overall Summary of Assessment"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-IAS-OSA
+
+<ControlMeta
+  refCode={"IVV-IAS-OSA"}
+  name={"Overall Summary of Assessment"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Independent Assessor Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Assessors"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Assessors MUST supply the provider with an overall summary of the <Term t="verification">verification</Term> and <Term t="validation">validation</Term> assessment results, including any resulting failures or areas of dispute; this summary will be included by the provider in the FedRAMP <Term t="certification-package">Certification Package</Term> Overview for the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Guidance
+
+- FedRAMP does not supply a template for this summary and encourages independent assessment services to optimize for the best customer experience in the creation of these materials.
+
+## Defined terms
+
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

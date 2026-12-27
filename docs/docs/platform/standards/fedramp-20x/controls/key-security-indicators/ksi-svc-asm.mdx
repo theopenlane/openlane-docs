@@ -1,0 +1,87 @@
+---
+title: "KSI-SVC-ASM"
+description: "Automating Secret Management"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-SVC-ASM
+
+<ControlMeta
+  refCode={"KSI-SVC-ASM"}
+  name={"Automating Secret Management"}
+  category={"Key Security Indicators"}
+  subcategory={"Service Configuration"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Management, protection, and <Term t="regularly">regular</Term> rotation of digital keys, certificates, and other secrets is automated and <Term t="persistently">persistently</Term> reviewed.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+- **Regularly** - Performing the activity on a consistent, predictable, and repeated basis, at set intervals, automatically if possible, following a documented plan. These intervals may vary as appropriate between different activities.
+
+## Plain English
+
+This KSI is about the lifecycle of keys, certificates, and secrets, automated, protected, rotated. You need to prove:
+
+1. Every encryption key is enabled and rotates automatically, AWS KMS keys, Azure Key Vault keys, GCP Cloud KMS keys.
+2. Application secrets rotate automatically (e.g., AWS Secrets Manager), instead of living unchanged for years.
+3. Certificates are lifecycle-managed by a certificate service rather than tracked in a spreadsheet.
+4. When a secret leaks into source code, it gets caught and remediated, secret-scanning alerts are resolved, not left open.
+
+Scoring is per-resource: every key, secret, certificate, and alert must comply. The most common failure is a customer-managed KMS key that was created once, encrypts production data, and has never had rotation enabled.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- KMS keys (`aws:kms:keys`) pass when the key is enabled and rotation is handled, either the key is AWS-managed (rotation is automatic) or it is a customer key with `rotation_enabled` true.
+- Secrets Manager secrets (`aws:secretsmanager:secrets`) pass only when `rotation_enabled` is true; the last rotation date is captured in the evidence snapshot.
+- ACM certificates (`aws:acm:certificates`) pass when they carry a recognized management type (`AMAZON_ISSUED`, `PRIVATE`, or `IMPORTED`), presence in ACM demonstrates certificate lifecycle management, and days-to-expiration is snapshotted alongside.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+Key Vault keys (`azure:keyvault:keys`) pass when the key is enabled.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+Cloud KMS crypto keys (`gcp:kms:crypto_keys`) pass when a `rotation_period` is set on the key, a configured rotation period is GCP's automated-rotation mechanism. Keys without any rotation period fail with the project named in the reason.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing automated evidence contains, per resource, the fields the condition read plus collection timestamp:
+
+- `aws:kms_keys`: key state, rotation flag, and whether the key is AWS-managed or customer-managed.
+- `aws:secretsmanager`: rotation enabled flag and last rotated date per secret.
+- `aws:acm_certificates`: certificate type, name, and expiration window.
+- `azure:keyvault_keys`: enabled flag and the key's rotation policy.
+- `gcp:kms_keys`: rotation period and project per crypto key.
+- `github:secret_scanning`: every GitHub secret-scanning alert must be in `resolved` or `dismissed` state; an open alert is a failing resource with a "revoke and rotate immediately" reason.
+
+All six signals are scored per-resource: one non-rotating key is one failing resource in the evidence package.
+
+## Common gaps
+
+1. **Customer-managed KMS keys without rotation.** Enabled and in daily use, `rotation_enabled` false, the single most frequent failing resource.
+2. **Secrets Manager as storage, not rotation.** Secrets are centralized but `rotation_enabled` is false on most of them; centralizing without rotating fails the statement's "regular rotation" clause.
+3. **GCP keys created without a rotation period.** Unlike AWS-managed keys, Cloud KMS keys have no rotation unless you set one, a missing `rotation_period` fails.
+4. **Disabled Key Vault keys still in inventory.** A disabled key signals abandoned key material that was never cleaned up.
+5. **Open secret-scanning alerts.** A leaked credential sitting in an open alert directly contradicts "protection of secrets is automated and persistently reviewed."
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-17(2), IA-5(2), IA-5(6), SC-12, SC-17

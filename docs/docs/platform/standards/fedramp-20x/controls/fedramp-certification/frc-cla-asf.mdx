@@ -1,0 +1,30 @@
+---
+title: "FRC-CLA-ASF"
+description: "Approved Alternative Security Frameworks"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-CLA-ASF
+
+<ControlMeta
+  refCode={"FRC-CLA-ASF"}
+  name={"Approved Alternative Security Frameworks"}
+  category={"FedRAMP Certification"}
+  subcategory={"20x Class A-Specific Provider Responsibilities"}
+  description={"Providers MUST have completed a certification or equivalent process, including an independent assessment if applicable, from one of the following alternative security frameworks within the past 12 months:"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: false, level: ""}, {class: "C", applicable: false, level: ""}, {class: "D", applicable: false, level: ""}]}
+/>
+
+## Following information
+
+- FedRAMP Rev5 (including FedRAMP Ready) at any historical <Term t="security-category">Impact Level</Term>
+- SOC 2 Type II
+- GovRAMP at any <Term t="security-category">Impact Level</Term>
+
+## Defined terms
+
+- **Security Category** - Has the meaning from NIST FIPS 199, which is "The characterization of information or an information system based on an assessment of the potential impact that a loss of confidentiality, integrity, or availability of such information or information system would have on organizational operations, organizational assets, or individuals." Security categories are often referred to as "impact levels" and include Low, Moderate, and High.

@@ -1,0 +1,152 @@
+---
+title: Data rooms
+description: Share files with people outside your organization through expiring, revocable share links that log every download
+sidebar_position: 1
+sidebar_label: Overview
+keywords:
+  - data room
+  - share link
+  - external file sharing
+  - expiring link
+  - download log
+tags:
+  - data rooms
+  - share links
+  - documents
+---
+
+# Data rooms
+
+A data room is the set of files behind a share link, an expiring link you send to someone outside your organization so they can download files you already keep in Openlane. Use one when a specific person needs specific files for a limited time, such as an auditor collecting evidence or a customer's security reviewer asking for a report, and you want a record of what was downloaded.
+
+## How it works
+
+You create a share link for up to 20 files, choose when it expires and who can open it, and send the URL. Openlane checks the link again on every request, so revoking it, or reaching its expiry or download cap, takes effect the next time the recipient opens the page or downloads a file.
+
+```mermaid
+sequenceDiagram
+    participant C as Creator
+    participant O as Openlane
+    participant R as Recipient
+    C->>O: Create a share link (files, expiry, access controls)
+    O-->>C: Share URL
+    C->>R: Send the URL
+    R->>O: Open the URL
+    O-->>R: Share page, or the file for a direct link
+    R->>O: Download a file
+    O->>O: Check the link and record the download
+    O-->>R: File
+    C->>O: Read download activity or revoke the link
+```
+
+The recipient sees an Openlane URL and the file names. Where the files are stored never appears in the link or on the page.
+
+## Before you start
+
+External sharing is off by default. An organization owner or admin turns it on in the organization settings, and until then nobody in the organization can create a share link. Turning it off again later stops every existing link, and recipients see the same message as for a revoked link. Links you did not revoke individually work again if you turn external sharing back on, until they expire.
+
+Creating and managing share links takes the **Share Link Manager** role, which you can assign to a member or to a group. Organization owners and admins can manage share links without it. The same permission is required to read share links and their download activity, because activity records include IP addresses.
+
+You can only share files you are able to read. If one of the files you choose is missing or you do not have access to it, Openlane refuses to create the link.
+
+:::info[Self-hosted deployments]
+Share links are served by the storage worker and stay unavailable until storage links are enabled in the server configuration. See the `storagelinks` settings in the [configuration reference](../../developers/operations/configuration-reference.md).
+:::
+
+## Create a data room
+
+You can create a share link in the console or through the API. Either way you make the same choices:
+
+1. Choose the files. A share link holds between 1 and 20 files, and each one must already exist in Openlane.
+1. Give the link a name. The name is optional and becomes the title of the share page. Without one, the page is titled "Shared files".
+1. Set the expiry. A link lasts 7 days unless you choose another date, and the latest date you can choose is 30 days out. You cannot change the expiry after the link exists.
+1. Decide who can open it. Leave it open to anyone who has the URL, or bind it to up to 5 recipient email addresses that must verify before they see the files. See [access controls](./access-controls.mdx) for how each option behaves.
+1. Decide whether to cap downloads. A cap is the total number of downloads the link allows across all of its files. Without one, downloads are unlimited until the link expires.
+1. Create the link and copy the URL. If you bound the link to recipients, you can have Openlane email the URL to each of them.
+
+Keep the URL when you create the link. Openlane returns the URL only to the member who created the link. Other share link managers can see the link, its settings, and its download activity, and they can revoke it, but they cannot read its URL.
+
+After a link exists you can rename it, change its download cap, or revoke it. The files, the expiry, and the recipients are fixed, so create a new link when any of those need to change.
+
+## What recipients see
+
+A share link opens one of two ways. Most links open a share page that shows the link's name, the date it expires, and each file with its own **Download** button. A link for a single file with no recipients and no download cap is a direct link, which returns the file with no page in between. You can ask for a share page on a single-file link as well.
+
+Opening the share page does not use a download. Only the **Download** button does, so mail scanners and link previews that fetch the page leave a download cap untouched.
+
+When a link cannot be used, the recipient is told which of these happened:
+
+| Situation | What the recipient sees |
+| --- | --- |
+| The link is bound to recipients and this browser has not verified | A prompt for their email address, then for the emailed code. No file names appear until they verify. |
+| The link was revoked | "This share link has been revoked." |
+| The link passed its expiry | "This share link has expired." |
+| The download cap was reached | "This share link has reached its download limit." |
+| The URL is incomplete or was altered | "This share link is invalid or incomplete. Please check the link you were sent." |
+
+A direct link has no page, so when it is revoked, expired, or used up it returns the same message as a short response an application can read.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Files per share link | 20 |
+| Recipient email addresses per share link | 5 |
+| Default expiry | 7 days after creation |
+| Maximum expiry | 30 days after creation |
+| Verification code | 6 digits, valid for 10 minutes |
+| Attempts per verification code | 5 |
+| How long a verification lasts | 15 minutes, in the browser that verified |
+| Download cap | None unless you set one |
+
+## Data rooms and the Trust Center
+
+Both features give people outside your organization access to files, and they suit different requests.
+
+Your Trust Center is a standing page. Publish a document there when many visitors will ask for it over time, and mark it private when visitors should sign your non-disclosure agreement (NDA) first. See [Trust Center documents](../trust-center/documents.mdx) and [NDAs](../trust-center/ndas.mdx).
+
+A data room is a one-off. Use a share link when you already know who needs the files, the need has an end date, and the files do not belong on a page other visitors can request from. A share link does not collect an NDA signature, so use a private Trust Center document when a signed NDA is the condition for access.
+
+## FAQ
+
+<details>
+<summary>Do recipients need an Openlane account?</summary>
+
+No. A recipient opens a share link in a browser without signing in. When a share link is bound to recipient email addresses, the recipient proves they control one of those addresses by entering a 6-digit code that Openlane emails to them, and no account is created. The exception is a share link created with the Openlane session requirement, which only the member who created it can use while signed in.
+
+</details>
+
+<details>
+<summary>How long does a share link last?</summary>
+
+A share link lasts 7 days unless you choose a different expiry when you create it. The longest a share link can last is 30 days from creation. A link also stops working earlier if you revoke it or if it reaches its download cap.
+
+</details>
+
+<details>
+<summary>Can I extend or restore a share link?</summary>
+
+No. The expiry of a share link cannot be changed after the link is created, and a revoked share link cannot be restored. To give someone more time or to restore their access, create a new share link for the same files and send them the new URL.
+
+</details>
+
+<details>
+<summary>What counts as a download?</summary>
+
+A download is counted each time a recipient downloads one file through the share link. Opening the share page, requesting a verification code, and verifying an email address do not count. Downloading three files from one share link counts as three downloads against its cap.
+
+</details>
+
+<details>
+<summary>Can I brand the share page or use my own domain?</summary>
+
+You can brand the share page with your logo, colors, and a message, and edit the wording of the email that delivers the link. Share pages are served from an Openlane address and keep a "Powered by Openlane" footer. Removing the footer and serving share pages from your own domain are not currently available.
+
+</details>
+
+<details>
+<summary>Who in my organization can see a share link's URL?</summary>
+
+Only the member who created the share link. Other members with the Share Link Manager role, and organization owners and admins, can see that the link exists, read its download activity, and revoke it, but Openlane does not return the URL to them.
+
+</details>

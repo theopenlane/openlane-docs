@@ -1,0 +1,28 @@
+---
+title: "AGU-USE-AFR"
+description: "Accept FedRAMP Rules"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-AFR
+
+<ControlMeta
+  refCode={"AGU-USE-AFR"}
+  name={"Accept FedRAMP Rules"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"MUST"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Agencies MUST allow <Term t="fedramp-certified">FedRAMP Certified</Term> <Term t="cloud-service-offering">cloud service offerings</Term> to follow FedRAMP rules.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certified** - The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.

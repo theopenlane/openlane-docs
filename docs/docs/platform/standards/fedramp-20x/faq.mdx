@@ -1,0 +1,161 @@
+---
+title: FAQ
+description: Answers to common questions and misconceptions about FedRAMP 20x, including Certification Classes, agency sponsorship, SOC 2 reuse, and the end of new Rev5 certifications
+sidebar_position: 6
+tags:
+  - FedRAMP
+  - FedRAMP 20x
+  - federal compliance
+  - US government
+  - compliance
+  - faq
+keywords:
+  - FedRAMP 20x
+  - FedRAMP Certification
+  - Certification Class
+  - Program Certification
+  - Rev5
+  - faq
+---
+
+# FedRAMP 20x FAQ
+
+Much of what providers know about FedRAMP was true under Rev5 and stopped being true when the Consolidated Rules for 2026 (CR26) took effect on July 4, 2026. The answers below describe the rules as of December 24, 2026, and the rules change often, so check [fedramp.gov](https://www.fedramp.gov/2026/) before you act on one.
+
+## Certification and agency use
+
+<details>
+<summary>Is a FedRAMP Certification the same as an Authorization to Operate?</summary>
+
+No. FedRAMP Certification is the term FedRAMP now uses for what was called a FedRAMP authorization, and FedRAMP changed the name to stop people reading it as government-wide risk acceptance. An Authorization to Operate (ATO) is a separate decision that each agency makes about its own information system. The agency uses your Certification Package as the basis for that decision, and it chooses the security category at which it will use the service.
+
+When a buyer asks whether you are authorized, name the certified offering and its class, then ask what the agency needs for its own authorization. FedRAMP explains the change on its [What is changing in 2026](https://www.fedramp.gov/2026/providers/updating/changes/) page.
+
+</details>
+
+<details>
+<summary>Is there a separate label for 20x certifications?</summary>
+
+No. FedRAMP decided in February 2026 that every certification carries one label, FedRAMP Certification or FedRAMP Certified, whether the provider followed 20x or Rev5. It rejected a separate designation for 20x on the grounds that two labels would confuse procurement. The FedRAMP Marketplace uses filters to show which type a listing holds.
+
+</details>
+
+<details>
+<summary>What happened to Low, Moderate, and High?</summary>
+
+FedRAMP replaced impact levels with four Certification Classes, A through D, where each class supplies more assurance than the one before it. Low, Moderate, and High remain the categories an agency assigns to its own systems. FedRAMP made the change so that a baseline label would stop being read as approval for agency use at that level.
+
+The classes loosely align with the old baselines: under Rev5, Class B takes in the Li-SaaS and Low baselines, Class C takes in Moderate, and Class D takes in High. FedRAMP is explicit that the correspondence is not direct. A Class C certification holds enough information for most Low and Moderate security objectives and some High ones, and an agency can tailor its controls to use a service above or below that. See [Choosing a Certification Class](https://www.fedramp.gov/2026/providers/start/class/).
+
+</details>
+
+## Classes and paths
+
+<details>
+<summary>Do we need an agency sponsor for FedRAMP 20x?</summary>
+
+No. Every available 20x class (A, B, and C) goes through Program Certification, where FedRAMP assesses the package directly. The agency-sponsored path is not offered for 20x at all. Sponsorship remains the general requirement for Rev5.
+
+You do have to show that federal agencies will use the service. A Marketplace listing comes before the application, and the listing rules ask for agency use cases.
+
+</details>
+
+<details>
+<summary>Is FedRAMP 20x open, or still a pilot?</summary>
+
+It is open for Class A, Class B, and Class C. The Low and Moderate pilots ended in 2025 and early 2026, and the first 20x Certifications were issued during the phase that closed in September 2026. Class D is the part still in pilot, with FedRAMP stating it will be available by August 2027. The [roadmap](./roadmap.mdx) has the dates.
+
+</details>
+
+<details>
+<summary>Can any cloud service use 20x?</summary>
+
+Not yet. 20x Certifications are available for cloud-native services, meaning services built on cloud infrastructure. Rules for self-hosted and hybrid-hosted services are under development through June 2027. FedRAMP's guidance for providers that run their own infrastructure is to pursue a modernized Rev5 Certification, and new Rev5 applications close on June 11, 2027.
+
+</details>
+
+<details>
+<summary>Which class should we start with?</summary>
+
+FedRAMP recommends Class A for most providers entering the federal market. It advises against starting at Class C or Class D unless an existing agency contract requires that level, because those classes assume a provider that already has federal customers and a federal compliance program.
+
+If an agency customer does require certification, FedRAMP's advice is to choose the lowest class that meets the agency's requirement. Moving up later means applying for a new certification at the higher class, with every requirement for that class met before you apply.
+
+</details>
+
+<details>
+<summary>Does a SOC 2 Type II report get us Class A?</summary>
+
+It makes you eligible to apply. It does not complete the certification. Class A requires a completed assessment under an approved framework within the past 12 months, and SOC 2 Type II is one of three approved options alongside FedRAMP Rev5 and GovRAMP.
+
+The rest is FedRAMP-specific work. You supply the full report with any [bridge letter](../soc2/bridge-letter.mdx), verified audit engagement documentation, and the schedule for your next report. You write a Security Decision Record that addresses three required Key Security Indicators (KSIs) and five more of your choosing. Class A also carries rules for vulnerability response, incident communication, Marketplace listing, and sharing certification data. The [overview](./overview.mdx#certification-classes) compares Class A with the other classes, and the rules themselves are `FRC-CLA-ASF`, `FRC-CLA-EAM`, and `FRC-CLA-KSI` in the [control inventory](./controls/index.mdx).
+
+</details>
+
+<details>
+<summary>Can we hold a Rev5 and a 20x certification for the same service?</summary>
+
+Not through the same path. A provider must not seek both Rev5 Program Certification and 20x Program Certification for one offering. The rules do allow a Rev5 Agency Certification alongside a 20x Program Certification, and FedRAMP strongly discourages it because of the added complexity.
+
+</details>
+
+## Rev5 and the transition
+
+<details>
+<summary>Can we still start a Rev5 certification?</summary>
+
+Only if you can finish quickly. FedRAMP stops accepting new Rev5 Certifications on June 11, 2027. Rev5 generally requires an agency sponsor, and the exceptions are four closeout initiatives for providers that had already invested in Rev5, each with eligibility criteria and an application deadline between March 26 and May 26, 2027.
+
+A provider starting from nothing in 2027 should plan for 20x unless it runs its own infrastructure or needs Class D before 20x offers it.
+
+</details>
+
+<details>
+<summary>We hold a Rev5 Certification. Can we wait for 20x and skip CR26?</summary>
+
+No. CR26 applies to Rev5 certifications, and FedRAMP revokes a certification when a ruleset is not adopted by the end of its grace period. The deadlines differ by ruleset. The vulnerability rules have the nearest one, with a grace period ending March 7, 2027. Others run into 2028 or end at your next independent assessment.
+
+Existing Rev5 Certifications remain active until at least December 31, 2028. FedRAMP has not yet published the path from Rev5 to 20x and expects to define it in the phase that starts in mid-2027. The CR26 changes to Rev5 were written to bring it closer to 20x, so adopting them is progress toward the transition.
+
+</details>
+
+<details>
+<summary>Is CR26 mostly new terminology?</summary>
+
+No. The new terms come with changes to what you produce and maintain. The Certification Package moves from document templates to structured data, with a Certification Package Overview and a Security Decision Record taking the place of the System Security Plan. Rev5 providers also define most organizational parameters themselves where FedRAMP used to set them.
+
+</details>
+
+## Ongoing work and accountability
+
+<details>
+<summary>Are monthly scans and a POA&M still the ongoing requirement?</summary>
+
+No. FedRAMP has eliminated the Plan of Action and Milestones (POA&M) and replaced it with a list of Accepted Weaknesses. The vulnerability rules now cover detecting, evaluating, and responding to weaknesses of every kind, well beyond a monthly scan. FedRAMP also retired continuous monitoring as the name for the provider's duties and calls them Ongoing Certification, to make the point that failing to perform them costs you the certification.
+
+[Vulnerability response](./vulnerability-response.mdx) covers the timeframes.
+
+</details>
+
+<details>
+<summary>Do we still write a System Security Plan?</summary>
+
+Not in the form Rev5 used. CR26 replaces the System Security Plan and its appendices with a Certification Package Overview and a Security Decision Record (SDR). FedRAMP's reasoning is that a certification should rest on the outcomes of decisions you have made and not on plans. The SDR is maintained over the life of the offering, and the package you apply with must reflect a status you verified within the previous seven days.
+
+</details>
+
+<details>
+<summary>Can our assessor or advisor apply for us?</summary>
+
+No. Providers must apply directly, and the rules name independent assessment services among the third parties that cannot apply on a provider's behalf. Third parties can help you prepare the application and assessment materials.
+
+</details>
+
+<details>
+<summary>If a tool produces our package, who is responsible for what it says?</summary>
+
+You are. The rules hold the provider accountable for the accuracy and completeness of everything in the Certification Package, and they single out the case where an assessor, an advisor, or an external tool supplies the information.
+
+The [evidence readiness guide](./evidence-readiness.mdx) describes how to prepare that material.
+
+</details>

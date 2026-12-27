@@ -1,0 +1,95 @@
+---
+title: "KSI-CNA-MAT"
+description: "Minimizing Attack Surface"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-MAT
+
+<ControlMeta
+  refCode={"KSI-CNA-MAT"}
+  name={"Minimizing Attack Surface"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+<Term t="machine-based">Machine-based</Term> <Term t="information-resource">information resources</Term> are <Term t="persistently">persistently</Term> reviewed to ensure they have a minimal attack surface and that lateral movement is minimized if compromised.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI has two halves: keep the attack surface minimal, and make sure that if something is compromised anyway, lateral movement is contained. What you need to show:
+
+1. **A hardened perimeter exists in every connected cloud**: WAF and DDoS protection in front of what is exposed (WAFv2/Shield on AWS, WAF policies on Azure, Cloud Armor on GCP).
+2. **Threat detection is watching for what gets through**: GuardDuty on AWS, Defender for Cloud on Azure.
+3. **Segmentation limits lateral movement**: Kubernetes network policies on AKS/GKE, private API endpoints on EKS, and optionally host-level containment via CrowdStrike device control and Falcon Firewall policies.
+
+The most common way CSPs fail it: perimeter tooling exists in the primary cloud but a second connected cloud has none of it, under this KSI's provider-grouped scoring, a connected cloud with no matching evidence counts directly against you.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **WAFv2**: at least one web ACL configured.
+- **Shield**: at least one Shield protection active.
+- **GuardDuty**: a detector enabled (account flag or detector status).
+- **EKS**: clusters with private endpoint access enabled; a public API endpoint is flagged as increasing attack surface.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+- **WAF**: WAF protection active in the subscription (Application Gateway WAF or Front Door WAF).
+- **Defender for Cloud**: active for the subscription.
+- **AKS**: clusters must have a network policy configured; without one, pod-level segmentation cannot be enforced.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Cloud Armor**: security policies present in the project (the WAF/DDoS layer).
+- **GKE**: clusters with network policy enabled, for pod-level segmentation.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+KSI-CNA-MAT uses provider-grouped scoring for the perimeter and segmentation signals: each connected cloud counts as covered when at least one of its signals passes, and the score is covered clouds over connected clouds. A connected cloud with no matching evidence at all is counted as failing ("not yet configured or not scanned"), not silently skipped. All signals are any-pass within their group.
+
+- `aws:waf`: a WAFv2 web ACL is configured (AWS group).
+- `aws:shield`: a Shield protection is active (AWS group).
+- `azure:waf`: WAF protection is active in the subscription (Azure group).
+- `azure:defender_secure_score`: Defender for Cloud is active (Azure group).
+- `azure:aks`: an AKS cluster has a network policy configured (Azure group).
+- `gcp:cloud_armor`: Cloud Armor security policies exist in the project (GCP group).
+- `gcp:gke`: a GKE cluster has network policy enabled (GCP group).
+- `aws:guardduty`: a GuardDuty detector is enabled.
+- `aws:eks`: an EKS cluster has private endpoint access enabled.
+- `crowdstrike:prevention_policies`: a CrowdStrike device control policy is enabled with at least one device class rule (cross-cloud endpoint layer).
+- `crowdstrike:firewall`: a Falcon Firewall policy is enabled with at least one rule (host-level network segmentation).
+
+GuardDuty, EKS, and the CrowdStrike signals are evaluated outside the three cloud groups and contribute their own coverage unit when evidence exists. Evidence is refreshed on every connector scan.
+
+## Common gaps
+
+1. **A connected cloud with zero perimeter evidence.** You connected Azure for a small workload, deployed no WAF and no Defender, that cloud counts as uncovered and drags the score down.
+2. **AKS or GKE clusters without network policies.** Flat pod networking means one compromised pod can reach everything; both signals fail on exactly this condition.
+3. **EKS API endpoint publicly reachable.** Private endpoint access disabled is flagged as attack surface, even when access is IP-restricted.
+4. **Defender for Cloud inactive on a subscription in the boundary.** Threat detection has to cover every subscription you claimed, not just production.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-17(3), AC-18(1), AC-18(3), AC-20(1), CA-9, SC-7(3), SC-7(4), SC-7(5), SC-7(8), SC-8, SC-10, SI-10, SI-11, SI-16

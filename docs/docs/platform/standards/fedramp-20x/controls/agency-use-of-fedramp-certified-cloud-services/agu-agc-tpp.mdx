@@ -1,0 +1,40 @@
+---
+title: "AGU-AGC-TPP"
+description: "No Certification Type or Path Preferences"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-AGC-TPP
+
+<ControlMeta
+  refCode={"AGU-AGC-TPP"}
+  name={"No Certification Type or Path Preferences"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"General Agency Responsibilities"}
+  requirementLevel={"MUST NOT"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST NOT"}, {class: "B", applicable: true, level: "MUST NOT"}, {class: "C", applicable: true, level: "MUST NOT"}, {class: "D", applicable: true, level: "MUST NOT"}]}
+>
+
+Agencies MUST NOT require <Term t="cloud-service-offering">cloud service offerings</Term> to obtain or maintain a specific FedRAMP <Term t="certification-type">Certification Type</Term> or FedRAMP <Term t="certification-path">Certification Path</Term>, UNLESS the head of the agency or an <Term t="fedramp-certified">authorized</Term> delegate determines there is a demonstrable need and notifies FedRAMP.
+
+</ControlMeta>
+
+## Notifications
+
+| Party | Method | Target |
+| --- | --- | --- |
+| FedRAMP | email | info@fedramp.gov |
+
+## Guidance
+
+- This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a).
+
+## Defined terms
+
+- **Certification Path** - The underlying source of the FedRAMP Certification, either from a federal agency sponsored authorization to operate or directly from FedRAMP itself. The agency path is a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP.
+- **Certification Type** - The form of assurance that a cloud service offering supplies to federal government customers following FedRAMP Practices, either Rev5 or 20x. Rev5 follows a legacy approach based primarily on documented plans while 20x follows a modern approach based primarily on measured outcomes.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certified** - The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.

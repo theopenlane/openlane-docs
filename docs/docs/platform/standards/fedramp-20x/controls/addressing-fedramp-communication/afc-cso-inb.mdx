@@ -1,0 +1,48 @@
+---
+title: "AFC-CSO-INB"
+description: "Maintain a FedRAMP Security Inbox"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AFC-CSO-INB
+
+<ControlMeta
+  refCode={"AFC-CSO-INB"}
+  name={"Maintain a FedRAMP Security Inbox"}
+  category={"Addressing FedRAMP Communication"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST establish and maintain an email address to receive messages from FedRAMP; this inbox is a <Term t="fedramp-security-inbox">FedRAMP Security Inbox</Term> (FSI).
+
+</ControlMeta>
+
+:::warning
+
+Be careful using a personal email tied to an individual for this inbox due to the significant risk to future communications after a change in personnel!
+
+:::
+
+## Guidance
+
+- Unless otherwise notified, FedRAMP will use the listed Security Email on the Marketplace for these notifications.
+- If a provider establishes a new inbox in reaction to this guidance that is different from the Security Email then they must follow the AFC-CSO-NOC (Notification of Changes) rules to notify FedRAMP.
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Email address to receive messages from FedRAMP |
+
+## Related controls
+
+- [AFC-CSO-NOC](../addressing-fedramp-communication/afc-cso-noc.mdx) - Notification of Changes
+
+## Defined terms
+
+- **FedRAMP Security Inbox** - An email address that follows the FedRAMP Security Inbox rules.

@@ -1,0 +1,58 @@
+---
+title: "KSI-IAM-ELP"
+description: "Ensuring Least Privilege"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# KSI-IAM-ELP
+
+<ControlMeta
+  refCode={"KSI-IAM-ELP"}
+  name={"Ensuring Least Privilege"}
+  category={"Key Security Indicators"}
+  subcategory={"Identity and Access Management"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Identity and access management measures are used and <Term t="persistently">persistently</Term> reviewed to ensure each user or device can only access the resources they need.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+Least privilege here is measured against your live IAM inventory, not your policy document. You need to show:
+
+1. **No blanket admin on human users.** No AWS IAM user with `AdministratorAccess` or a wildcard policy attached; no Azure Entra user holding Global Administrator; no GCP project-level `roles/owner` or `roles/editor` bindings.
+2. **"Persistently reviewed" means re-checked every scan.** The evaluation runs against current inventory each time, so a privilege granted "temporarily" last sprint shows up as drift, not as a surprise at assessment.
+
+The most common failure: an admin policy attached directly to a human user during an incident and never removed, it sits there until the per-user scan flags it.
+
+## Evidence example
+
+A passing package shows per-resource verdicts from:
+
+- `aws:iam_users`: no user carries `AdministratorAccess` or a wildcard policy
+- `azure:entra_users`: no user holds the Global Administrator role
+- `gcp:iam`: no project-level owner/editor bindings
+- `okta:groups`: group-based access control confirmed; this one is any-pass: a single well-formed group (id + type) proves the RBAC structure exists, since the aim is proving the model, not scoring each group
+
+Scope is per-resource on the three cloud signals (score = passing/total, failing users and bindings named individually) and re-evaluated on every scan, that recurrence is what covers the statement's "persistently reviewed" term. No manual evidence path.
+
+## Common gaps
+
+1. **`AdministratorAccess` on a human.** The break-glass user that became the everyday user. Move admin into assumable roles and the per-user signal goes green.
+2. **Too many Global Administrators.** Entra tenants where day-to-day operators hold GA instead of scoped directory roles, every one of them is a named failing resource.
+3. **Primitive roles at project level.** GCP `roles/editor` handed to service accounts or humans at project scope (often inherited from the default compute SA pattern) instead of granular predefined roles.
+4. **No RBAC structure in the IdP.** Direct per-user app assignments with no Okta groups, the any-pass group signal has nothing to pass on.
+5. **Assuming ELP evidence covers JIT.** KSI-IAM-JIT evaluates least privilege too; the overlap is intentional and each KSI must stand alone with its own evidence package.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-2(5), AC-2(6), AC-3, AC-4, AC-6, AC-12, AC-14, AC-17, AC-17(1), AC-17(2), AC-17(3), AC-20, AC-20(1), CM-2(7), CM-9, IA-2, IA-3, IA-4, IA-4(4), IA-5(2), IA-5(6), IA-11, PS-2, PS-3, PS-4, PS-5, PS-6, SC-4, SC-20, SC-21, SC-22, SC-23, SC-39, SI-3

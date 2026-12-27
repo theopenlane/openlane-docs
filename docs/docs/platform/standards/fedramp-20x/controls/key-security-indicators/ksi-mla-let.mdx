@@ -1,0 +1,88 @@
+---
+title: "KSI-MLA-LET"
+description: "Logging Event Types"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-MLA-LET
+
+<ControlMeta
+  refCode={"KSI-MLA-LET"}
+  name={"Logging Event Types"}
+  category={"Key Security Indicators"}
+  subcategory={"Monitoring, Logging, and Auditing"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+A list of <Term t="information-resource">information resources</Term> and event types that will be logged, monitored, and audited is maintained and <Term t="persistently">persistently</Term> reviewed to ensure these activities occur.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI has two halves: a maintained *list* of which information resources and event types you log, monitor, and audit, and proof that the logging on that list **actually occurs** and the list is persistently reviewed. You need to show:
+
+1. A documented inventory of logged resources and event types (the list itself is a human-maintained artifact, no API can produce it for you).
+2. The audit trails behind that list are live: your cloud control-plane and activity logging is enabled and capturing, not merely configured once.
+3. Recurring review that the list still matches reality as your boundary changes.
+
+The most common way CSPs fail it: the trail or diagnostic setting exists in the console, but logging was stopped (or never captured audit categories), so the "list" describes activity that is not happening.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+A trail that exists but has been stopped, the classic `StopLogging` bypass, fails with "logging disabled."
+
+Practical takeaway: run one organization or multi-region trail with logging on.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+A setting passes only when both are true:
+
+- It has a real destination, a Log Analytics workspace, a storage account, or an Event Hub authorization rule.
+- At least one enabled log entry captures audit-relevant events: category group `audit` or `allLogs`, or an explicit category among `Administrative`, `Security`, `Policy`.
+
+A diagnostic setting that only ships metrics, only covers non-audit categories, or has no destination fails as "not capturing logs."
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+A defined-but-disabled sink fails as "not enabled."
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+A passing evaluation contains three per-resource signals, there is no manual-evidence slot on this KSI, so results reflect the latest connector scan:
+
+- `aws:cloudtrail`: every real CloudTrail trail is actively logging (`is_logging` true); placeholder region rows are suppressed when a multi-region trail is live (assertion `aws_cloudtrail`).
+- `azure:activity_log`: every diagnostic setting routes enabled audit categories (Administrative / Security / Policy, or the `audit` / `allLogs` group) to a workspace, storage account, or Event Hub (assertion `azure_activity_log`).
+- `gcp:audit_logs`: every Cloud Logging sink is enabled (assertion `gcp_audit_logs`).
+
+Pair the automated signals with your logged-event-types inventory: a table of information resources, the event types captured for each, and the review cadence. Assessors read the two together, the list says what should be logged, the signals prove it is.
+
+## Common gaps
+
+1. **Trail stopped, not deleted.** CloudTrail still shows in the console but `is_logging` is false, often the residue of an incident, a cost-cutting change, or an attacker's `StopLogging` call.
+2. **Single-region coverage.** With no multi-region trail actively logging, the per-region placeholder rows stay in scope and fail, surfacing every region your trail does not cover.
+3. **Metrics-only diagnostic settings.** The Azure setting exists but no log category is enabled, or the enabled categories exclude Administrative/Security/Policy, activity is monitored, audit events are not.
+4. **Destination-less settings and disabled sinks.** An Azure diagnostic setting with no workspace/storage/Event Hub target, or a GCP sink toggled off, configuration that produces nothing.
+5. **No maintained list.** Everything green in the cloud, but no documented inventory of resources and event types, and no review record.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-2(4), AC-6(9), AC-17(1), AC-20(1), AU-2, AU-7(1), AU-12, SI-4(4), SI-4(5), SI-7(7)

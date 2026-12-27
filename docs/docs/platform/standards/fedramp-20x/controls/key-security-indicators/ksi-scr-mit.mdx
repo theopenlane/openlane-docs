@@ -1,0 +1,129 @@
+---
+title: "KSI-SCR-MIT"
+description: "Mitigating Supply Chain Risk"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-SCR-MIT
+
+<ControlMeta
+  refCode={"KSI-SCR-MIT"}
+  name={"Mitigating Supply Chain Risk"}
+  category={"Key Security Indicators"}
+  subcategory={"Supply Chain Risk"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Potential supply chain risks are <Term t="persistently">persistently</Term> identified, reviewed, and mitigated.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI is the "identify, review, mitigate" loop for everything you did not
+write yourself. You need to prove, on an ongoing basis, that:
+
+1. **You know what your third-party components are.** An inventory exists,
+   an SBOM for every repository (GitHub or GitLab) and, if you track
+   components in a CMDB, active entries for each one.
+2. **You review flaws that scanners find in that supply chain.** Code
+   scanning and secret scanning alerts, and dependency vulnerability
+   findings, each get triaged, every alert reaches a dismissed, fixed, or
+   resolved state instead of sitting open.
+3. **You mitigate, not just detect.** Open vulnerabilities on endpoints
+   (e.g., CrowdStrike findings) are driven to closed/remediated.
+4. **The monitoring is persistent.** A continuously running cloud-native
+   vulnerability monitoring service is active, AWS Security Hub, Microsoft
+   Defender for Cloud, or Google Security Command Center.
+
+The most common way CSPs fail this KSI: scanners are turned on but nobody
+works the queue, the evaluation scores every individual alert, so a backlog
+of open findings is a backlog of failing resources, not one abstract gap.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+A hub that is technically enabled but subscribed to nothing fails with a "supply chain vulnerability monitoring gap." This is an any-pass group: one qualifying hub in the connected account satisfies it.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+The Azure assertion is the `azure:defender_secure_score` signal. It reads
+your subscriptions' secure-score resources (`azure:security:secure_scores`)
+and passes when `defender_active` is true, i.e., Microsoft Defender for
+Cloud is actually turned on for the subscription, not just present. Any-pass:
+one subscription with Defender active satisfies the group.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+The GCP assertion is the `gcp:scc` signal. It reads the Security Command
+Center summary for each project (`gcp:scc:summary`) and passes when
+`scc_enabled` is true. Any-pass: one project with SCC enabled satisfies the
+group.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+A passing automated evidence package for KSI-SCR-MIT contains these signals,
+scored per resource unless noted, evaluated against the latest connector
+scan snapshot (no additional per-signal freshness window is configured for
+this KSI):
+
+- `github:sbom`: each GitHub repository's SBOM export contains packages;
+  passing evidence records the repo and how many packages are inventoried.
+- `gitlab:sbom`: each GitLab project's SBOM contains packages or
+  components.
+- `github:code_scanning`: every code scanning alert is `dismissed` or
+  `fixed`; an open alert fails with the tool name that raised it.
+- `github:secret_scanning`: every secret scanning alert is in a state
+  other than `open`/`active`.
+- `gitlab:vulnerabilities`: every GitLab vulnerability finding is
+  `dismissed` or `resolved`.
+- `crowdstrike:vulnerabilities`: every CrowdStrike vulnerability is
+  `closed` or `remediated` (snapshot captures status, CVE ID, severity).
+- `servicenow:cmdb`: every synced CMDB configuration item has a name and
+  an operational status other than `Retired`.
+- `aws:securityhub` / `azure:defender_secure_score` / `gcp:scc`: the
+  continuous-monitoring assertions described above; each is any-pass, so one
+  active monitoring service per cloud satisfies its group.
+
+There is no Bitbucket signal for this KSI today, if your source code lives
+in Bitbucket, the SBOM and scanning assertions have no automated feed and
+you should plan manual evidence for that portion of the boundary.
+
+## Common gaps
+
+1. **Repositories with no SBOM.** The `github:sbom` / `gitlab:sbom` signals
+   fail any repo whose SBOM export is empty or missing, "third-party
+   dependencies not inventoried." Dependency graph/SBOM generation must be
+   enabled per repo, not just organization-wide in theory.
+2. **Open code scanning alerts.** Only `dismissed` or `fixed` pass. An alert
+   that has been "looked at" but left open still fails, triage must land in
+   a terminal state.
+3. **Secret scanning alerts left active.** Any alert still `open` or
+   `active` fails as a possible credential exposure via a dependency.
+4. **Security Hub on, but empty.** The AWS signal fails a hub with no
+   standards or integrations even though its status is `ACTIVE`, enabling
+   the service is not the same as monitoring with it. The Azure and GCP
+   equivalents fail when Defender is inactive or SCC is disabled.
+5. **Retired or unnamed CMDB entries.** ServiceNow CIs that are `Retired`
+   or nameless fail as components not actively tracked.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-20, RA-3(1), SA-9, SA-10, SA-11, SA-15(3),
+  SA-22, SI-7(1), SR-5, SR-6, CA-7(4), SC-18

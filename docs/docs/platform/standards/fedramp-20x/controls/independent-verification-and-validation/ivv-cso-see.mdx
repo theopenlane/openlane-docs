@@ -1,0 +1,37 @@
+---
+title: "IVV-CSO-SEE"
+description: "Supply Evidence of Effectiveness"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-CSO-SEE
+
+<ControlMeta
+  refCode={"IVV-CSO-SEE"}
+  name={"Supply Evidence of Effectiveness"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply evidence to <Term t="all-necessary-assessors">all necessary assessors</Term> of the effectiveness of the measures that have been implemented to meet <Term t="fedramp-practices">FedRAMP Practices</Term>; this evidence is the result of <Term t="validation">validation</Term>.
+
+</ControlMeta>
+
+## Guidance
+
+- For example, after verifying that firewalls are configured to block traffic following IVV-CSO-SEI (Supply Evidence of Implementation), the provider would validate that traffic is actually being blocked and supply evidence of that validation to assessors (such as by allowing them to see metrics on the traffic that is blocked vs not).
+
+## Related controls
+
+- [IVV-CSO-SEI](../independent-verification-and-validation/ivv-cso-sei.mdx) - Supply Evidence of Implementation
+
+## Defined terms
+
+- **All Necessary Assessors** - All entities who participate in the FedRAMP assessment of a cloud service offering in the context of a FedRAMP Certification. This always includes FedRAMP and any FedRAMP Recognized independent assessor contracted by a provider to perform a FedRAMP assessment.
+- **FedRAMP Practices** - The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc. that are expected to be in place by FedRAMP to demonstrate that information resources are properly protected, expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.

@@ -1,0 +1,53 @@
+---
+title: "FRC-CSX-VVK"
+description: "Automated Verification and Validation of Key Security Indicators"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-CSX-VVK
+
+<ControlMeta
+  refCode={"FRC-CSX-VVK"}
+  name={"Automated Verification and Validation of Key Security Indicators"}
+  category={"FedRAMP Certification"}
+  subcategory={"20x-Specific Provider Responsibilities"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+/>
+
+## Statements
+
+- Providers SHOULD implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of Key Security Indicators with at least 1 automated method for each Key Security Indicator.
+- Providers MUST implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of Key Security Indicators with at least 2 automated methods for each Key Security Indicator.
+- Providers MUST implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of Key Security Indicators with at least 4 automated methods for each Key Security Indicator.
+
+## Class requirements
+
+<details>
+<summary>Class B</summary>
+
+Providers SHOULD implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of Key Security Indicators with at least 1 automated method for each Key Security Indicator.
+
+</details>
+
+<details>
+<summary>Class C</summary>
+
+Providers MUST implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of Key Security Indicators with at least 2 automated methods for each Key Security Indicator.
+
+</details>
+
+<details>
+<summary>Class D</summary>
+
+Providers MUST implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of Key Security Indicators with at least 4 automated methods for each Key Security Indicator.
+
+</details>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

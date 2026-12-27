@@ -1,0 +1,102 @@
+---
+title: "KSI-CNA-RNT"
+description: "Restricting Network Traffic"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-RNT
+
+<ControlMeta
+  refCode={"KSI-CNA-RNT"}
+  name={"Restricting Network Traffic"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+<Term t="machine-based">Machine-based</Term> <Term t="information-resource">information resources</Term> are <Term t="persistently">persistently</Term> reviewed to ensure they are appropriately configured to limit inbound and outbound network traffic.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI asks whether every network control point, security group, NSG, firewall rule, is configured to limit traffic in both directions. Four proof points:
+
+1. **No inbound rules open to the world.** Nothing allows `0.0.0.0/0` or `::/0` (or Azure's `*`/`Internet` source) inbound.
+2. **Sensitive ports are never internet-exposed.** SSH (22), RDP (3389), and the common database/cache ports (3306, 5432, 1433, 27017, 6379, 9200, 11211) must not be reachable from the world.
+3. **Deny by default holds.** Default security groups carry no inbound rules, and egress is explicitly restricted, not allow-all outbound.
+4. **A network firewall or IDS layer exists**: AWS Network Firewall, Azure Firewall, or GCP Cloud IDS.
+
+The most common way CSPs fail it: outbound. Teams lock down inbound carefully and leave every security group with the default allow-all egress, which is exactly the exfiltration path the CM-7(1) leg of this KSI targets.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **No world-open inbound**: no ingress rule with a `0.0.0.0/0` or `::/0` CIDR.
+- **No sensitive-port exposure**: no world-open rule whose port range covers a sensitive port; protocol `-1` (all protocols) counts as all ports.
+- **Default SG locked**: security groups named `default` must have zero inbound rules.
+- **Explicit egress restriction**: fails when an egress rule allows all protocols to `0.0.0.0/0`.
+
+Org-level (any-pass): **AWS Network Firewall** deployed.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+Per-NSG assertions:
+
+- **No world-open inbound**: no `Allow`/`Inbound` rule with source `*`, `Internet`, `0.0.0.0/0`, or `::/0`.
+- **No sensitive-port exposure**: no world-open rule whose destination port or port range covers a sensitive port (`*` counts as everything).
+- **Explicit outbound deny**: the NSG must carry at least one explicit `Deny`/`Outbound` rule beyond the platform defaults.
+
+Org-level (any-pass): **Azure Firewall** active in the subscription (the network-level IDS/IPS leg).
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+Per-firewall-rule assertions:
+
+- **No world-open ingress**: no `INGRESS` rule with `0.0.0.0/0` (or `::/0`) in its source ranges.
+- **No sensitive-port exposure**: no world-open ingress rule allowing a sensitive port; `ip_protocol: all` counts as all ports.
+
+Org-level (any-pass): **Cloud IDS** endpoints present in the project.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing evidence shows every network control point conforming. The security-group/NSG/firewall signals are per-resource, each rule set is scored on multiple assertions, while the firewall/IDS signals are any-pass:
+
+- `aws:security_groups`: four assertions per group: no world-open inbound, no sensitive ports exposed, default groups have no inbound at all, and egress is not unrestricted.
+- `azure:network_security_groups`: three assertions per NSG: no world-open inbound, no sensitive ports exposed, and at least one explicit outbound deny rule.
+- `gcp:firewall_rules`: three assertions: no world-open ingress, no sensitive ports from the world, and explicit `EGRESS` rules present.
+- `aws:networkfirewall`: an AWS Network Firewall is active (any-pass).
+- `azure:firewall`: Azure Firewall is active in the subscription (any-pass).
+- `gcp:cloud_ids`: Cloud IDS endpoints exist in the project (any-pass).
+
+Evidence is refreshed on every connector scan; there is no manual-upload path for this KSI.
+
+## Common gaps
+
+1. **SSH or a database port exposed to the internet.** The failing message names the exposed ports, which makes this the easiest finding for an assessor to independently confirm.
+2. **Default security groups with inbound rules.** AWS default SGs are supposed to be empty; anything inbound on them fails the deny-by-default assertion.
+3. **Allow-all egress.** Security groups with unrestricted outbound, NSGs with no explicit outbound deny, GCP networks with no egress rules at all, the outbound half of "limit inbound and outbound" is the one most estates skip.
+4. **No firewall/IDS layer anywhere.** None of AWS Network Firewall, Azure Firewall, or Cloud IDS deployed means the SI-8 leg has no evidence.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-17(3), CA-9, CM-7(1), SC-7(5), SI-8

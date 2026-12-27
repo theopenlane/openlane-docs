@@ -1,0 +1,34 @@
+---
+title: "IEC-CSO-DPR"
+description: "Default PAIN Rating"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IEC-CSO-DPR
+
+<ControlMeta
+  refCode={"IEC-CSO-DPR"}
+  name={"Default PAIN Rating"}
+  category={"Incident Evaluation and Communication"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST treat <Term t="fedramp-reportable-incident">FedRAMP Reportable Incidents</Term> as if they have a <Term t="potential-agency-impact">Potential Agency Impact N-rating</Term> (PAIN) of 5 UNLESS they <Term t="promptly">promptly</Term> estimate the PAIN rating following the rule in IEC-CSO-EFI (Estimate Federal Impact).
+
+</ControlMeta>
+
+## Related controls
+
+- [IEC-CSO-EFI](../incident-evaluation-and-communication/iec-cso-efi.mdx) - Estimate Federal Impact
+
+## Defined terms
+
+- **FedRAMP Reportable Incident** - An incident that affects the confidentiality or integrity of federal customer data or is likely to affect the confidentiality or integrity of federal customer data.
+- **Incident** - Has the meaning given in 44 USC § 3552 (b)(2) which is "an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system; or (B) constitutes a violation or imminent threat of violation of law, security policies, security procedures, or acceptable use policies."
+- **Potential Agency Impact** - The estimated cumulative effect of unauthorized access, disruption, harm, or other adverse impacts to all agencies using the cloud service that are likely to result from security incidents or the exploitation of vulnerabilities in the cloud service offering; as estimated following appropriate FedRAMP rules to calculate the Potential Agency Impact N-rating (PAIN).
+- **Promptly** - Without unnecessary delay.

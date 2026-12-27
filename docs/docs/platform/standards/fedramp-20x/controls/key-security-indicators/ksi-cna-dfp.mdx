@@ -1,0 +1,75 @@
+---
+title: "KSI-CNA-DFP"
+description: "Defining Functionality and Privileges"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-DFP
+
+<ControlMeta
+  refCode={"KSI-CNA-DFP"}
+  name={"Defining Functionality and Privileges"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  description={"The functionality and privileges for infrastructure and services are strictly defined."}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+/>
+
+## Plain English
+
+This KSI asks whether the functionality and privileges of your infrastructure are strictly defined, meaning there is an authoritative, machine-readable definition of what each piece of infrastructure does, and something actively holding the environment to it. Three proof points:
+
+1. **Infrastructure is defined as code.** Your source repositories (GitHub, GitLab, or Bitbucket) contain IaC files, Terraform, CloudFormation, ARM/Bicep, CDK, Pulumi, or Deployment Manager, that declare what exists and with what privileges.
+2. **A configuration service tracks the running estate against a baseline.** AWS Config is recording, Azure Policy assignments are in enforcement mode (not audit-only), or GCP Security Command Center is enabled.
+3. **Unauthorized code is detected or blocked.** Malicious-code protection is active: GuardDuty on AWS, Defender on Azure, SCC threat detection on GCP, or CrowdStrike prevention policies at the endpoint layer.
+
+The most common way CSPs fail this one: the environment was built by hand in the console, so there is no code definition to point to, "strictly defined" cannot be evidenced no matter how tight the configuration actually is.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **Amazon GuardDuty**: at least one detector must be enabled in the account (both the account-level flag and the detector status are checked). This is the SI-3 malicious-code-detection leg.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+- **Azure Policy**: at least one policy assignment with `enforcementMode: Default`. Assignments in `DoNotEnforce` mode fail: the baseline exists but is not actively enforced.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Security Command Center**: SCC must be enabled on the project.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing automated evidence for KSI-CNA-DFP contains some combination of these signals. Every one is an any-pass check: one conforming resource satisfies the signal, and each signal with evidence contributes one point to the KSI score.
+
+- `scm:iac`: the connected SCM (GitHub, GitLab, or Bitbucket) contains IaC files (Terraform, CloudFormation, ARM/Bicep, CDK, Pulumi, or Deployment Manager). Evaluated per connected SCM scope.
+- `aws:config`: an AWS Config recorder is actively recording.
+- `azure:policy`: an Azure Policy assignment is in enforcement mode.
+- `gcp:scc`: Security Command Center is enabled for the project.
+- `aws:guardduty`: a GuardDuty detector is enabled in the account.
+- `azure:defender_secure_score`: Azure Defender is active for the subscription.
+- `crowdstrike:prevention_policies`: a CrowdStrike prevention policy is enabled with at least one prevention setting configured.
+
+Evidence is refreshed on every connector scan; there is no separate manual-upload path for this KSI.
+
+## Common gaps
+
+1. **No IaC anywhere.** The SCM scan finds zero Terraform/CloudFormation/ARM/Bicep/CDK/Pulumi/Deployment Manager files, the infrastructure has no code definition at all.
+2. **Config recorder exists but is stopped.** `recording` is false, so the baseline is a snapshot, not a control.
+3. **Azure Policy deployed in audit-only mode.** Every assignment is `DoNotEnforce`, you can see drift but nothing prevents it.
+4. **GuardDuty detector suspended.** The detector object exists, but it is not enabled, so malicious-code detection is inactive.
+
+## References
+
+- NIST SP 800-53 Rev 5: CM-2, SI-3

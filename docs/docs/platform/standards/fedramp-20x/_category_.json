@@ -1,0 +1,9 @@
+{
+  "label": "FedRAMP 20x",
+  "position": 18.5,
+  "link": {
+    "type": "doc",
+    "id": "platform/standards/fedramp-20x/overview"
+  },
+  "collapsed": true
+}
