@@ -71,6 +71,14 @@ Ask for evidence in proportion to the tier, and record what you relied on in the
 
 Two parts of a SOC 2 report are easy to miss. <Term t="complementary-user-entity-controls">Complementary user entity controls</Term> are the controls the vendor expects you to run, so confirm that you run them. The <Term t="carve-out-method">carve-out method</Term> means a <Term t="subservice-organization">subservice organization</Term>'s controls were left out of the audit, so review that provider separately if you depend on it.
 
+### Subservice organizations
+
+Some of your vendors operate controls that your own program depends on. A SOC 2 audit calls these subservice organizations. A vendor is one when you depend on controls it operates, in combination with your own, to meet your service commitments. Your cloud hosting provider is one, because it runs the physical and environmental controls for your production infrastructure. A staffing firm is not, when its contractors work under your access and training controls and you rely on none of the firm's own.
+
+A subservice organization carries two obligations that other vendors do not. It appears in your [system description](../../standards/soc2/system-description.mdx), and your auditor asks for evidence that you monitor it. We recommend reviewing its SOC report at least once a year. [CC9.2](../../standards/soc2/controls/security/cc9_2.mdx) has you assess each vendor as often as its risk warrants, and a vendor whose controls you depend on sits at the top of that scale. Check the auditor's opinion, decide whether each exception affects the service you deliver, and confirm that you run the complementary user entity controls the report assigns to you.
+
+Give each subservice organization a Critical or High tier so its review comes due on that cadence. [Defining the audit scope](../../grc-fundamentals/audit/scoping.mdx#subservice-organizations) covers how your own report presents these providers.
+
 ### Fourth parties
 
 Your vendor's own vendors, often called fourth parties, can expose you without a contract between you. Ask for the vendor's subprocessor list, and look for a provider that several of your vendors share, because its outage would affect all of them at once.
