@@ -35,15 +35,19 @@ Prior to the engagement with an auditing firm or <Term t="service-auditor">servi
 1. Identify and analyze risks that hinder the organization from meeting its service <Term t="commitments">commitments</Term> and defined SLAs; see [risk assessments](../../exposure/risks/risk-management-guide.mdx) for how to run this
 1. Obtain <Term t="system-requirements">system-level requirements</Term> as they relate to business partners
 
-## Subservice Organizations
+## Subservice organizations
 
-Once you have a solid understanding of the system scope, get confirmation from the organization's management team that all sub-level service organizations have been identified and are listed as in scope for the audit. Also verify with management whether these subservices will be included in the attestation report or whether a <Term t="carve-out-method">carve-out method</Term> will be used. If it is the latter, section 1 of the report should clearly specify that all controls relating to the subservice organization are excluded.
+Not every vendor is a subservice organization. A vendor is a subservice organization when you depend on controls it operates, in combination with your own, to meet your service commitments and system requirements. A cloud hosting provider passes the test, because it runs the physical and environmental controls for your production infrastructure. A staffing firm whose contractors work under your own access and training controls does not, because you rely on none of the firm's controls.
 
-The two approaches:
+Once you have a solid understanding of the system scope, get confirmation from the organization's management team that every subservice organization has been identified and is listed as in scope for the audit. Then verify with management how the report presents each one:
 
-| Method | What it means |
-| ------ | ------------- |
-| Carve-out | The nature of the subservice organization's services is described in the report, but its controls are excluded from the description and from the service auditor's scope |
-| Inclusive | The subservice organization's controls are included in the system description and tested by the service auditor |
+| Method | What it means | When it fits |
+| ------ | ------------- | ------------ |
+| <Term t="carve-out-method">Carve-out</Term> | The nature of the subservice organization's services is described in the report, but its controls are excluded from the description and from the service auditor's scope | The subservice organization issues its own SOC report |
+| <Term t="inclusive-method">Inclusive</Term> | The subservice organization's controls are included in the system description and tested by the service auditor | The subservice organization has no report of its own, or its services make up a large part of your system |
+
+With the carve-out method, section 1 of the report should clearly specify that all controls relating to the subservice organization are excluded, and the system description lists the <Term t="complementary-subservice-organization-controls">complementary subservice organization controls</Term> you assume the provider operates.
 
 The next step is to map out which control types, if any, the subservice organizations cover. A common example is availability: when evaluating cloud services, controls that deal with availability usually fall to the cloud hosting provider (AWS, Google Cloud, Microsoft Azure). It remains your organization's responsibility to ensure the relevant configurations and processes are in place on your side.
+
+A carved-out provider stays inside your vendor reviews. [Review its SOC report](../../registry/vendors/overview.mdx#subservice-organizations) on a schedule and keep the result, because the auditor asks how you monitor the providers you rely on.
