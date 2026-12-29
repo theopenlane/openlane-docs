@@ -1,0 +1,162 @@
+---
+title: FedRAMP 20x Overview
+description: FedRAMP 20x is the cloud-native path to FedRAMP Certification, built on Key Security Indicators, the FedRAMP Consolidated Rules, and Certification Classes
+sidebar_position: 1
+keywords:
+  - FedRAMP 20x
+  - FedRAMP Certification
+  - Key Security Indicators
+  - KSI
+  - FedRAMP Consolidated Rules
+  - Certification Class
+  - Security Decision Record
+  - federal cloud security
+  - cloud service provider
+tags:
+  - FedRAMP
+  - FedRAMP 20x
+  - cloud security
+  - federal compliance
+  - US government
+  - compliance
+---
+
+import StandardMeta from '@site/src/components/StandardMeta';
+import Term from '@site/src/components/Term';
+
+# FedRAMP 20x
+
+FedRAMP 20x is the cloud-native path to FedRAMP Certification, the status a cloud service needs before US federal agencies can rely on it. Where [FedRAMP Rev5](../fedramp-rev5-moderate/overview.mdx) assesses documented control implementations, 20x assesses measured security outcomes, expressed as Key Security Indicators and governed by the FedRAMP Consolidated Rules.
+
+<StandardMeta
+  fullName={"Federal Risk and Authorization Management Program (FedRAMP) 20x"}
+  type={"US federal certification program (20x Certification Type)"}
+  source={"[FedRAMP Consolidated Rules for 2026](https://www.fedramp.gov/2026/), release CR26.v33 (December 3, 2026)"}
+  established={"Announced March 2025; Consolidated Rules for 2026 launched June 24, 2026"}
+  managedBy={"FedRAMP, within the US General Services Administration (GSA)"}
+  appliesTo={"Cloud-native services built on FedRAMP Certified infrastructure or platforms"}
+  certification={"Yes: FedRAMP Certification in Class A, B, or C, issued directly by FedRAMP"}
+/>
+
+## Who needs it
+
+Cloud service providers that want federal agencies as customers and already run on FedRAMP Certified infrastructure or platforms. FedRAMP describes 20x as intended for those cloud-native services, and names Rev5 as the only current option for services that run their own infrastructure or that require Class D. Self-hosted and hybrid-hosted options for 20x are still in development.
+
+A 20x certification does not require an agency sponsor or an active agency contract. FedRAMP processes 20x applications directly, which FedRAMP calls the Program path. FedRAMP recommends that most providers start with Class A and upgrade as agency customers ask for more assurance.
+
+:::info[Terminology]
+The Consolidated Rules for 2026 changed some long-standing FedRAMP vocabulary. "FedRAMP Certified" is the current program term for what the FedRAMP Authorization Act calls "FedRAMP authorized", and "assessor" replaces "Third-Party Assessment Organization (3PAO)". The FedRAMP sources linked below use the new terms, and so do the pages in this section.
+:::
+
+## How the standard is structured
+
+FedRAMP publishes 20x as machine-readable data: one JSON file that holds every definition, rule, and Key Security Indicator. Our [control inventory](./controls/index.mdx) follows that file. It lists 275 entries in 18 domains: the Key Security Indicators, plus 17 rulesets from the Consolidated Rules.
+
+Every entry carries a requirement level (`MUST`, `SHOULD`, `MAY`, `MUST NOT`, or `SHOULD NOT`), and many levels change with the Certification Class. A rule that is optional in Class A can be mandatory in Class C, so read each entry against the class you are targeting.
+
+### Key Security Indicators
+
+A Key Security Indicator (KSI) states a security outcome and leaves the implementation to you. `KSI-IAM-AAM`, for example, reads "The lifecycle and privileges of all accounts, roles, and groups are securely managed using automation." Each KSI also lists the NIST SP 800-53 controls it relates to, which gives teams coming from Rev5 a way to carry existing work across.
+
+There are 46 KSIs in 10 themes.
+
+| Theme | ID prefix | Indicators |
+| ----- | --------- | ---------- |
+| Cybersecurity Education | `KSI-CED` | 1 |
+| Change Management | `KSI-CMT` | 4 |
+| Cloud Native Architecture | `KSI-CNA` | 8 |
+| Identity and Access Management | `KSI-IAM` | 6 |
+| Incident Response | `KSI-INR` | 3 |
+| Monitoring, Logging, and Auditing | `KSI-MLA` | 5 |
+| Policy and Inventory | `KSI-PIY` | 5 |
+| Recovery Planning | `KSI-RPL` | 4 |
+| Supply Chain Risk | `KSI-SCR` | 2 |
+| Service Configuration | `KSI-SVC` | 8 |
+
+### Consolidated Rules
+
+The Consolidated Rules cover everything around the indicators: how you scope the offering, what goes in the package, how you report, and how FedRAMP, agencies, and assessors behave in return. Most rulesets apply to both 20x and Rev5. The KSIs are what make a certification 20x.
+
+Not every rule is yours to meet. The **Applies to** column shows who each ruleset binds, and the inventory keeps the agency, assessor, and FedRAMP rules so you can see what the other parties owe you.
+
+| Ruleset | ID | Rules | Applies to |
+| ------- | -- | ----- | ---------- |
+| Addressing FedRAMP Communication | `AFC` | 16 | Providers, FedRAMP |
+| Agency Use of FedRAMP Certified Cloud Services | `AGU` | 19 | Agencies |
+| Collaborative Continuous Monitoring | `CCM` | 19 | Providers, agencies |
+| Certification Data Sharing | `CDS` | 21 | Providers |
+| Cryptographic Module Use | `CMU` | 3 | Providers |
+| Certification Package Overview | `CPO` | 4 | Providers |
+| FedRAMP Certification | `FRC` | 20 | Providers |
+| Incident Evaluation and Communication | `IEC` | 8 | Providers, FedRAMP |
+| Independent Verification and Validation | `IVV` | 16 | Providers, assessors |
+| Minimum Assessment Scope | `MAS` | 5 | Providers |
+| Marketplace Listing | `MKT` | 12 | Providers, assessors, advisors, FedRAMP |
+| FedRAMP Recognition of Independent Assessment Services | `REC` | 16 | Assessors, FedRAMP |
+| Secure Configuration Guide | `SCG` | 9 | Providers |
+| Significant Change Notification | `SCN` | 17 | Providers, FedRAMP |
+| Security Decision Record | `SDR` | 4 | Providers |
+| Vulnerability Detection and Response | `VDR` | 17 | Providers |
+| Vulnerability Evaluation and Reporting | `VER` | 23 | Providers, agencies, FedRAMP |
+
+Two of these rulesets replace documents that Rev5 teams know well. The Security Decision Record replaces the System Security Plan with a maintained record of how you address each applicable KSI and rule. The Minimum Assessment Scope sets the <Term t="assessment-boundary">boundary</Term>: the information resources likely to handle federal customer data or to affect its confidentiality, integrity, or availability.
+
+### Certification Classes
+
+A Certification Class describes how much assurance information you supply to agencies, increasing from Class A to Class D. A class indicates the level of assurance you provide. It does not rate how secure the service is, and FedRAMP notes that some providers with strong security programs choose to invest only in Class A or Class B. Classes are also not one-for-one replacements for the Low, Moderate, and High impact levels. An agency still categorizes its own system and decides whether your package fits its use.
+
+| | Class A | Class B | Class C |
+| --- | --- | --- | --- |
+| KSIs to address | 3 required, plus any 5 you choose | 40 required, 6 optional | All 46 required |
+| Independent assessment | None beyond your existing framework | By a FedRAMP Recognized assessor, at least once per year | By a FedRAMP Recognized assessor, at least once per year |
+| Automated validation of each KSI | Not applicable | At least 1 automated method, recommended | At least 2 automated methods, required |
+| Presumed adequate for | Pilots, configuration and testing, and negligible-risk uses | Most Low impact systems, and some Moderate or High with compensating controls | Most Low or Moderate impact systems, and some High with compensating controls |
+
+Class A builds on assurance work you have already done. You must have completed SOC 2 Type II, GovRAMP, or FedRAMP Rev5 (including FedRAMP Ready) within the past 12 months, and you supply those assessment materials in place of a separate FedRAMP independent assessment. The three KSIs every Class A provider addresses are `KSI-CMT-LMC` (Logging Changes), `KSI-CNA-RNT` (Restricting Network Traffic), and `KSI-SVC-SIN` (Securing Information).
+
+Class D is not yet available for 20x. FedRAMP is piloting it during Phase 4 of the program and plans to make it available in 2027.
+
+## How it differs from Rev5
+
+Both are types of FedRAMP Certification, and FedRAMP's own definition draws the line: Rev5 follows "a legacy approach based primarily on documented plans" while 20x follows "a modern approach based primarily on measured outcomes."
+
+| | FedRAMP 20x | FedRAMP Rev5 |
+| --- | --- | --- |
+| What you demonstrate | Key Security Indicators | NIST SP 800-53 Rev. 5 control baselines |
+| Intended for | Cloud-native services built on FedRAMP Certified infrastructure or platforms | Standalone services owned and operated entirely by the provider |
+| Path | Program: FedRAMP certifies directly | Agency: a sponsoring agency issues an Authority to Operate first, with limited exceptions |
+| Classes | A, B, and C | B, C, and D |
+| Outlook | Designed for continued use and improvement | To be retired as a new Certification Type by mid-2027 |
+
+You cannot hedge by pursuing both Program types for the same offering. The rules require you to pick one.
+
+## Certification path
+
+The steps below come from the FedRAMP Certification ruleset. FedRAMP also suggests finding an advisor before you begin.
+
+1. Choose a target class. The class, the type (20x), and the path (Program) together form your Certification Profile, which determines the KSIs and rules that apply.
+1. Get listed in the FedRAMP Marketplace. A listing is required before you apply.
+1. Build the Certification Package. At minimum it holds a Certification Package Overview, a Security Decision Record, and a real or example Ongoing Certification Report. Where a rule names a FedRAMP JSON schema, you supply JSON that validates against it.
+1. Complete the assessment your class requires. For Class B and Class C, a FedRAMP Recognized assessor must have finished the initial independent assessment within the 3 months before you apply. For Class A, you supply the materials from your existing framework.
+1. Apply to FedRAMP yourself. The package must show the current state of the offering as you verified and validated it within the previous 7 days, and a third party cannot apply on your behalf.
+
+Certification is not a one-time event. Every class supplies an Ongoing Certification Report every 3 months. Class C also hosts a Quarterly Review meeting for agency customers, which Class B is encouraged to do, and both classes repeat the independent assessment each year with every KSI in scope. Class B and Class C must share their certification data through a FedRAMP-compatible trust center.
+
+Each of these obligations has its own page:
+
+* [Roadmap](./roadmap.mdx) for the program phases and the dates that apply to you
+* [Evidence readiness](./evidence-readiness.mdx) for what to have in hand before an assessment
+* [Vulnerability response](./vulnerability-response.mdx) for the detection, response, and reporting timeframes
+* [Trust center](./trust-center.mdx) for the Certification Data Sharing rules
+* [FAQ](./faq.mdx) for common questions and misreadings
+
+## Additional resources
+
+* [FedRAMP 20x](https://www.fedramp.gov/20x/)
+* [FedRAMP Consolidated Rules for 2026](https://www.fedramp.gov/2026/)
+* [Choosing a Certification Class](https://www.fedramp.gov/2026/providers/start/class/)
+* [Choosing between 20x and Rev5](https://www.fedramp.gov/2026/providers/start/type/)
+* [Certification Classes for agencies](https://www.fedramp.gov/2026/agencies/use/classes/)
+* [Key Security Indicators reference](https://www.fedramp.gov/2026/reference/key-security-indicators/)
+* [Machine-readable rules on GitHub](https://github.com/FedRAMP/rules)
+* [FedRAMP Marketplace](https://marketplace.fedramp.gov/)

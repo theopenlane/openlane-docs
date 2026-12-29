@@ -1,0 +1,28 @@
+---
+title: "CDS-CSO-CBF"
+description: "Consistency Between Formats"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-CBF
+
+<ControlMeta
+  refCode={"CDS-CSO-CBF"}
+  name={"Consistency Between Formats"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST use automation to ensure information remains consistent between human-readable and <Term t="machine-readable">machine-readable</Term> formats when FedRAMP <Term t="certification-data">Certification Data</Term> is provided in both formats.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Machine-Readable** - Has the meaning from 44 U.S. Code § 3502 (18) which is "the term "machine-readable", when used with respect to data, means data in a format that can be easily processed by a computer without human intervention while ensuring no semantic meaning is lost"

@@ -1,0 +1,31 @@
+---
+title: "CCM-AGM-CSC"
+description: "Consider Security Category"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-AGM-CSC
+
+<ControlMeta
+  refCode={"CCM-AGM-CSC"}
+  name={"Consider Security Category"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Agency Guidance"}
+  requirementLevel={"SHOULD"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Agencies SHOULD consider the <Term t="security-category">Security Category</Term> noted in their Authorization to Operate of the federal information system that includes the <Term t="cloud-service-offering">cloud service offering</Term> in its boundary and assign appropriate information security resources for reviewing <Term t="ongoing-certification">Ongoing Certification</Term> Reports, attending <Term t="quarterly-review">Quarterly Reviews</Term>, and other ongoing FedRAMP <Term t="certification-data">Certification Data</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.
+- **Security Category** - Has the meaning from NIST FIPS 199, which is "The characterization of information or an information system based on an assessment of the potential impact that a loss of confidentiality, integrity, or availability of such information or information system would have on organizational operations, organizational assets, or individuals." Security categories are often referred to as "impact levels" and include Low, Moderate, and High.

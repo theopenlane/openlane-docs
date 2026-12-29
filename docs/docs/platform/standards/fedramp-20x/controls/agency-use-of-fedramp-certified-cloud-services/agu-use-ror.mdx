@@ -1,0 +1,34 @@
+---
+title: "AGU-USE-ROR"
+description: "Review Ongoing Certification Reports"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-ROR
+
+<ControlMeta
+  refCode={"AGU-USE-ROR"}
+  name={"Review Ongoing Certification Reports"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"SHOULD"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Agencies SHOULD review each <Term t="ongoing-certification-report">Ongoing Certification Report</Term> to understand how changes to the <Term t="cloud-service-offering">cloud service offering</Term> may impact the risk tolerance documented in the agency Authorization to Operate for the federal information system that includes the cloud service offering in its boundary.
+
+</ControlMeta>
+
+## Guidance
+
+- This agency review supports agency responsibilities under 44 USC § 35, OMB Circular A-130, FIPS-200, and OMB Memorandum M-24-15.
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certification Report** - A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Ongoing Certification Report (OCR)** - A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

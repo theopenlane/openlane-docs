@@ -1,0 +1,30 @@
+---
+title: "CCM-OCR-NRD"
+description: "Next Report Date"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-OCR-NRD
+
+<ControlMeta
+  refCode={"CCM-OCR-NRD"}
+  name={"Next Report Date"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Ongoing Certification Reports"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply the target date for their next <Term t="ongoing-certification-report">Ongoing Certification Report</Term> with other public FedRAMP <Term t="certification-data">Certification Data</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **FedRAMP Certification Report** - A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Ongoing Certification Report (OCR)** - A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

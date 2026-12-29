@@ -1,0 +1,23 @@
+---
+title: "AFC-FRP-VRE"
+description: "Verified Emails"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+
+# AFC-FRP-VRE
+
+<ControlMeta
+  refCode={"AFC-FRP-VRE"}
+  name={"Verified Emails"}
+  category={"Addressing FedRAMP Communication"}
+  subcategory={"FedRAMP Responsibilities"}
+  description={"FedRAMP MUST send messages to cloud service providers using an official @fedramp.gov or @gsa.gov email address with properly configured Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM), and Domain-based Message Authentication Reporting and Conformance (DMARC) email authentication."}
+  requirementLevel={"MUST"}
+  affects={["FedRAMP"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+/>
+
+## Guidance
+
+- Anyone at GSA can send email from @fedramp.gov or @gsa.gov - FedRAMP team members will typically have "FedRAMP" or "F20B" in their name but this is not universal or enforceable. The nature of government enterprise IT services makes it difficult for FedRAMP to isolate FedRAMP-specific team members with enforceable identifiers.

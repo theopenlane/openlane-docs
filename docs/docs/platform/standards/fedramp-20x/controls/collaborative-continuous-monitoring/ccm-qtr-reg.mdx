@@ -1,0 +1,34 @@
+---
+title: "CCM-QTR-REG"
+description: "Meeting Registration Info"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-QTR-REG
+
+<ControlMeta
+  refCode={"CCM-QTR-REG"}
+  name={"Meeting Registration Info"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Quarterly Reviews"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply either a registration link or a downloadable calendar file with meeting information for <Term t="quarterly-review">Quarterly Reviews</Term> to <Term t="all-necessary-parties">all necessary parties</Term>.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| URL to the registration page or calendar file. |
+
+## Defined terms
+
+- **All Necessary Parties** - All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications. This always includes FedRAMP and any agency customer who is using the cloud service offering, but may include additional parties depending on agreements made by the cloud service provider (such as consultants or independent assessors). Potential agency customers or third-party cloud service providers should also be included in most cases but this is not a mandatory requirement under FedRAMP because the cloud service provider may choose who they wish to do business with.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

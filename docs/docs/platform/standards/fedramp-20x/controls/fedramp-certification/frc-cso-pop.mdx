@@ -1,0 +1,31 @@
+---
+title: "FRC-CSO-POP"
+description: "Pick One Program Certification Type"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-CSO-POP
+
+<ControlMeta
+  refCode={"FRC-CSO-POP"}
+  name={"Pick One Program Certification Type"}
+  category={"FedRAMP Certification"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST NOT"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST NOT"}, {class: "B", applicable: true, level: "MUST NOT"}, {class: "C", applicable: true, level: "MUST NOT"}, {class: "D", applicable: true, level: "MUST NOT"}]}
+>
+
+Providers MUST NOT seek both FedRAMP Rev5 Program Certification and FedRAMP 20x Program Certification for the same <Term t="cloud-service-offering">cloud service offering</Term>; pick one type.
+
+</ControlMeta>
+
+## Guidance
+
+- This rule does not prevent a provider from seeking and maintaining a FedRAMP Rev5 Agency Certification and a FedRAMP 20x Program Certification for the same cloud service offering, however, doing so is strongly discouraged due to the increased complexity and risk of confusion for all parties.
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.

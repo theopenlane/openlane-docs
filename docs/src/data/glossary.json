@@ -55,6 +55,42 @@
   "term": "Availability",
   "def": "One of the Trust Services Criteria established by the AICPA, Availability means that the system is accessible and usable for agreed-upon use. Risk example: A denial of service attack brings your service unexpectedly offline."
  },
+ "all-affected-parties": {
+  "term": "All Affected Parties",
+  "def": "All federal entities whose interests are affected directly or are likely to be affected directly in the event of a vulnerability or incident related to federal customer data. This always includes FedRAMP and directly impacted federal customer agencies."
+ },
+ "accepted-vulnerability": {
+  "term": "Accepted Vulnerability",
+  "def": "A vulnerability that the provider does not intend to fully mitigate or remediate, OR that has not or will not be fully mitigated or remediated within the maximum overdue period in FedRAMP Vulnerability Detection and Response rules."
+ },
+ "adaptive-change": {
+  "term": "Adaptive Change",
+  "def": "A type of significant change that does not routinely recur and does not introduce substantive potential security risks that need to be assessed in depth. Defined by FedRAMP 20x (FRD-ADP)."
+ },
+ "advisor": {
+  "term": "Advisor",
+  "def": "An entity that helps a provider understand, prepare for, or maintain FedRAMP Certification without replacing the provider's responsibility or the assessor's independence. Defined by FedRAMP 20x (FRD-ADV)."
+ },
+ "agency": {
+  "term": "Agency",
+  "def": "Has the meaning given in 44 U.S. Code § 3502 (1), which is \"any executive department, military department, Government corporation, Government controlled corporation, or other establishment in the executive branch of the Government (including the Executive Offi…"
+ },
+ "all-necessary-assessors": {
+  "term": "All Necessary Assessors",
+  "def": "All entities who participate in the FedRAMP assessment of a cloud service offering in the context of a FedRAMP Certification."
+ },
+ "all-necessary-parties": {
+  "term": "All Necessary Parties",
+  "def": "All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications."
+ },
+ "artifacts": {
+  "term": "Artifacts",
+  "def": "Security-related materials that supply information regarding or evidence of functions, policies, decisions, procedures, operations, or other such activities, for the purposes of obtaining and maintaining a FedRAMP Certification."
+ },
+ "assessor": {
+  "term": "Assessor",
+  "def": "An assessor that performs assessment, verification, or validation activities for a cloud service offering seeking to obtain or maintain FedRAMP Certification;"
+ },
  "board-of-directors": {
   "term": "Board of Directors",
   "def": "Individuals with responsibility for overseeing the strategic direction of the entity and the obligations related to the accountability of the entity."
@@ -175,6 +211,38 @@
   "term": "Custom Tag",
   "def": "A free-form label applied to records for filtering and grouping. Tags trade the consistency of enums for flexibility, which suits ad hoc groupings that do not warrant a controlled value list. See custom data."
  },
+ "certification-class-change": {
+  "term": "Certification Class Change",
+  "def": "A type of significant change that is likely to change the FedRAMP Certification class for the entire cloud service offering (e.g. from Class B to Class C or from Class D to Class C). Defined by FedRAMP 20x (FRD-CCC)."
+ },
+ "certification-class": {
+  "term": "Certification Class",
+  "def": "The category of assurance that a cloud service offering supplies to federal government customers following FedRAMP Practices, increasing from minimal assurance at Class A to significant assurance at Class D;"
+ },
+ "certification-profile": {
+  "term": "Certification Profile",
+  "def": "The combination of a FedRAMP Certification Type (Rev5 or 20x), FedRAMP Certification Path (Program or Agency), and FedRAMP Certification Class (A, B, C, or D) for a cloud service offering. Defined by FedRAMP 20x (FRD-CPF)."
+ },
+ "certification-path": {
+  "term": "Certification Path",
+  "def": "The underlying source of the FedRAMP Certification, either from a federal agency sponsored authorization to operate or directly from FedRAMP itself."
+ },
+ "certification-data": {
+  "term": "Certification Data",
+  "def": "The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package. Defined by FedRAMP 20x (FRD-CRD)."
+ },
+ "certification-package": {
+  "term": "Certification Package",
+  "def": "Has meaning from 44 USC § 3607 (b)(8) given to \"authorization package\", which is \"the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls…"
+ },
+ "cloud-service-offering": {
+  "term": "Cloud Service Offering",
+  "def": "A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification. Defined by FedRAMP 20x (FRD-CSO)."
+ },
+ "certification-type": {
+  "term": "Certification Type",
+  "def": "The form of assurance that a cloud service offering supplies to federal government customers following FedRAMP Practices, either Rev5 or 20x."
+ },
  "design": {
   "term": "Design",
   "def": "As used in the COSO definition of internal control, the internal control system design is intended to provide reasonable assurance of the achievement of an entity’s objectives."
@@ -194,6 +262,22 @@
  "disposal": {
   "term": "Disposal",
   "def": "A phase of the data life cycle that pertains to how an entity removes or destroys data or information."
+ },
+ "debilitating-customer-effect": {
+  "term": "Debilitating Customer Effect",
+  "def": "An unwanted customer effect that interrupts use of the cloud service for most users or compromises the integrity or confidentiality of most federal customer data."
+ },
+ "disruptive-customer-effect": {
+  "term": "Disruptive Customer Effect",
+  "def": "An unwanted customer effect that interrupts use of the cloud service for many users for less than 24 hours, or that compromises the integrity or confidentiality of large amounts or many types of federal customer data. Defined by FedRAMP 20x (FRD-DCF)."
+ },
+ "drift": {
+  "term": "Drift",
+  "def": "Changes to information resources that cause deviations from the intended and assessed state; common forms of drift include changes to configurations, deployed software, privileges, running processes, and availability. Defined by FedRAMP 20x (FRD-DFT)."
+ },
+ "deterministic-telemetry": {
+  "term": "Deterministic Telemetry",
+  "def": "Verifiable data collected directly from an authoritative source that represents a factual and reproducible observation of the attributes of a system such as the system's state, configuration, or behavior. Defined by FedRAMP 20x (FRD-DTM)."
  },
  "endpoint-devices": {
   "term": "Endpoint Devices",
@@ -227,6 +311,50 @@
   "term": "Functional Requirements",
   "def": "Requirements that must be met for the system to correctly fulfill its designed purpose."
  },
+ "federal-customer-data": {
+  "term": "Federal Customer Data",
+  "def": "All electronic information, content, and materials that an agency or its authorized users upload, store, or otherwise supply to a cloud service for processing or storage."
+ },
+ "fedramp-certification-report": {
+  "term": "FedRAMP Certification Report",
+  "def": "A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment."
+ },
+ "fedramp-certified": {
+  "term": "FedRAMP Certified",
+  "def": "The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized. Defined by FedRAMP 20x (FRD-FCT)."
+ },
+ "fedramp-independent-assessment": {
+  "term": "FedRAMP Independent Assessment",
+  "def": "An independent verification and validation assessment, performed by a FedRAMP Recognized independent assessment service or FedRAMP following FedRAMP rules."
+ },
+ "final-incident-report": {
+  "term": "Final Incident Report (FIR)",
+  "def": "A final report after recovery from an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules. Defined by FedRAMP 20x (FRD-FIR)."
+ },
+ "fully-mitigated-vulnerability": {
+  "term": "Fully Mitigated Vulnerability",
+  "def": "A vulnerability where the likelihood of exploitation or Potential Agency Impact N-rating has been reduced from the original evaluation until either are negligible, but the vulnerability is still detected. Defined by FedRAMP 20x (FRD-FMV)."
+ },
+ "fedramp-practices": {
+  "term": "FedRAMP Practices",
+  "def": "The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc."
+ },
+ "false-positive-vulnerability": {
+  "term": "False Positive Vulnerability",
+  "def": "A detected vulnerability that is not actually present in an exploitable state in the information resource Defined by FedRAMP 20x (FRD-FPV)."
+ },
+ "fedramp-recognized": {
+  "term": "FedRAMP Recognized",
+  "def": "The status of independent assessment services that are recognized by FedRAMP to perform assessment activities on behalf of FedRAMP for cloud service offerings seeking to obtain or maintain FedRAMP Certification. Defined by FedRAMP 20x (FRD-FRA)."
+ },
+ "fedramp-reportable-incident": {
+  "term": "FedRAMP Reportable Incident",
+  "def": "An incident that affects the confidentiality or integrity of federal customer data or is likely to affect the confidentiality or integrity of federal customer data. Defined by FedRAMP 20x (FRD-FRI)."
+ },
+ "fedramp-security-inbox": {
+  "term": "FedRAMP Security Inbox",
+  "def": "An email address that follows the FedRAMP Security Inbox rules. Defined by FedRAMP 20x (FRD-FSI)."
+ },
  "general-data-protection-regulation": {
   "term": "General Data Protection Regulation (GDPR)",
   "def": "A regulation established by the European Union to ensure protections for the privacy and security of personal data about individuals in the European Union."
@@ -246,6 +374,10 @@
  "hitrust": {
   "term": "HITRUST",
   "def": "Many companies subject to HIPAA comply with HITRUST, an optional framework that incorporates and harmonizes requirements from HIPAA, NIST, ISO, and other standards to offer a more prescriptive and comprehensive approach to data security."
+ },
+ "handle": {
+  "term": "Handle",
+  "def": "Has the plain language meaning inclusive of any possible action taken with information, such as access, collect, control, create, display, disclose, disseminate, dispose, maintain, manipulate, process, receive, review, store, transmit, use... etc."
  },
  "identity-holder": {
   "term": "Identity Holder",
@@ -299,6 +431,42 @@
   "term": "Issue",
   "def": "A risk that has been realized, or a problem that has already occurred and requires immediate attention and action."
  },
+ "initial-fedramp-assessment": {
+  "term": "Initial FedRAMP Assessment",
+  "def": "The first full assessment of a cloud service offering obtaining FedRAMP Certification, coordinated by the provider with all necessary assessors, that results in a FedRAMP Certification. Defined by FedRAMP 20x (FRD-IFA)."
+ },
+ "initial-incident-report": {
+  "term": "Initial Incident Report (IIR)",
+  "def": "An initial report about an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules. Defined by FedRAMP 20x (FRD-IIR)."
+ },
+ "initial-certification": {
+  "term": "Initial Certification",
+  "def": "The first FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices. Defined by FedRAMP 20x (FRD-INC)."
+ },
+ "incident": {
+  "term": "Incident",
+  "def": "Has the meaning given in 44 USC § 3552 (b)(2) which is \"an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system;"
+ },
+ "information-resource": {
+  "term": "Information Resource",
+  "def": "Has the meaning from 44 USC § 3502 (6): \"information and related resources, such as personnel, equipment, funds, and information technology.\" This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes…"
+ },
+ "internet-reachable-vulnerability": {
+  "term": "Internet-Reachable Vulnerability (IRV)",
+  "def": "A vulnerability in a machine-based information resource that might be exploited or otherwise triggered by a payload originating from a source on the public internet. Defined by FedRAMP 20x (FRD-IRV)."
+ },
+ "known-exploited-vulnerability": {
+  "term": "Known Exploited Vulnerability (KEV)",
+  "def": "Has the meaning given in CISA Binding Operational Directive 26-04, which is any vulnerability identified in CISA's Known Exploited Vulnerabilities catalog. Defined by FedRAMP 20x (FRD-KEV)."
+ },
+ "likely-exploitable-vulnerability": {
+  "term": "Likely Exploitable Vulnerability (LEV)",
+  "def": "A vulnerability that is not fully mitigated AND is reachable by a likely threat actor;"
+ },
+ "likely": {
+  "term": "Likely",
+  "def": "A reasonable degree of probability based on context. Defined by FedRAMP 20x (FRD-LKY)."
+ },
  "material-control": {
   "term": "Material Control",
   "def": "A control so fundamental that no compensating control can substitute for it, and whose absence or failure could have a material impact on the organization."
@@ -323,6 +491,38 @@
   "term": "Member",
   "def": "Members are people you have invited to manage your workspace at Openlane."
  },
+ "minimum-assessment-scope": {
+  "term": "Minimum Assessment Scope",
+  "def": "The boundary of the assessment and FedRAMP Certification for the cloud service offering, which effectively defines the cloud service offering itself for the purposes of a FedRAMP Certification Package;"
+ },
+ "may": {
+  "term": "MAY",
+  "def": "The rule is truly optional. Parties SHOULD address such rules in their security documentation by explaining their decisions about how they handle such rules. Defined by FedRAMP 20x (FRD-MAY)."
+ },
+ "machine-based": {
+  "term": "Machine-Based (Information Resources)",
+  "def": "Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e."
+ },
+ "minimal-customer-effect": {
+  "term": "Minimal Customer Effect",
+  "def": "An unwanted customer effect that is only noticeable by some users. This includes minor inconveniences such as reduced performance. Defined by FedRAMP 20x (FRD-MCE)."
+ },
+ "machine-generated": {
+  "term": "Machine-Generated",
+  "def": "Automatically produced by a computer process, application, or other mechanism without the intervention or manipulation of a human during production. Defined by FedRAMP 20x (FRD-MGN)."
+ },
+ "must-not": {
+  "term": "MUST NOT",
+  "def": "The rule is an absolute prohibition. Parties MUST meet such rules and address them in their security documentation. Failure to follow the rule is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification."
+ },
+ "machine-readable": {
+  "term": "Machine-Readable",
+  "def": "Has the meaning from 44 U.S. Code § 3502 (18) which is \"the term \"machine-readable\", when used with respect to data, means data in a format that can be easily processed by a computer without human intervention while ensuring no semantic meaning is lost\" Define…"
+ },
+ "must": {
+  "term": "MUST",
+  "def": "The rule is an absolute requirement. Parties MUST meet such rules and address them in their security documentation. Failure to follow the rule is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification."
+ },
  "non-disclosure-agreement": {
   "term": "Non-Disclosure Agreement (NDA)",
   "def": "A legal agreement that protects confidential information shared between parties. NDAs are commonly used between organizations and their vendors, customers, or prospects."
@@ -330,6 +530,10 @@
  "nist-cybersecurity-framework": {
   "term": "NIST Cybersecurity Framework (NIST CSF)",
   "def": "NIST is a federal agency within the US Department of Commerce that creates guidelines, frameworks, and policies that support innovation in science and technology."
+ },
+ "narrow-customer-effect": {
+  "term": "Narrow Customer Effect",
+  "def": "An unwanted customer effect that interrupts use of the cloud service for some users for less than 12 hours, or that compromises the integrity or confidentiality of an extremely limited amount and type of federal customer data. Defined by FedRAMP 20x (FRD-NCE)."
  },
  "operating-effectiveness": {
   "term": "Operating Effectiveness",
@@ -342,6 +546,22 @@
  "organization": {
   "term": "Organization",
   "def": "Organizations are the highest level grouping within Openlane. Organizations are made up of users and represent a billable unit."
+ },
+ "ongoing-certification-report": {
+  "term": "Ongoing Certification Report (OCR)",
+  "def": "A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules. Defined by FedRAMP 20x (FRD-OCR)."
+ },
+ "overdue-vulnerability": {
+  "term": "Overdue Vulnerability",
+  "def": "A vulnerability that the provider intends to fully mitigate or remediate but has not or will not do so within the time frames recommended or required by FedRAMP. Defined by FedRAMP 20x (FRD-ODV)."
+ },
+ "ongoing-incident-report": {
+  "term": "Ongoing Incident Report (OIR)",
+  "def": "A recurring report about an ongoing incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following the FedRAMP Incident Evaluation and Communication rules. Defined by FedRAMP 20x (FRD-OIR)."
+ },
+ "ongoing-certification": {
+  "term": "Ongoing Certification",
+  "def": "The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices. Defined by FedRAMP 20x (FRD-ONC)."
  },
  "personal-information": {
   "term": "Personal Information",
@@ -395,6 +615,38 @@
   "term": "Products",
   "def": "Tangible or intangible goods manufactured or produced by an entity. Throughout this document, the term is used interchangeably with goods."
  },
+ "privileged-account": {
+  "term": "Privileged Account",
+  "def": "An account with elevated privileges that enables administrative functions over some aspect of the cloud service offering that may affect the confidentiality, integrity, or availability of information beyond those given to normal users;"
+ },
+ "potential-agency-impact": {
+  "term": "Potential Agency Impact",
+  "def": "The estimated cumulative effect of unauthorized access, disruption, harm, or other adverse impacts to all agencies using the cloud service that are likely to result from security incidents or the exploitation of vulnerabilities in the cloud service offering;"
+ },
+ "persistently": {
+  "term": "Persistently",
+  "def": "Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles."
+ },
+ "persistent-fedramp-assessment": {
+  "term": "Persistent FedRAMP Assessment",
+  "def": "Follow-on assessments of a cloud service offering focused on Key Security Indicators, coordinated by the provider with all necessary assessors, to maintain FedRAMP Certification or change its FedRAMP Certification class. Defined by FedRAMP 20x (FRD-PFA)."
+ },
+ "partially-mitigated-vulnerability": {
+  "term": "Partially Mitigated Vulnerability",
+  "def": "A vulnerability where the likelihood or Potential Agency Impact N-rating has been reduced from the original evaluation but the risk of exploitation still exists and the vulnerability is still detected. Defined by FedRAMP 20x (FRD-PMV)."
+ },
+ "promptly": {
+  "term": "Promptly",
+  "def": "Without unnecessary delay. Defined by FedRAMP 20x (FRD-PRO)."
+ },
+ "provider": {
+  "term": "Provider",
+  "def": "The cloud service provider responsible for a cloud service offering in the context of FedRAMP Certification. Defined by FedRAMP 20x (FRD-PRV)."
+ },
+ "quarterly-review": {
+  "term": "Quarterly Review",
+  "def": "A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules. Defined by FedRAMP 20x (FRD-QTR)."
+ },
  "reciprocity": {
   "term": "Reciprocity",
   "def": "An agreement between organizations to accept each other's security assessments or assessed postures rather than re-assessing, commonly used to reuse authorizations across agencies or partners."
@@ -434,6 +686,22 @@
  "risk-tolerance": {
   "term": "Risk Tolerance",
   "def": "The level of risk an organization is willing to assume to achieve a specific result. Narrower and more operational than risk appetite."
+ },
+ "regularly": {
+  "term": "Regularly",
+  "def": "Performing the activity on a consistent, predictable, and repeated basis, at set intervals, automatically if possible, following a documented plan. These intervals may vary as appropriate between different activities. Defined by FedRAMP 20x (FRD-RGL)."
+ },
+ "remediated-vulnerability": {
+  "term": "Remediated Vulnerability",
+  "def": "A vulnerability that has been neutralized or eliminated and is no longer detected. Defined by FedRAMP 20x (FRD-RMV)."
+ },
+ "responsibly": {
+  "term": "Responsibly",
+  "def": "In a way that shows that you have good judgment and the ability to act correctly and make decisions on your own. Defined by FedRAMP 20x (FRD-RSP)."
+ },
+ "routine-recurring-change": {
+  "term": "Routine Recurring Change",
+  "def": "The type of significant change that regularly and routinely recurs as part of ongoing operations, vulnerability mitigation, or vulnerability remediation. Defined by FedRAMP 20x (FRD-RTR)."
  },
  "scan": {
   "term": "Scan",
@@ -531,6 +799,26 @@
   "term": "System Requirements",
   "def": "Specifications regarding how the system should function to (a) meet the entity’s commitments to customers and others (such as customers’ customers); (b) meet the entity’s commitments to suppliers and business partners;"
  },
+ "security-category": {
+  "term": "Security Category",
+  "def": "Has the meaning from NIST FIPS 199, which is \"The characterization of information or an information system based on an assessment of the potential impact that a loss of confidentiality, integrity, or availability of such information or information system would…"
+ },
+ "security-decision-record": {
+  "term": "Security Decision Record (SDR)",
+  "def": "A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering."
+ },
+ "significant-change": {
+  "term": "Significant Change",
+  "def": "Has the meaning given in NIST SP 800-37 Rev. 2 which is \"a change that is likely to substantively affect the security or privacy posture of a system.\" Defined by FedRAMP 20x (FRD-SGC)."
+ },
+ "should": {
+  "term": "SHOULD",
+  "def": "There may exist valid reasons in particular circumstances to ignore this rule, but the full implications must be understood and carefully weighed."
+ },
+ "should-not": {
+  "term": "SHOULD NOT",
+  "def": "There may exist valid reasons in particular circumstances when the particular action is acceptable or even useful, but the full implications must be understood and carefully weighed."
+ },
  "task": {
   "term": "Task",
   "def": "An individual piece of owned work with a deadline, connected to the compliance objects it serves. Tasks make follow-through auditable: the request, the owner, and the completion date live on one record instead of in email threads. In Openlane, see tasks."
@@ -559,6 +847,17 @@
   "term": "Trust Services Criteria (TSC)",
   "def": "A set of professional attestation and advisory services based on a core set of criteria related to security, availability, processing integrity, confidentiality, or privacy."
  },
+ "top-level-administrative-account": {
+  "term": "Top-Level Administrative Account",
+  "def": "The most privileged account with the highest level of access within a cloud service offering for a customer organization, typically with complete control over all aspects of the cloud service offering, including managing resources, users, access, privileges, a…"
+ },
+ "third-party-information-resource": {
+  "term": "Third-Party Information Resource",
+  "def": "Any information resource that is not entirely included in the Minimum Assessment Scope for the cloud service offering obtaining FedRAMP Certification. Defined by FedRAMP 20x (FRD-TPR)."
+ },
+ "transformative-change": {
+  "term": "Transformative Change",
+  "def": "The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth. Defined by FedRAMP 20x (FRD-TRF)."
  "user-entity": {
   "term": "User Entity",
   "def": "An organization that uses the services of a service organization. In a SOC 2 report, the user entities are the customers of the company being audited. A user entity runs the complementary user entity controls that the report lists."
@@ -582,6 +881,22 @@
  "vulnerability-management": {
   "term": "Vulnerability Management",
   "def": "A continuous process of identifying, classifying, prioritizing, and addressing security weaknesses in systems and software."
+ },
+ "vulnerability-detection": {
+  "term": "Vulnerability Detection",
+  "def": "The systematic process of discovering and identifying security vulnerabilities in information resources through assessment, scanning, threat intelligence, vulnerability disclosure mechanisms, bug bounties, supply chain monitoring, and other capabilities."
+ },
+ "validation": {
+  "term": "Validation",
+  "def": "Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering."
+ },
+ "vulnerability-response": {
+  "term": "Vulnerability Response",
+  "def": "The systematic process of tracking, evaluating, mitigating, monitoring, remediating, assessing exploitation, reporting, and otherwise managing detected vulnerabilities. Defined by FedRAMP 20x (FRD-VLR)."
+ },
+ "verification": {
+  "term": "Verification",
+  "def": "Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering. Defined by FedRAMP 20x (FRD-VRF)."
  },
  "workflow": {
   "term": "Workflow",

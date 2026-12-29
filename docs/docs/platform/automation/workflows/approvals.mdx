@@ -1,0 +1,264 @@
+---
+title: Approvals and reviews
+sidebar_label: Approvals and reviews
+sidebar_position: 4
+sidebar_class_name: sidebar-coming-soon
+description: How workflow approvals and reviews are assigned, decided, and applied, and what approvers and admins can do
+keywords:
+  - workflow approvals
+  - approval assignments
+  - pre-commit approval
+  - request changes
+  - workflow reviews
+tags:
+  - workflows
+  - approvals
+  - automation
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import StatusChip from '@site/src/components/StatusChip';
+
+# Approvals and reviews <StatusChip status="coming-soon" />
+
+An approval asks named people to agree to a change before it takes effect, and a review asks them to look at a change that has already been made. Both are actions in a [workflow definition](./workflow-definitions.mdx), and both create assignments that people act on.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Update to a gated field] --> B[Change held as a proposal]
+    B --> C[One assignment per approver]
+    C --> D{Decisions}
+    D -->|Enough approvals| E[Proposal applied, run continues]
+    D -->|A required approver rejects| F[Run fails, change not applied]
+    D -->|Changes requested| G[Sent back to the person who made the change]
+    G -->|They edit the same fields| C
+```
+
+The diagram shows a pre-commit approval, which is the default. See [pre-commit and post-commit](#pre-commit-and-post-commit) for the other timing.
+
+## Who can be asked
+
+An approval or review action lists `targets`. When the action runs, the engine resolves every target to users and creates one assignment for each user.
+
+| Target type | Who receives an assignment |
+| ----------- | -------------------------- |
+| `USER` | That user |
+| `GROUP` | Each member of the group |
+| `ROLE` | Each organization member who holds the role |
+| `RESOLVER` | Users worked out from the object, such as the user who created it or the members of a policy's approver group |
+
+The [targets reference](./workflow-definitions.mdx#targets) lists the resolver keys and what each one resolves to. If no target resolves to a user, the action is skipped and the run moves on without an approval.
+
+## How many approvals are required
+
+Two parameters on the action decide when it is satisfied.
+
+| Setting | Result |
+| ------- | ------ |
+| `required_count` left at `0` | Everyone who was asked must decide, and all of them must approve |
+| `required_count` set to a number | The action is satisfied as soon as that many people approve |
+| `required` set to `false` with no count | One approval satisfies the action |
+
+A rejection from anyone holding a required assignment fails the run, whatever the count. When a count is set and everyone has decided without reaching it, the run fails as well.
+
+## What an approver can do
+
+| Decision | Effect |
+| -------- | ------ |
+| Approve | Records the approval. When the action's requirement is met, the held change is applied and the run continues. |
+| Reject | Records the rejection with an optional reason. A rejection of a required assignment fails the run, and the held change is not applied. |
+| Request changes | Sends the change back with an optional reason. See [requesting changes](#requesting-changes). |
+| Reassign | Adds another member of the organization as someone who can decide the same assignment. The original approver can still decide it. |
+
+Only a user the assignment targets, or a member of a group it targets, can decide it. The assignment must still be pending and its run must be waiting on approvals.
+
+### Requesting changes
+
+When an approver requests changes, the engine creates a "Changes requested" assignment for the user whose change started the run and closes the other pending approvals on that action. The run stays paused.
+
+The person who made the change then edits the same fields again. That updates the proposal and restarts the approval, as described in [editing a change that is waiting for approval](#editing-a-change-that-is-waiting-for-approval).
+
+## Pre-commit and post-commit
+
+A definition's `approvalTiming` decides whether the approval comes before or after the change.
+
+| | `PRE_COMMIT` (default) | `POST_COMMIT` |
+| --- | --- | --- |
+| When the change is saved | After the approval is satisfied | Immediately |
+| What approvers decide | Whether the change takes effect | Whether a change already made is acceptable |
+| What the action becomes | An approval | A review, with the same targets |
+| What a rejection does | The change is not applied | The run fails, and the change has already been applied |
+
+Pre-commit approval applies to updates. When someone updates an object, the fields named in a matching approval action are held as a proposal, and everything else in the update is saved. That includes other fields and any changes to relationships. The update call succeeds, and the object keeps its old values for the gated fields until the approval is satisfied.
+
+## Editing a change that is waiting for approval
+
+If the same gated fields are edited again while a proposal is open, the proposal is updated with the new values. Approvers who already decided were looking at the old values, so the engine resets their decisions:
+
+1. Approved, rejected, and changes-requested assignments for that proposal go back to pending.
+1. The run's timeline records that the assignments were invalidated.
+1. Each affected approver receives an in-app notification titled "Approval Required: Changes Updated".
+1. The run starts again from its first action.
+
+A proposal can also be withdrawn with the `withdrawWorkflowProposal` mutation by anyone who has edit access to the object. Withdrawing closes the proposal's pending assignments as rejected, fails its active runs, and leaves the object unchanged.
+
+## Independent approvals in one definition
+
+A definition can hold several approval actions, each gating a different set of fields. Each field set gets its own proposal and its own run, so a status change and a category change on the same control can be approved by different people without waiting on each other. Two approval actions in one definition cannot gate the same set of fields.
+
+## Finding and acting on assignments
+
+Approvers read their own assignments and decide them through the API. The `myWorkflowAssignments` query returns the assignments that target the signed-in user.
+
+<Tabs groupId="api-format" queryString>
+  <TabItem value="graphql" label="GraphQL">
+
+```graphql
+query {
+  myWorkflowAssignments(first: 20, where: { status: PENDING }) {
+    edges {
+      node {
+        id
+        label
+        status
+        workflowInstanceID
+      }
+    }
+  }
+}
+```
+
+```graphql
+mutation {
+  approveWorkflowAssignment(id: "01J9ASSIGN1111111111111111") {
+    workflowAssignment {
+      id
+      status
+    }
+  }
+}
+```
+
+```graphql
+mutation {
+  rejectWorkflowAssignment(
+    id: "01J9ASSIGN1111111111111111"
+    reason: "Needs additional evidence"
+  ) {
+    workflowAssignment {
+      id
+      status
+    }
+  }
+}
+```
+
+```graphql
+mutation {
+  requestChangesWorkflowAssignment(
+    id: "01J9ASSIGN1111111111111111"
+    reason: "Use the IMPLEMENTED status until the audit closes"
+  ) {
+    workflowAssignment {
+      id
+      status
+    }
+  }
+}
+```
+
+```graphql
+mutation {
+  reassignWorkflowAssignment(
+    id: "01J9ASSIGN1111111111111111"
+    targetUserID: "01J9USER111111111111111111"
+  ) {
+    id
+    status
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="go-client" label="Go Client">
+
+```go
+first := int64(20)
+pending := enums.WorkflowAssignmentStatusPending
+
+assignments, err := client.GetMyWorkflowAssignments(ctx, &first, nil, nil, nil, nil, &graphclient.WorkflowAssignmentWhereInput{
+ Status: &pending,
+})
+if err != nil {
+ return err
+}
+
+for _, edge := range assignments.MyWorkflowAssignments.Edges {
+ fmt.Println(edge.Node.ID, edge.Node.Status)
+}
+
+_, err = client.ApproveWorkflowAssignment(ctx, "01J9ASSIGN1111111111111111")
+if err != nil {
+ return err
+}
+
+reason := "Needs additional evidence"
+_, err = client.RejectWorkflowAssignment(ctx, "01J9ASSIGN1111111111111111", &reason)
+if err != nil {
+ return err
+}
+```
+
+  </TabItem>
+  <TabItem value="cli" label="CLI">
+
+```bash
+openlane workflowAssignment get --first 20
+openlane workflowAssignment get --id "01J9ASSIGN1111111111111111" --show-targets
+```
+
+The CLI lists assignments. Decide them through GraphQL or the Go client.
+
+  </TabItem>
+</Tabs>
+
+To see what a pending approval would change, read the proposal for the object with the `workflowProposalsForObject` query, or the `proposalPreview` field on the run.
+
+## What an admin can do
+
+Organization admins can step in when a run is stuck, such as when an approver has left the organization.
+
+| Operation | Effect |
+| --------- | ------ |
+| `adminReassignWorkflowAssignment` | Replaces who an assignment targets and sets it back to pending |
+| `forceCompleteWorkflowInstance` | Completes the run. The held change is applied unless you pass `applyProposal: false`, in which case it is discarded. Pending assignments are marked approved, and the run's remaining actions do not run. |
+| `cancelWorkflowInstance` | Ends the run as failed with an optional reason. The held change is discarded and pending assignments are closed as rejected. |
+
+Force-complete and cancel each have a bulk form that takes a list of run IDs. The run's timeline records who took the action and the reason given.
+
+```graphql
+mutation {
+  cancelWorkflowInstance(
+    id: "01J9WFRUN11111111111111111"
+    reason: "Superseded by a later change"
+  ) {
+    workflowInstance {
+      id
+      state
+    }
+  }
+}
+```
+
+## Not supported
+
+The following are not part of workflows:
+
+* Runs that start on a schedule
+* Reminders for assignments that are still pending
+* Escalation to someone else when an approver does not respond
+* Delegation of a person's approvals to another person for a period
+* Definitions that hold a proposal as a draft until someone submits it by hand

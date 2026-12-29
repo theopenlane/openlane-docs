@@ -1,0 +1,60 @@
+---
+title: "IEC-CSO-EFI"
+description: "Estimate Federal Impact"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IEC-CSO-EFI
+
+<ControlMeta
+  refCode={"IEC-CSO-EFI"}
+  name={"Estimate Federal Impact"}
+  category={"Incident Evaluation and Communication"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD <Term t="promptly">promptly</Term> estimate the <Term t="likely">likely</Term> adverse impact of an <Term t="incident">incident</Term> on agency customers to assign a <Term t="potential-agency-impact">Potential Agency Impact N-rating</Term>; this step is called Incident Rating.
+
+</ControlMeta>
+
+## Following information
+
+- **N1** for a <Term t="likely">likely</Term> <Term t="minimal-customer-effect">minimal customer effect</Term> on 1 or more agencies.
+- **N2** for a <Term t="likely">likely</Term> <Term t="narrow-customer-effect">narrow customer effect</Term> on 1 or more agencies.
+- **N3** for a <Term t="likely">likely</Term> <Term t="disruptive-customer-effect">disruptive customer effect</Term> on 1 agency.
+- **N4** for a <Term t="likely">likely</Term> <Term t="debilitating-customer-effect">debilitating customer effect</Term> on 1 agency or a likely <Term t="disruptive-customer-effect">disruptive customer effect</Term> on more than 1 agency.
+- **N5** for a <Term t="likely">likely</Term> <Term t="debilitating-customer-effect">debilitating customer effect</Term> on more than 1 agency.
+
+## Guidance
+
+- All incidents must be assigned a default PAIN-5 as required by IEC-CSO-DPR (Default PAIN Rating) if this step is not completed.
+
+## Evidence Requests
+
+| Description |
+| --- |
+| An incident log showing an example of one or more incidents being evaluated including the reason for the determination. The log can be from real incidents, simulated incidents, or a combination of sources. |
+
+## Related controls
+
+- [IEC-CSO-DPR](../incident-evaluation-and-communication/iec-cso-dpr.mdx) - Default PAIN Rating
+
+## Artifact schema
+
+- [FedRAMP Incident Report (IEC-CSO-IIR / IEC-CSO-OIR / IEC-CSO-FIR)](https://fedramp.gov/schemas/fedramp-incident-report-schema-2026-06-24.json)
+
+## Defined terms
+
+- **Debilitating Customer Effect** - An unwanted customer effect that interrupts use of the cloud service for most users or compromises the integrity or confidentiality of most federal customer data. If the adverse customer effect is unknown then it should be treated as if it is debilitating until proven otherwise.
+- **Disruptive Customer Effect** - An unwanted customer effect that interrupts use of the cloud service for many users for less than 24 hours, or that compromises the integrity or confidentiality of large amounts or many types of federal customer data.
+- **Incident** - Has the meaning given in 44 USC § 3552 (b)(2) which is "an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system; or (B) constitutes a violation or imminent threat of violation of law, security policies, security procedures, or acceptable use policies."
+- **Likely** - A reasonable degree of probability based on context.
+- **Minimal Customer Effect** - An unwanted customer effect that is only noticeable by some users. This includes minor inconveniences such as reduced performance.
+- **Narrow Customer Effect** - An unwanted customer effect that interrupts use of the cloud service for some users for less than 12 hours, or that compromises the integrity or confidentiality of an extremely limited amount and type of federal customer data.
+- **Potential Agency Impact** - The estimated cumulative effect of unauthorized access, disruption, harm, or other adverse impacts to all agencies using the cloud service that are likely to result from security incidents or the exploitation of vulnerabilities in the cloud service offering; as estimated following appropriate FedRAMP rules to calculate the Potential Agency Impact N-rating (PAIN).
+- **Promptly** - Without unnecessary delay.

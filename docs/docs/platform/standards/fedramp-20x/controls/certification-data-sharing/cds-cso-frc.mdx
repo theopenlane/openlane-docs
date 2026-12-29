@@ -1,0 +1,39 @@
+---
+title: "CDS-CSO-FRC"
+description: "FedRAMP Certification Reports"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-FRC
+
+<ControlMeta
+  refCode={"CDS-CSO-FRC"}
+  name={"FedRAMP Certification Reports"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST include FedRAMP Certification Reports with their FedRAMP <Term t="certification-data">Certification Data</Term> without inappropriate modifications, and make such reports available within 2 weeks of receiving the materials from FedRAMP.
+
+</ControlMeta>
+
+## Timeframes
+
+| Timeframe |
+| --- |
+| 2 weeks |
+
+## Guidance
+
+- FedRAMP supplies Certification Reports for all cloud service offerings following the Program Certification path as part of the initial and ongoing FedRAMP Certification process, and may provide Certification Reports for cloud service offerings following the Agency Certification path.
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Certification Path** - The underlying source of the FedRAMP Certification, either from a federal agency sponsored authorization to operate or directly from FedRAMP itself. The agency path is a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.

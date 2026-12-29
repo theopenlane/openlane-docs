@@ -1,0 +1,32 @@
+---
+title: "CCM-QTR-RTP"
+description: "Restrict Third Parties"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-QTR-RTP
+
+<ControlMeta
+  refCode={"CCM-QTR-RTP"}
+  name={"Restrict Third Parties"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Quarterly Reviews"}
+  requirementLevel={"SHOULD NOT"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD NOT"}, {class: "C", applicable: true, level: "SHOULD NOT"}, {class: "D", applicable: true, level: "SHOULD NOT"}]}
+>
+
+Providers SHOULD NOT invite third parties to attend <Term t="quarterly-review">Quarterly Reviews</Term> intended for agencies unless they have specific relevance.
+
+</ControlMeta>
+
+## Guidance
+
+- This is because agencies are less likely to actively participate in meetings with third parties; the cloud service provider's independent assessor should be considered relevant by default.
+
+## Defined terms
+
+- **Likely** - A reasonable degree of probability based on context.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

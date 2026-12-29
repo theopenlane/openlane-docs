@@ -1,0 +1,29 @@
+---
+title: "CDS-TRC-HMR"
+description: "Human and Machine-Readable Certification Data"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-TRC-HMR
+
+<ControlMeta
+  refCode={"CDS-TRC-HMR"}
+  name={"Human and Machine-Readable Certification Data"}
+  category={"Certification Data Sharing"}
+  subcategory={"FedRAMP-Compatible Trust Centers"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Trust centers SHOULD make FedRAMP <Term t="certification-data">Certification Data</Term> available to view and download in both human-readable and <Term t="machine-readable">machine-readable</Term> formats.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Machine-Readable** - Has the meaning from 44 U.S. Code § 3502 (18) which is "the term "machine-readable", when used with respect to data, means data in a format that can be easily processed by a computer without human intervention while ensuring no semantic meaning is lost"
+- **Trust Center** - A secure repository or service used by cloud service providers to store and share FedRAMP Certification Data. Trust centers are the complete and definitive source for FedRAMP Certification Data and must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible.

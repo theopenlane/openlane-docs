@@ -1,0 +1,36 @@
+---
+title: "AGU-USE-ABU"
+description: "Authorization Before Use"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-ABU
+
+<ControlMeta
+  refCode={"AGU-USE-ABU"}
+  name={"Authorization Before Use"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"MUST"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Agencies MUST complete the Authorization to Operate process for federal information systems that use <Term t="fedramp-certified">FedRAMP Certified</Term> <Term t="cloud-service-offering">cloud service offerings</Term>.
+
+</ControlMeta>
+
+## Guidance
+
+- FedRAMP provides technical assistance to help agencies navigate this process.
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certified** - The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.
+
+## Framework references
+
+- [Using a FedRAMP Certified Cloud Service Offering](https://www.fedramp.gov/2026/agencies/use)

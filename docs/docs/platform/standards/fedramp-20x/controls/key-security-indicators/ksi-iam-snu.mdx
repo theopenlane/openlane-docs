@@ -1,0 +1,83 @@
+---
+title: "KSI-IAM-SNU"
+description: "Securing Non-User Authentication"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-IAM-SNU
+
+<ControlMeta
+  refCode={"KSI-IAM-SNU"}
+  name={"Securing Non-User Authentication"}
+  category={"Key Security Indicators"}
+  subcategory={"Identity and Access Management"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Appropriately secure authentication methods are used and <Term t="persistently">persistently</Term> reviewed for non-user accounts and services.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+Humans get MFA; machines get this KSI. You need to show that every non-user identity, service accounts, workload identities, application identities, authenticates securely:
+
+1. **Platform-issued credentials over embedded secrets.** Services authenticate by assuming roles (AWS), running as managed identities/service principals (Azure), or using workload identity (GCP), not with a static key pasted into config.
+2. **Where static credentials exist, they rotate.** Programmatic-only AWS users acting as service accounts must rotate any active access key within 90 days.
+3. **Machine identities are scoped and dedicated.** Azure service-principal and managed-identity role assignments are never granted at root (`/`) scope, and GCP workloads run as dedicated service accounts, not the auto-provisioned default Compute Engine SA with no user-managed keys attached.
+
+The most common failure: a "service user" created years ago with an access key that has never rotated, a permanent password for a robot, embedded in something nobody remembers.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **IAM roles**: the existence of well-formed roles (ARN + name) proves the role-assumption path services should use; this is any-pass, since one healthy role demonstrates the mechanism.
+- **Credential report**: users *without* console passwords are treated as service accounts: any active access key must have been rotated within 90 days. Console users pass here, they are evaluated by the user-authentication KSIs instead, so the two never double-count.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+- **Role assignments**: assignments whose principal is a `ServicePrincipal` or `ManagedIdentity` must be scoped below root: a machine identity bound at `/` has unrestricted reach. User and group assignments pass through untouched, they are out of scope for non-user authentication.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Service account keys**: no `USER_MANAGED` keys on any service account; those are the long-lived static credentials this KSI exists to eliminate. No keys at all (workload identity / impersonation) or only Google-rotated system keys passes.
+- **Dedicated service accounts**: at least one non-default service account must exist (any-pass): a project whose only SA is `*-compute@developer.gserviceaccount.com` is running everything as the auto-provisioned default.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+A passing automated package contains:
+
+- `aws:iam_roles`: any-pass: role-based service authentication is available and configured
+- `aws:credential_report`: per-resource: every programmatic-only user's active keys rotated within 90 days (console users explicitly out of scope)
+- `azure:iam`: per-resource: every ServicePrincipal/ManagedIdentity role assignment scoped below root
+- `gcp:iam`: two assertions: per-SA absence of user-managed keys, and (any-pass) at least one dedicated non-default-compute service account
+
+All connector-driven, re-evaluated each scan, which is what the statement's "persistently reviewed" requires. No manual-evidence path on this KSI.
+
+## Common gaps
+
+1. **Unrotated service-user keys.** The classic: a programmatic AWS user whose key predates the compliance program. Anything past 90 days fails, per key slot.
+2. **User-managed GCP SA keys.** Downloaded JSON key files that never expire, replace with workload identity or SA impersonation; Google-rotated system keys are fine.
+3. **Default compute SA as the workload identity.** Every VM in the project running as the auto-created default SA, no dedicated SA means no least-privilege story for machines.
+4. **Root-scoped machine identities.** An Azure service principal granted a role at `/`, one assignment giving a non-user identity tenant-wide reach.
+5. **No role-assumption path at all.** An AWS account where services authenticate exclusively through IAM-user access keys because no roles were ever built for them.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-2, AC-2(2), AC-4, AC-6(5), IA-3, IA-5(2), RA-5(5)

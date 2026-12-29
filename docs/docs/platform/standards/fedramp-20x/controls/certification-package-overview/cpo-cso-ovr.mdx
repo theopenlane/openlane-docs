@@ -1,0 +1,84 @@
+---
+title: "CPO-CSO-OVR"
+description: "Overview of the Cloud Service Offering"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CPO-CSO-OVR
+
+<ControlMeta
+  refCode={"CPO-CSO-OVR"}
+  name={"Overview of the Cloud Service Offering"}
+  category={"Certification Package Overview"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply a <Term t="certification-package">Certification Package</Term> Overview within their FedRAMP Certification Package, in both human-readable and JSON formats, that includes at least all of the information required by the following rules:
+
+</ControlMeta>
+
+## Following information
+
+- <Term t="certification-package">Certification Package</Term> Overview: CPO-CSO-MTD (Certification Package Overview Metadata)
+- <Term t="certification-data">Certification Data</Term> Sharing: CDS-CSO-PUB (Public Information)
+- <Term t="certification-data">Certification Data</Term> Sharing: CDS-CSO-SVC (Public Service List)
+- <Term t="certification-data">Certification Data</Term> Sharing: CDS-CSO-IRP (Include Relevant Policies)
+- <Term t="minimum-assessment-scope">Minimum Assessment Scope</Term>: MAS-CSO-<Term t="initial-incident-report">IIR</Term> (Identify <Term t="information-resource">Information Resources</Term>)
+- <Term t="minimum-assessment-scope">Minimum Assessment Scope</Term>: MAS-CSO-FLO (Information Flows and <Term t="security-category">Security Categories</Term>)
+- <Term t="minimum-assessment-scope">Minimum Assessment Scope</Term>: MAS-CSO-TPR (<Term t="third-party-information-resource">Third-Party Information Resources</Term>)
+- Using Cryptographic Modules: CMU-CSO-CMD (Cryptographic Module Documentation)
+- Independent <Term t="verification">Verification</Term> and <Term t="validation">Validation</Term>: IVV-CSO-ICP (Inclusion in <Term t="certification-package">Certification Package</Term>)
+
+## Class requirements
+
+<details>
+<summary>Class A</summary>
+
+**Following information**
+
+- <Term t="certification-package">Certification Package</Term> Overview: CPO-CSO-MTD (Certification Package Overview Metadata)
+- <Term t="certification-data">Certification Data</Term> Sharing: CDS-CSO-PUB (Public Information)
+- <Term t="certification-data">Certification Data</Term> Sharing: CDS-CSO-SVC (Public Service List)
+- <Term t="certification-data">Certification Data</Term> Sharing: CDS-CSO-IRP (Include Relevant Policies)
+- <Term t="minimum-assessment-scope">Minimum Assessment Scope</Term>: MAS-CSO-<Term t="initial-incident-report">IIR</Term> (Identify <Term t="information-resource">Information Resources</Term>)
+
+</details>
+
+## Guidance
+
+- For FedRAMP Rev5, the Certification Package Overview replaces the historically required System Security Plan (not including appendices).
+- This list of rules may not apply to all FedRAMP Certification Classes or Types - if a rule does not apply then the information is not required.
+
+## Related controls
+
+- [CPO-CSO-MTD](../certification-package-overview/cpo-cso-mtd.mdx) - Certification Package Overview Metadata
+- [CDS-CSO-PUB](../certification-data-sharing/cds-cso-pub.mdx) - Public Information
+- [CDS-CSO-SVC](../certification-data-sharing/cds-cso-svc.mdx) - Public Service List
+- [MAS-CSO-IIR](../minimum-assessment-scope/mas-cso-iir.mdx) - Identify Information Resources
+- [MAS-CSO-FLO](../minimum-assessment-scope/mas-cso-flo.mdx) - Information Flows and Security Categories
+- [MAS-CSO-TPR](../minimum-assessment-scope/mas-cso-tpr.mdx) - Third-Party Information Resources
+- [CMU-CSO-CMD](../cryptographic-module-use/cmu-cso-cmd.mdx) - Cryptographic Module Documentation
+- [CDS-CSO-IRP](../certification-data-sharing/cds-cso-irp.mdx) - Include Relevant Policies
+- [IVV-CSO-ICP](../independent-verification-and-validation/ivv-cso-icp.mdx) - Inclusion in Certification Package
+
+## Artifact schema
+
+- [FedRAMP Certification Package Overview Schema](https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json)
+
+## Defined terms
+
+- **Certification Class** - The category of assurance that a cloud service offering supplies to federal government customers following FedRAMP Practices, increasing from minimal assurance at Class A to significant assurance at Class D; currently available categories are Class A, B, C, or D.
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Initial Incident Report (IIR)** - An initial report about an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules.
+- **Minimum Assessment Scope** - The boundary of the assessment and FedRAMP Certification for the cloud service offering, which effectively defines the cloud service offering itself for the purposes of a FedRAMP Certification Package; anything that is not entirely included in the Minimum Assessment Scope is a third-party information resource.
+- **Security Category** - Has the meaning from NIST FIPS 199, which is "The characterization of information or an information system based on an assessment of the potential impact that a loss of confidentiality, integrity, or availability of such information or information system would have on organizational operations, organizational assets, or individuals." Security categories are often referred to as "impact levels" and include Low, Moderate, and High.
+- **Third-Party Information Resource** - Any information resource that is not entirely included in the Minimum Assessment Scope for the cloud service offering obtaining FedRAMP Certification.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

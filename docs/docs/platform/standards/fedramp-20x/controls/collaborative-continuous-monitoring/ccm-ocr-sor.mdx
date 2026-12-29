@@ -1,0 +1,32 @@
+---
+title: "CCM-OCR-SOR"
+description: "Spread Out Reports"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-OCR-SOR
+
+<ControlMeta
+  refCode={"CCM-OCR-SOR"}
+  name={"Spread Out Reports"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Ongoing Certification Reports"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD establish a <Term t="regularly">regular</Term> 3 month cycle for <Term t="ongoing-certification">Ongoing Certification</Term> Reports that is spread out from the beginning, middle, or end of each quarter.
+
+</ControlMeta>
+
+## Guidance
+
+- This recommendation is intended to discourage hundreds of cloud service providers from releasing their Ongoing Certification Reports during the first or last week of each quarter because that is the easiest way for a single provider to track this deliverable; the result would overwhelm agencies with many cloud services. Widely used cloud service providers are encouraged to work with their customers to identify ideal timeframes for this cycle.
+
+## Defined terms
+
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Regularly** - Performing the activity on a consistent, predictable, and repeated basis, at set intervals, automatically if possible, following a documented plan. These intervals may vary as appropriate between different activities.

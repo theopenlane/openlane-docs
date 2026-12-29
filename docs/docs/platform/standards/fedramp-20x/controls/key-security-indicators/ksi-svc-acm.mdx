@@ -1,0 +1,80 @@
+---
+title: "KSI-SVC-ACM"
+description: "Automating Configuration Management"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-SVC-ACM
+
+<ControlMeta
+  refCode={"KSI-SVC-ACM"}
+  name={"Automating Configuration Management"}
+  category={"Key Security Indicators"}
+  subcategory={"Service Configuration"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+The configuration of <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term> is managed using automation and <Term t="persistently">persistently</Term> reviewed for <Term t="drift">drift</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Drift** - Changes to information resources that cause deviations from the intended and assessed state; common forms of drift include changes to configurations, deployed software, privileges, running processes, and availability.
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+You need to prove that machine configuration is handled by automation, not by hand:
+
+1. Configuration is defined as code, at least one connected source-control system (GitHub, GitLab, or Bitbucket) contains infrastructure-as-code repositories (Terraform, CloudFormation, ARM/Bicep, etc.).
+2. Changes deploy through automation, CI/CD pipelines exist and run, rather than engineers applying changes manually.
+3. Something is persistently watching live configuration for drift, a cloud-native recorder or policy engine (AWS Config, Azure Policy, GCP Cloud Asset Inventory) is actively enabled, and endpoint configuration is policy-managed (e.g., CrowdStrike prevention policies with sensor auto-update).
+
+The most common failure: the IaC repo exists, but nothing at runtime is recording or enforcing configuration, the drift-review half of the indicator has no evidence.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+A recorder that exists but is stopped fails with an explicit "automated config management disabled" reason.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+A subscription with zero assignments produces a placeholder `no-policy-assignments` row, which fails.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing automated evidence for KSI-SVC-ACM contains some subset of these signals (each is an org-level check that passes if any resource satisfies it; sources you have not connected are skipped rather than failed):
+
+- `scm:iac`: at least one connected SCM (GitHub, GitLab, or Bitbucket) reports `has_iac` with a non-zero IaC repo count; the snapshot lists the IaC types found. All SCMs are evaluated as one logical check, so one SCM with IaC is enough.
+- `github:workflow_runs`: a GitHub repo has CI/CD workflow files (`has_ci` true, `workflow_file_count` > 0). This CI signal is GitHub-specific; GitLab and Bitbucket pipelines are not inspected by this KSI.
+- `aws:config`: an AWS Config recorder is actively recording.
+- `azure:policy`: an Azure Policy assignment is enforcing.
+- `gcp:cloudasset`: Cloud Asset Inventory is enabled for the project.
+- `crowdstrike:prevention_policies`: two assertions: a prevention policy is enabled with at least one configured setting, and a sensor update policy has auto-update enabled.
+
+Evidence carries a per-resource snapshot (the exact fields the condition read) and the collection timestamp of the latest connector scan.
+
+## Common gaps
+
+1. **No IaC anywhere.** Every connected SCM reports zero IaC repositories, configuration exists only in consoles and tickets.
+2. **Config recorder created, then stopped.** The AWS Config recorder row exists but `recording` is false, usually a cost-cutting change nobody reverted.
+3. **Cloud Asset Inventory never enabled.** GCP projects frequently skip CAI because nothing else depends on it; the drift-review evidence is then absent.
+4. **Endpoint agents without policy.** CrowdStrike prevention policies disabled or empty, or sensor auto-update turned off, endpoint configuration is then managed ad hoc.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-2(4), CM-2, CM-2(2), CM-2(3), CM-6, CM-7(1), PL-9, PL-10, SA-5, SI-5, SR-10

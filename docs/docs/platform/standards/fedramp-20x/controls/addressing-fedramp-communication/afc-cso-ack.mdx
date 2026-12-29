@@ -1,0 +1,28 @@
+---
+title: "AFC-CSO-ACK"
+description: "Acknowledge Receipt"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AFC-CSO-ACK
+
+<ControlMeta
+  refCode={"AFC-CSO-ACK"}
+  name={"Acknowledge Receipt"}
+  category={"Addressing FedRAMP Communication"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD <Term t="promptly">promptly</Term> and automatically acknowledge the receipt of messages received from FedRAMP in their <Term t="fedramp-security-inbox">FedRAMP Security Inbox</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **FedRAMP Security Inbox** - An email address that follows the FedRAMP Security Inbox rules.
+- **Promptly** - Without unnecessary delay.

@@ -1,0 +1,28 @@
+---
+title: "REC-FRP-RAO"
+description: "Recognized Assessors Only"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# REC-FRP-RAO
+
+<ControlMeta
+  refCode={"REC-FRP-RAO"}
+  name={"Recognized Assessors Only"}
+  category={"FedRAMP Recognition of Independent Assessment Services"}
+  subcategory={"FedRAMP Responsibilities"}
+  requirementLevel={"MUST NOT"}
+  affects={["FedRAMP"]}
+>
+
+FedRAMP MUST NOT accept <Term t="verification">verification</Term>, <Term t="validation">validation</Term>, or other attestations from independent assessors who are not <Term t="fedramp-recognized">FedRAMP Recognized</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **FedRAMP Recognized** - The status of independent assessment services that are recognized by FedRAMP to perform assessment activities on behalf of FedRAMP for cloud service offerings seeking to obtain or maintain FedRAMP Certification.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

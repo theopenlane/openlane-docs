@@ -1,0 +1,39 @@
+---
+title: "AGU-AGC-NAR"
+description: "No Additional Security Requirements"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-AGC-NAR
+
+<ControlMeta
+  refCode={"AGU-AGC-NAR"}
+  name={"No Additional Security Requirements"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"General Agency Responsibilities"}
+  requirementLevel={"MUST NOT"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST NOT"}, {class: "B", applicable: true, level: "MUST NOT"}, {class: "C", applicable: true, level: "MUST NOT"}, {class: "D", applicable: true, level: "MUST NOT"}]}
+>
+
+Agencies MUST NOT require additional information or materials from <Term t="fedramp-certified">FedRAMP Certified</Term> <Term t="cloud-service-offering">cloud service offerings</Term> beyond those required by FedRAMP UNLESS the head of the agency or an authorized delegate determines there is a demonstrable need and notifies FedRAMP; this does not apply to seeking clarification or asking general questions about FedRAMP <Term t="certification-data">Certification Data</Term>.
+
+</ControlMeta>
+
+## Notifications
+
+| Party | Method | Target |
+| --- | --- | --- |
+| FedRAMP | email | info@fedramp.gov |
+
+## Guidance
+
+- This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a).
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certified** - The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.

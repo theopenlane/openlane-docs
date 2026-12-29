@@ -1,0 +1,27 @@
+---
+title: "FRC-CLA-KSI"
+description: "Class A Key Security Indicators"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-CLA-KSI
+
+<ControlMeta
+  refCode={"FRC-CLA-KSI"}
+  name={"Class A Key Security Indicators"}
+  category={"FedRAMP Certification"}
+  subcategory={"20x Class A-Specific Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: false, level: ""}, {class: "C", applicable: false, level: ""}, {class: "D", applicable: false, level: ""}]}
+>
+
+Providers MUST address the 3 required Key Security Indicators along with any 5 optional Key Security Indicators of their choice in their <Term t="security-decision-record">Security Decision Record</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Security Decision Record (SDR)** - A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts.

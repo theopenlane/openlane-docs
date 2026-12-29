@@ -1,0 +1,23 @@
+---
+title: "AFC-CSO-RCV"
+description: "Receive Email Without Disruption"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+
+# AFC-CSO-RCV
+
+<ControlMeta
+  refCode={"AFC-CSO-RCV"}
+  name={"Receive Email Without Disruption"}
+  category={"Addressing FedRAMP Communication"}
+  subcategory={"General Provider Responsibilities"}
+  description={"Providers MUST receive and react to email messages from FedRAMP without disruption and without requiring additional actions from FedRAMP."}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+/>
+
+## Guidance
+
+- This requirement is intended to prevent cloud service providers from requiring FedRAMP to complete a CAPTCHA, log into a customer portal, or otherwise take service-specific actions that might prevent the security team from receiving the message.

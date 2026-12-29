@@ -1,0 +1,33 @@
+---
+title: "IVV-IAS-SUM"
+description: "Assessment Summary"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-IAS-SUM
+
+<ControlMeta
+  refCode={"IVV-IAS-SUM"}
+  name={"Assessment Summary"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Independent Assessor Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Assessors"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Assessors MUST supply the provider with a high-level summary of their assessment process and findings for each <Term t="fedramp-practices">FedRAMP Practice</Term>; this summary will be included by the provider in the FedRAMP <Term t="security-decision-record">Security Decision Record</Term> for the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Guidance
+
+- FedRAMP does not require a separate Security Assessment Plan or Security Assessment Report for FedRAMP 20x or FedRAMP Rev5 Certifications; this information is expected to be included in the Security Decision Record by the cloud service provider.
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Practices** - The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc. that are expected to be in place by FedRAMP to demonstrate that information resources are properly protected, expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules.
+- **Security Decision Record (SDR)** - A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts.

@@ -1,0 +1,59 @@
+---
+title: "KSI-CMT-RMV"
+description: "Redeploying vs Modifying"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# KSI-CMT-RMV
+
+<ControlMeta
+  refCode={"KSI-CMT-RMV"}
+  name={"Redeploying vs Modifying"}
+  category={"Key Security Indicators"}
+  subcategory={"Change Management"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Changes to <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term> are executed through the redeployment of version controlled resources rather than direct modification wherever reasonable.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+
+## Plain English
+
+"Redeploy, don't patch in place." This KSI asks you to prove that changes reach machine-based resources by redeploying version-controlled definitions, not by SSHing in or clicking around a console. Three proof points:
+
+1. Your infrastructure is defined as code and lives in version control, Terraform, CloudFormation, CDK, Helm, or Pulumi files detectable in your GitHub, GitLab, or Bitbucket repos.
+2. The default branch of those repos is protected: no direct pushes, changes only land through a pull/merge request.
+3. Merging requires at least one human approval, so every redeploy is gated by review, and the reviewed commit is what gets deployed.
+
+The most common way CSPs fail it: the IaC exists but the gate doesn't, Terraform sits in the repo while direct pushes to the default branch are still possible, or branch "protection" is on without any required reviews. Version control without enforcement proves nothing about how changes actually happen.
+
+## Evidence example
+
+Passing automated evidence contains these signals (each row carries the `collected_at` timestamp of the most recent connector scan):
+
+- `github:branch_protection`: per repo: the default branch is protected, required PR reviews are enabled, and at least 1 approving review is required. All three conditions, not just the protection flag.
+- `scm:iac`: org-level, satisfied once: at least one connected SCM has IaC files in version control (Terraform, CloudFormation, CDK, Helm, Pulumi). The evidence records which IaC types were detected. One SCM with IaC is sufficient proof of the pattern.
+- `gitlab:branch_protection`: per project: the default branch restricts both push access and merge access.
+- `gitlab:merge_approvals`: per project: merge requests require at least 1 approval before merge.
+- `bitbucket:branch_restrictions`: per repo: at least one review/merge restriction is enforced on the default branch (any of `require_approvals_to_merge`, `require_passing_builds_to_merge`, `restrict_merges`, `push`).
+
+## Common gaps
+
+1. **Unprotected default branch.** The single biggest failure: `main` accepts direct pushes, so any change can bypass the redeploy workflow entirely.
+2. **Protection without review.** GitHub branch protection is on but required PR reviews are disabled or set to zero approvals; GitLab projects requiring 0 MR approvals. The gate exists but never closes.
+3. **No IaC anywhere.** No Terraform/CloudFormation/CDK/Helm/Pulumi files detected in any connected SCM, a strong indicator that infrastructure is managed by direct modification.
+4. **Bare Bitbucket repos.** Repos with no branch restrictions at all, no approval requirement, no build requirement, no merge or push restriction.
+5. **Partial coverage across repos.** Scoring is per repository: protecting your flagship repo while ten supporting repos stay unprotected drags the score, and each unprotected repo is listed as a failing resource with its reason.
+
+## References
+
+- NIST SP 800-53 Rev 5: CM-2, CM-3, CM-5, CM-6, CM-7, CM-8(1), SI-3

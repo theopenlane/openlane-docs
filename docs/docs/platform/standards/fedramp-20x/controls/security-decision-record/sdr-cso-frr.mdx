@@ -1,0 +1,94 @@
+---
+title: "SDR-CSO-FRR"
+description: "FedRAMP Rules"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SDR-CSO-FRR
+
+<ControlMeta
+  refCode={"SDR-CSO-FRR"}
+  name={"FedRAMP Rules"}
+  category={"Security Decision Record"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply a <Term t="security-decision-record">Security Decision Record</Term>, in both human-readable and JSON formats, that includes at least all of the following information for each applicable FedRAMP rule:
+
+</ControlMeta>
+
+## Class requirements
+
+<details>
+<summary>Class A</summary>
+
+**Following information**
+
+- Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.
+- Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable).
+
+**Guidance**
+
+- Most rules are likely to be unique federal requirements and may not have direct equivalents in external security frameworks, but providers should still attempt to map external frameworks where it might be helpful (such as incident response activities which will be different from federal-specific requirements but still show alignment).
+- In general, providers should include a sufficiently detailed summary that reviewers will not need to dig into the related security framework materials to understand the related decisions - just saying "see SOC 2 report" is not particularly helpful.
+- Some rules are really straightforward though, and it's perfectly reasonable to provide a single sentence explaining a simple implementation or decision for a very simple rule.
+
+</details>
+
+<details>
+<summary>Class B</summary>
+
+**Following information**
+
+- Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.
+- Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.
+- Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.
+- Independent verification.
+- Independent validation.
+- Any responses or clarifications to the comments in the independent verification or validation.
+- Rule-specific artifacts (if applicable).
+
+</details>
+
+<details>
+<summary>Class C</summary>
+
+**Following information**
+
+- Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.
+- Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.
+- Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.
+- Independent verification.
+- Independent validation.
+- Any responses or clarifications to the comments in the independent verification or validation.
+- Rule-specific artifacts (if applicable).
+
+</details>
+
+<details>
+<summary>Class D</summary>
+
+**Following information**
+
+- Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.
+- Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.
+- Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.
+- Independent verification.
+- Independent validation.
+- Any responses or clarifications to the comments in the independent verification or validation.
+- Rule-specific artifacts (if applicable).
+
+</details>
+
+## Artifact schema
+
+- [FedRAMP Security Decision Record Schema](https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json)
+
+## Defined terms
+
+- **Security Decision Record (SDR)** - A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts.

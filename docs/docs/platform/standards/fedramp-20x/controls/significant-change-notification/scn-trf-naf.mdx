@@ -1,0 +1,46 @@
+---
+title: "SCN-TRF-NAF"
+description: "Notification After Finishing"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCN-TRF-NAF
+
+<ControlMeta
+  refCode={"SCN-TRF-NAF"}
+  name={"Notification After Finishing"}
+  category={"Significant Change Notification"}
+  subcategory={"Transformative Changes"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST notify <Term t="all-necessary-parties">all necessary parties</Term> within 5 business days after finishing <Term t="transformative-change">transformative changes</Term>, including updates to all previously sent information.
+
+</ControlMeta>
+
+## Timeframes
+
+| Timeframe |
+| --- |
+| 5 bizdays |
+
+## Notifications
+
+| Party | Method | Target |
+| --- | --- | --- |
+| All Necessary Parties | update | FedRAMP Certification Data |
+
+## Evidence Requests
+
+| Description |
+| --- |
+| At least the most recent post deployment SCN notification for a transformative change including the date it was sent and the date the change was applied. Additional examples may be provided. If no transformative SCN notifications have been sent then this artifact is not required. |
+
+## Defined terms
+
+- **All Necessary Parties** - All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications. This always includes FedRAMP and any agency customer who is using the cloud service offering, but may include additional parties depending on agreements made by the cloud service provider (such as consultants or independent assessors). Potential agency customers or third-party cloud service providers should also be included in most cases but this is not a mandatory requirement under FedRAMP because the cloud service provider may choose who they wish to do business with.
+- **Transformative Change** - The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth.

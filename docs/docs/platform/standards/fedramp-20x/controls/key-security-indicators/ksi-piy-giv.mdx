@@ -1,0 +1,129 @@
+---
+title: "KSI-PIY-GIV"
+description: "Generating Inventories"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-PIY-GIV
+
+<ControlMeta
+  refCode={"KSI-PIY-GIV"}
+  name={"Generating Inventories"}
+  category={"Key Security Indicators"}
+  subcategory={"Policy and Inventory"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Authoritative sources are used to automatically generate real-time inventories of all <Term t="information-resource">information resources</Term> when needed.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+
+## Plain English
+
+This KSI is about where your inventory comes from, not whether a document
+called "inventory" exists. You need to prove:
+
+1. **An authoritative source generates the inventory automatically.** The
+   list of information resources comes from a system that actually observes
+   your environment, a cloud API scan, an asset-inventory service, or the
+   IaC that defines your deployments, not from a hand-maintained spreadsheet.
+2. **The inventory reflects your authorization boundary.** Discovery alone
+   is not enough; the resources you claim as part of the system must be
+   identifiable in that generated inventory, and it must be producible "when
+   needed", on demand, for an assessor, without a data-gathering scramble.
+3. **Every part of the system is covered.** Each cloud you operate in needs
+   its own generated inventory, and infrastructure defined as code counts as
+   an authoritative source for the assets it deploys.
+
+The most common way CSPs fail this KSI: the connector or discovery tooling
+is wired up, but the generated inventory is empty or unclaimed, either
+discovery returns zero resources (credentials, permissions, or region scope
+are wrong) or resources are discovered and then every one is excluded from
+the boundary, so the "inventory" backing the authorization package is really
+a manual artifact.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+The evidence row summarizes the boundary inventory per AWS integration, resource count, distinct services, resource types, and the resources themselves grouped by service.
+
+Practical setup: connect the AWS connector with read access, run a scan so
+discovery populates the inventory, then curate the boundary so the resources
+that are part of your system are marked in-boundary. If the signal fails,
+the failure message tells you which of the two problems you have, zero
+resources discovered (fix credentials/permissions/regions) versus resources
+discovered but all excluded from the boundary (fix your boundary curation).
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+Connect the Azure connector with read-only access to the subscriptions in
+your boundary, scan, and retain in-boundary resources.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+GCP is evaluated by the `gcp:auth_boundary` signal with the same
+`in_boundary_count > 0` condition over the GCP integration's boundary
+summary. Connect the GCP connector with read-only access to the projects in
+your boundary, scan, and retain in-boundary resources.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+A passing evaluation contains up to four independently-scored assertions, one per connected cloud plus one SCM bucket.
+
+- `aws:auth_boundary` / `azure:auth_boundary` / `gcp:auth_boundary`: one
+  summary row per connected cloud integration, built from the same
+  `in_boundary=True` inventory query that the Trust Center inventory view
+  shows external 3PAOs. Each asserts that the cloud's automatically
+  generated inventory has at least one resource retained in the
+  authorization boundary. The evidence snapshot records `connector_id`,
+  `in_boundary_count`, `service_count`, `resource_type_count`, `services`,
+  `resources_by_service` (each resource with its type, region, and
+  `last_seen_at`), and `last_discovered_at`, the newest discovery timestamp
+  for that cloud. A passing message reads like: "AWS inventory: 42 resources
+  across 9 services (ec2, iam, kms, rds, s3, +4 more)".
+- `scm:iac`: passes when at least one connected SCM platform (GitHub,
+  GitLab, or Bitbucket, each has its own IaC-detection collector) has IaC
+  files in its repositories (`has_iac` is true): Terraform, CloudFormation,
+  ARM/Bicep, CDK, Pulumi, or Deployment Manager. Code that defines deployed
+  assets is itself an authoritative source. Snapshot records `scm`, `scope`,
+  `has_iac`, `iac_types`, and `iac_repo_count`.
+
+Note on freshness: this check applies no maximum-age gate. The evidence
+carries `last_discovered_at` per cloud, so you and your assessor can see how
+current the generated inventory is, keep scans recent, because the KSI
+statement says "real-time".
+
+## Common gaps
+
+1. **Connector connected, zero resources discovered.** The scan ran but found nothing, typically wrong credentials, missing read permissions, or region/subscription/project scope that misses where the workloads are.
+2. **Everything discovered, nothing claimed.** Discovery works but every resource was excluded from the authorization boundary, so the generated inventory backs nothing.
+3. **No IaC in any connected SCM.** If none of your GitHub, GitLab, or
+   Bitbucket repositories contain Terraform, CloudFormation, ARM/Bicep,
+   CDK, Pulumi, or Deployment Manager files, the `scm:iac` assertion fails,
+   you lose the "code as authoritative source" leg of the evidence.
+4. **Stale scans undermining "real-time".** The check itself has no
+   freshness gate, but the evidence exposes `last_discovered_at` and
+   per-resource `last_seen_at`. An inventory generated months ago is easy
+   for an assessor to challenge against a statement that says "real-time
+   ... when needed."
+
+## References
+
+- NIST SP 800-53 Rev 5: CM-2(2), CM-7(5), CM-8, CM-8(1), CM-12, CM-12(1),
+  CP-2(8)
