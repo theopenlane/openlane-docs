@@ -60,6 +60,11 @@ tasks:
     cmds:
       - bun dev
 
+  preview:
+    dir: docs
+    desc: serve the built docs with the Cloudflare routing and headers
+    cmd: bun run preview:cloudflare
+
   corpus-tidy:
     dir: tools/corpus
     desc: tidy the corpus tool go modules

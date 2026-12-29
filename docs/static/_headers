@@ -1,0 +1,11 @@
+/*
+  Access-Control-Allow-Origin: *
+
+/assets/*
+  Cache-Control: public, max-age=14400
+
+/img/*
+  Cache-Control: public, max-age=14400
+
+/scalar/*
+  Cache-Control: public, max-age=14400
