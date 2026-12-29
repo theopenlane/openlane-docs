@@ -129,15 +129,19 @@
  },
  "carve-out-method": {
   "term": "Carve-out Method",
-  "def": "A method of handling the services provided by a subservice organization in a SOC 2 report."
+  "def": "A method of presenting a subservice organization in a SOC 2 report. The system description states the nature of the subservice organization's services, but its controls are excluded from the description and from the service auditor's scope."
  },
  "compensating-control": {
   "term": "Compensating Control",
   "def": "An alternative control implemented in place of a required control that cannot be met as stated, providing equivalent or comparable protection."
  },
+ "complementary-subservice-organization-controls": {
+  "term": "Complementary Subservice Organization Controls (CSOC)",
+  "def": "Controls that a service organization assumes its subservice organization operates, and that are necessary, in combination with the service organization's own controls, to meet its service commitments and system requirements."
+ },
  "complementary-user-entity-controls": {
   "term": "Complementary User Entity Controls (CUEC)",
-  "def": "Controls that reside at the user entity level of a service organization; user entities are the organizations that use the service organization's services."
+  "def": "Controls that a service organization assumes its user entities operate, and that are necessary, in combination with the service organization's own controls, to meet its service commitments and system requirements."
  },
  "compliance-framework": {
   "term": "Compliance Framework",
@@ -397,7 +401,7 @@
  },
  "inclusive-method": {
   "term": "Inclusive Method",
-  "def": "A method of handling the services provided by a subservice organization in a SOC 2 report where the subservice organization's controls are included in the system description and tested by the service auditor. Contrast with the carve-out method."
+  "def": "A method of presenting a subservice organization in a SOC 2 report where the subservice organization's controls are included in the system description and tested by the service auditor."
  },
  "infrastructure": {
   "term": "Infrastructure",
@@ -725,7 +729,7 @@
  },
  "service-organization": {
   "term": "Service Organization",
-  "def": "A third-party organization (or segment of one) that provides services to user entities that are likely to be relevant to those user entities' control environment. In a SOC 2 engagement, the service organization is the company being audited."
+  "def": "An organization, or a segment of one, that provides services to user entities. In a SOC 2 engagement, the service organization is the company being audited, and the report covers the system it uses to deliver those services."
  },
  "service-provider": {
   "term": "Service Provider",
@@ -757,7 +761,7 @@
  },
  "subservice-organization": {
   "term": "Subservice Organization",
-  "def": "A service organization used by another service organization to perform some of the services provided to user entities, where those services are likely to be relevant to the user entities' control environment."
+  "def": "A vendor whose controls a service organization relies on, in combination with its own, to meet its service commitments and system requirements."
  },
  "subprocessor": {
   "term": "Subprocessor",
@@ -854,6 +858,9 @@
  "transformative-change": {
   "term": "Transformative Change",
   "def": "The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth. Defined by FedRAMP 20x (FRD-TRF)."
+ "user-entity": {
+  "term": "User Entity",
+  "def": "An organization that uses the services of a service organization. In a SOC 2 report, the user entities are the customers of the company being audited. A user entity runs the complementary user entity controls that the report lists."
  },
  "unauthorized-access": {
   "term": "Unauthorized Access",
