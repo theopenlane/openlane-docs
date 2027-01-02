@@ -5,6 +5,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import { themes as prismThemes } from 'prism-react-renderer';
 import remarkFaqSchema from './plugins/remark-faq-schema.mjs';
+import { version as scalarVersion } from './node_modules/@scalar/api-reference/package.json';
 
 const config: Config = {
   title: "Openlane",
@@ -409,7 +410,7 @@ const config: Config = {
         // renderer is copied from node_modules to static/scalar/ by
         // scripts/api-reference-assets.sh so the version is pinned by
         // bun.lock instead of loading latest from jsDelivr
-        cdn: "/scalar/standalone.js",
+        cdn: `/scalar/standalone.js?v=${scalarVersion}`,
         configuration: {
           // fetched to static/ at build time by the same script; the API
           // 401s cross-origin requests, so a runtime fetch of
@@ -428,9 +429,7 @@ const config: Config = {
           // proxy (proxy.scalar.com), sending tokens through their infra;
           // empty string sends requests straight to api.theopenlane.io
           proxyUrl: "",
-          // Inter/Outfit are self-hosted via fontsource; don't pull fonts
-          // from the Scalar CDN
-          withDefaultFonts: false,
+          hideOpenInAiLinks: true,
         },
       },
     ],
