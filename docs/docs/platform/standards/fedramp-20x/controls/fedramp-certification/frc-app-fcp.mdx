@@ -1,0 +1,30 @@
+---
+title: "FRC-APP-FCP"
+description: "Fresh FedRAMP Certification Package"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-APP-FCP
+
+<ControlMeta
+  refCode={"FRC-APP-FCP"}
+  name={"Fresh FedRAMP Certification Package"}
+  category={"FedRAMP Certification"}
+  subcategory={"Applying for FedRAMP Certification"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST supply a fresh initial FedRAMP <Term t="certification-package">Certification Package</Term> that shows the current status of the <Term t="cloud-service-offering">cloud service offering</Term> as <Term t="verification">verified</Term> and <Term t="validation">validated</Term> by the provider within the previous 7 days.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

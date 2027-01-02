@@ -1,0 +1,29 @@
+---
+title: "IVV-CSO-RAA"
+description: "Receiving Assessor Advice"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-CSO-RAA
+
+<ControlMeta
+  refCode={"IVV-CSO-RAA"}
+  name={"Receiving Assessor Advice"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MAY"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MAY"}, {class: "D", applicable: true, level: "MAY"}]}
+>
+
+Providers MAY ask for and accept advice from their assessor during assessment regarding techniques and procedures that will improve their security posture or the effectiveness, clarity, and accuracy of their <Term t="verification">verification</Term>, <Term t="validation">validation</Term> and reporting procedures, UNLESS doing so is <Term t="likely">likely</Term> to compromise the objectivity and integrity of the assessment.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Likely** - A reasonable degree of probability based on context.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

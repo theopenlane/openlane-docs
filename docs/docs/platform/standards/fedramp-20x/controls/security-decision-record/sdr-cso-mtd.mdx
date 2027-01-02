@@ -1,0 +1,33 @@
+---
+title: "SDR-CSO-MTD"
+description: "Security Decision Record Metadata"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SDR-CSO-MTD
+
+<ControlMeta
+  refCode={"SDR-CSO-MTD"}
+  name={"Security Decision Record Metadata"}
+  category={"Security Decision Record"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST also include the following basic metadata in their <Term t="security-decision-record">Security Decision Record</Term>:
+
+</ControlMeta>
+
+## Following information
+
+- Version
+- Date and time of last update
+- Source of update
+
+## Defined terms
+
+- **Security Decision Record (SDR)** - A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts.

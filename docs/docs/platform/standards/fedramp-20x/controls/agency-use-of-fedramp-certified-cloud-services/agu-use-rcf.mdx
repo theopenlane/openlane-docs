@@ -1,0 +1,27 @@
+---
+title: "AGU-USE-RCF"
+description: "Resolve Certification Package Conflicts"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-RCF
+
+<ControlMeta
+  refCode={"AGU-USE-RCF"}
+  name={"Resolve Certification Package Conflicts"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"MUST"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Agencies MUST collaborate with FedRAMP when discrepancies or conflicts arise between agency-specific security determinations and the FedRAMP <Term t="certification-package">Certification Package</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."

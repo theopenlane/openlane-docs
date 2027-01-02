@@ -1,0 +1,82 @@
+---
+title: "KSI-SVC-VCM"
+description: "Validating Communications"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-SVC-VCM
+
+<ControlMeta
+  refCode={"KSI-SVC-VCM"}
+  name={"Validating Communications"}
+  category={"Key Security Indicators"}
+  subcategory={"Service Configuration"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+The authenticity and integrity of communications between <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term> is <Term t="persistently">persistently</Term> <Term t="validation">validated</Term> using automation.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+
+## Plain English
+
+This KSI covers machine-to-machine trust: when your services talk to each other, can each side prove who it is talking to and that the message arrived unmodified? (Under the 2026 rules this indicator is optional for Class B and required for Class C.) You need to prove:
+
+1. **Session authenticity (SC-23), per resource:** every communication endpoint, bucket, load balancer, API gateway, search domain, storage account, app service, enforces authenticated, encrypted sessions (TLS/HTTPS, client certificates, node-to-node encryption).
+2. **Integrity verification (SI-7(1)), at least one active mechanism:** something cryptographically or systematically verifies that records of communications have not been tampered with, CloudTrail log-file validation, Azure diagnostics, GCP logging sinks, or active alert rules.
+3. **Certificate hygiene, on a cycle:** a human-reviewed TLS/certificate review refreshed at least annually covers what automation cannot attest.
+
+The most common failure: HTTPS is available on an endpoint but not enforced, plain HTTP is still accepted, so session authenticity cannot be demonstrated for that resource.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+Per-resource authenticity signals: S3 bucket policies must deny insecure transport (`aws:SecureTransport: false` deny statement covering S3 actions); classic ELBs must have only SSL/HTTPS listeners; ALBs/NLBs (`aws:elbv2:loadbalancersv2`) must use HTTPS/TLS listeners or HTTP-to-HTTPS redirects; API Gateway REST APIs must have client certificates enabled on their stages; OpenSearch domains must have node-to-node encryption. For integrity, CloudTrail trails with `log_file_validation_enabled` count as the AWS mechanism (one validating trail suffices).
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+Per-resource authenticity signals: storage accounts must enforce HTTPS-only traffic with minimum TLS 1.2 or newer (an unset minimum-TLS field is treated as the platform default and passes); App Services must be HTTPS-only. For integrity, a configured diagnostic setting (`azure:monitor:diagnostics_settings`) counts as the Azure mechanism.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+For integrity, a logging sink with a destination (`gcp:logging:sinks`) counts as the GCP mechanism.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing evidence has three layers:
+
+- Per-resource session-authenticity signals (every resource must pass): `aws:s3_buckets` (secure-transport deny policy), `aws:elb` (SSL/HTTPS-only listeners), `aws:elbv2` (TLS listeners or HTTPS redirect), `aws:apigateway` (client certificates per stage), `aws:opensearch` (node-to-node encryption), `azure:storage_accounts` (HTTPS-only plus TLS 1.2+), `azure:app` (HTTPS-only), `gcp:storage_buckets` (HTTPS by default).
+- Integrity-verification signals (each scored as a single capability check, one passing resource suffices per signal): `aws:cloudtrail` (log-file validation enabled), `azure:activity_log` (diagnostic settings configured), `gcp:audit_logs` (sink with destination), `grafana:alert_rules` (active, unpaused rules with conditions).
+- `manual:tls_certificate_review`: a certificate/TLS review artifact no older than 365 days.
+
+## Common gaps
+
+1. **Buckets without the transport-deny policy.** The S3 signal reads the bucket policy itself; encryption settings elsewhere do not substitute for the explicit deny on insecure transport.
+2. **A forgotten plain-HTTP listener.** One classic-ELB or ALB listener on HTTP without a redirect fails that load balancer even when every other listener is TLS.
+3. **API Gateway stages without client certificates.** Client certs are the signal's proof that the backend authenticates the gateway, stages missing them fail per stage.
+4. **TLS floor never raised.** Azure storage accounts explicitly configured below TLS 1.2, or App Services with `https_only` disabled.
+5. **No integrity mechanism at all.** Trails logging without log-file validation, no diagnostics, no sinks, alert rules paused, the SI-7(1) half then has nothing to stand on.
+6. **Stale certificate review.** A `manual:tls_certificate_review` older than a year flips the manual portion to failing.
+
+## References
+
+- NIST SP 800-53 Rev 5: SC-23, SI-7(1)

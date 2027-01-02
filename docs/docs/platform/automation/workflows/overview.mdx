@@ -3,6 +3,7 @@ title: Workflows and Approvals
 description: Configure workflow definitions and understand how approvals are managed by the engine
 sidebar_position: 1
 sidebar_label: Overview
+sidebar_class_name: sidebar-coming-soon
 compliance:
   - "SOC 2 CC2"
   - "SOC 2 CC5"
@@ -15,81 +16,96 @@ import StatusChip from '@site/src/components/StatusChip';
 
 # Workflows and approvals <StatusChip status="coming-soon" />
 
-Workflows gate object changes behind reviews and approvals. You author a workflow definition with triggers, conditions, and actions (approvals, notifications, and follow-up automation); the engine evaluates changes, routes approvals, and applies the result. See [Authoring Workflow Definitions](./workflow-definitions.mdx) for the full reference and copyable examples.
+Workflows gate object changes behind reviews and approvals. You author a workflow definition with triggers, conditions, and actions (approvals, notifications, and follow-up automation), and the engine evaluates changes, routes approvals, and applies the result. See [authoring workflow definitions](./workflow-definitions.mdx) for the definition reference, [workflow actions](./actions.mdx) for each action, [approvals and reviews](./approvals.mdx) for how decisions work, and [runs and history](./runs.mdx) for what a run records.
 
-## How It Works
+## How it works
 
-For approval workflows, Openlane supports pre-commit and post-commit behavior:
+A definition belongs to one object type, such as `Control` or `InternalPolicy`. When an object of that type changes, the engine looks for definitions that are active and published, checks their triggers and conditions against the change, and starts a run for each one that matches.
 
-* `PRE_COMMIT`: approval-eligible changes are staged before applying
-* `POST_COMMIT`: changes commit first and approval or review activity runs afterward
+An approval workflow sets when the approval happens relative to the change:
+
+* `PRE_COMMIT` holds the approval-gated fields of an update as a proposal and applies them after the approvers agree. This is the default.
+* `POST_COMMIT` lets the change commit first and then asks for a review of it.
 
 ```mermaid
 flowchart TD
-    A[User Updates Object] --> B{Matching Workflow Definition?}
-    B -->|No| C[Change Applies Normally]
-    B -->|Yes| D[Engine Evaluates Triggers and Conditions]
-    D --> E{Approval Timing}
-    E -->|PRE_COMMIT| F[Eligible Changes Staged for Approval]
-    E -->|POST_COMMIT| G[Change Commits and Review Flow Starts]
-    F --> H[Assignments Created]
+    A[User updates an object] --> B{Matching workflow definition?}
+    B -->|No| C[Change applies normally]
+    B -->|Yes| D{Approval timing}
+    D -->|PRE_COMMIT| F[Gated fields held as a proposal]
+    D -->|POST_COMMIT| G[Change commits and a review starts]
+    F --> H[Assignments created]
     G --> H
-    H --> I[Approvers Decide]
-    I --> J{Criteria Met?}
-    J -->|Yes| K[Engine Applies or Finalizes]
-    J -->|No| L[Workflow Remains Pending or Fails]
+    H --> I[Approvers decide]
+    I --> J{Requirement met?}
+    J -->|Yes| K[Proposal applied and remaining actions run]
+    J -->|No| L[Run stays paused or fails]
 ```
 
-## What You Configure and What the Engine Manages
+With `PRE_COMMIT`, only the fields named in an approval action are held. Other fields in the same update, and changes to relationships, apply right away. The update call succeeds and returns the object with the gated fields still at their old values.
 
-You configure:
+## What you configure and what the engine manages
 
-* `WorkflowDefinition` content (`triggers`, `conditions`, `actions`)
-* Scope and targeting choices (schema type, selectors, target groups, users, and resolvers)
-* Operational state (`active`, revisioning, lifecycle updates)
+You configure the following:
 
-The engine manages automatically:
+* The definition document, with its `triggers`, `conditions`, and `actions`
+* Who is asked, through users, groups, roles, and resolvers
+* Whether the definition is live, through its `active` and `draft` settings, and how often it can start a run for the same object, through its cooldown
 
-* Workflow instance creation and progression
-* Proposal staging for approval-gated changes
-* Assignment generation, quorum checks, and completion logic
-* Event timeline updates and workflow state transitions
+The engine manages the following:
+
+* Starting a run when a change matches, and moving it through its actions in order
+* Holding gated changes as a proposal and applying them on approval
+* Creating one assignment for each approver and working out when enough of them have decided
+* Recording a timeline of what happened in each run
 
 :::info
-Current implementation detail from the workflow package docs: `AUTO_SUBMIT` is the effective submission mode for approval workflows today, and draft proposal submission is not currently exposed as a user-facing flow.
+A new definition is a draft unless you set `draft: false`, and the engine only evaluates definitions that are active and not drafts. Proposals are submitted for approval automatically. A definition that asks for manual submission is rejected when you save it.
 :::
 
 ## Examples
 
+A definition needs its document, passed as `definitionJSON`, when you create it. The examples below create a definition that asks a group to approve changes to a control's status, then list and act on assignments.
+
 <Tabs groupId="api-format" queryString>
-  <TabItem value="csv" label="CSV">
-
-```csv
-# Create
-Name,WorkflowKind,SchemaType,Draft,Active,CooldownSeconds
-Control Status Governance Workflow,APPROVAL,Control,false,true,60
-Evidence Review Workflow,APPROVAL,Evidence,false,true,60
-```
-
-  </TabItem>
   <TabItem value="graphql" label="GraphQL">
 
 ```graphql
 mutation {
   createWorkflowDefinition(
     input: {
-      name: "Control Status Governance Workflow"
+      name: "Control status approval"
       workflowKind: APPROVAL
       schemaType: "Control"
       draft: false
       active: true
       cooldownSeconds: 60
+      definitionJSON: {
+        schemaType: "Control"
+        workflowKind: "APPROVAL"
+        approvalTiming: "PRE_COMMIT"
+        triggers: [
+          { operation: "UPDATE", objectType: "Control", fields: ["status"] }
+        ]
+        actions: [
+          {
+            key: "compliance_approval"
+            type: "REQUEST_APPROVAL"
+            params: {
+              targets: [{ type: "GROUP", id: "01J9GROUP11111111111111111" }]
+              fields: ["status"]
+              required_count: 1
+            }
+          }
+        ]
+      }
     }
   ) {
     workflowDefinition {
       id
       name
       active
+      draft
     }
   }
 }
@@ -98,15 +114,11 @@ mutation {
 ```graphql
 mutation {
   updateWorkflowDefinition(
-    id: "WFD01J9WFLOW1111111111111"
-    input: {
-      revision: 2
-      active: true
-    }
+    id: "01J9WFDEF11111111111111111"
+    input: { active: false }
   ) {
     workflowDefinition {
       id
-      revision
       active
     }
   }
@@ -120,7 +132,8 @@ query {
       node {
         id
         status
-        dueAt
+        label
+        workflowInstanceID
       }
     }
   }
@@ -129,7 +142,7 @@ query {
 
 ```graphql
 mutation {
-  approveWorkflowAssignment(id: "WFA01J9ASSIGN111111111111") {
+  approveWorkflowAssignment(id: "01J9ASSIGN1111111111111111") {
     workflowAssignment {
       id
       status
@@ -141,7 +154,7 @@ mutation {
 ```graphql
 mutation {
   rejectWorkflowAssignment(
-    id: "WFA01J9ASSIGN111111111111"
+    id: "01J9ASSIGN1111111111111111"
     reason: "Needs additional evidence"
   ) {
     workflowAssignment {
@@ -161,41 +174,60 @@ ctx := context.Background()
 active := true
 draft := false
 
-_, err := client.CreateWorkflowDefinition(ctx, graphclient.CreateWorkflowDefinitionInput{
-	Name:         "Control Status Governance Workflow",
-	WorkflowKind: "APPROVAL",
-	SchemaType:   "Control",
-	Active:       &active,
-	Draft:        &draft,
+params, err := json.Marshal(map[string]any{
+ "targets":        []map[string]any{{"type": "GROUP", "id": "01J9GROUP11111111111111111"}},
+ "fields":         []string{"status"},
+ "required_count": 1,
 })
 if err != nil {
-	return err
+ return err
 }
 
-revision := int64(2)
-_, err = client.UpdateWorkflowDefinition(ctx, "WFD01J9WFLOW1111111111111", graphclient.UpdateWorkflowDefinitionInput{
-	Revision: &revision,
-	Active:   &active,
+_, err = client.CreateWorkflowDefinition(ctx, graphclient.CreateWorkflowDefinitionInput{
+ Name:         "Control status approval",
+ WorkflowKind: enums.WorkflowKindApproval,
+ SchemaType:   "Control",
+ Active:       &active,
+ Draft:        &draft,
+ DefinitionJSON: &models.WorkflowDefinitionDocument{
+  SchemaType:     "Control",
+  WorkflowKind:   enums.WorkflowKindApproval,
+  ApprovalTiming: enums.WorkflowApprovalTimingPreCommit,
+  Triggers: []models.WorkflowTrigger{
+   {Operation: "UPDATE", ObjectType: enums.WorkflowObjectTypeControl, Fields: []string{"status"}},
+  },
+  Actions: []models.WorkflowAction{
+   {Key: "compliance_approval", Type: "REQUEST_APPROVAL", Params: params},
+  },
+ },
 })
 if err != nil {
-	return err
+ return err
+}
+
+inactive := false
+_, err = client.UpdateWorkflowDefinition(ctx, "01J9WFDEF11111111111111111", graphclient.UpdateWorkflowDefinitionInput{
+ Active: &inactive,
+})
+if err != nil {
+ return err
 }
 
 first := int64(20)
 _, err = client.GetMyWorkflowAssignments(ctx, &first, nil, nil, nil, nil, nil)
 if err != nil {
-	return err
+ return err
 }
 
-_, err = client.ApproveWorkflowAssignment(ctx, "WFA01J9ASSIGN111111111111")
+_, err = client.ApproveWorkflowAssignment(ctx, "01J9ASSIGN1111111111111111")
 if err != nil {
-	return err
+ return err
 }
 
 reason := "Needs additional evidence"
-_, err = client.RejectWorkflowAssignment(ctx, "WFA01J9ASSIGN111111111111", &reason)
+_, err = client.RejectWorkflowAssignment(ctx, "01J9ASSIGN1111111111111111", &reason)
 if err != nil {
-	return err
+ return err
 }
 ```
 
@@ -203,12 +235,13 @@ if err != nil {
   <TabItem value="cli" label="CLI">
 
 ```bash
+openlane workflowdefinition get --schema-type Control
 openlane workflowInstance get --first 20
 openlane workflowAssignment get --first 20
-openlane workflowAssignment get --id "WFA01J9ASSIGN111111111111" --show-targets
+openlane workflowAssignment get --id "01J9ASSIGN1111111111111111" --show-targets
 ```
 
-Definition create/update is currently documented through GraphQL and Go client operations.
+The CLI reads definitions, runs, and assignments. Create and update definitions through GraphQL or the Go client.
 
   </TabItem>
 </Tabs>

@@ -1,0 +1,102 @@
+---
+title: "KSI-SCR-MON"
+description: "Monitoring Supply Chain Risk"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# KSI-SCR-MON
+
+<ControlMeta
+  refCode={"KSI-SCR-MON"}
+  name={"Monitoring Supply Chain Risk"}
+  category={"Key Security Indicators"}
+  subcategory={"Supply Chain Risk"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Third party software <Term t="information-resource">information resources</Term> are automatically monitored for upstream vulnerabilities using mechanisms that may include contractual notification requirements or active monitoring services.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Vulnerability** - Has the meaning given to "security vulnerability" in 6 USC § 650 (25), which is "any attribute of hardware, software, process, or procedure that could enable or facilitate the defeat of [...] management, operational, and technical controls used to protect against an unauthorized effort to adversely affect the confidentiality, integrity, and availability of an information system or its information." This includes gaps in Rev5 Controls and 20x Key Security Indicators, software vulnerabilities, misconfigurations, exposures, weak credentials, insecure services, and all other such potential weaknesses in protection (intentional or unintentional).
+
+## Plain English
+
+Where KSI-SCR-MIT asks whether you manage supply chain risk at all, this KSI
+asks specifically whether **upstream** vulnerabilities in third-party
+software reach you automatically, through an active monitoring service, not
+a quarterly manual review. You need to prove:
+
+1. **Automated dependency monitoring is on and producing alerts** for every
+   code repository, Dependabot on GitHub, vulnerability scanning on GitLab.
+   (There is no Bitbucket feed for this KSI today; Bitbucket-hosted code
+   needs a compensating monitoring source.)
+2. **Every alert is triaged to a terminal state.** Scoring is per alert: a
+   Dependabot alert, GitLab vulnerability, or CrowdStrike CVE that sits open
+   is a failing resource, regardless of how good the monitoring pipeline is.
+3. **Monitoring extends past source repos** to the software you actually
+   run: endpoint/OS packages (CrowdStrike) and container images (Qualys
+   Container Security), including a package name/version inventory of what
+   is inside your images.
+4. **High and critical container vulnerabilities are closed out**, not left
+   open in the scanner.
+
+The most common way CSPs fail this KSI: Dependabot (or the GitLab
+equivalent) is enabled, then alerts accumulate open for months, automated
+detection with no remediation tracking.
+
+## Evidence example
+
+A passing automated evidence package for KSI-SCR-MON contains these signals,
+scored per resource unless noted, evaluated against the latest connector
+scan snapshot (no additional per-signal freshness window is configured for
+this KSI):
+
+- `github:dependabot_alerts`: every Dependabot alert is `dismissed` or
+  `fixed`; the snapshot records repo, package name, severity, and advisory
+  CVE ID, so the evidence shows exactly which upstream advisory was handled.
+- `github:secret_scanning`: every secret scanning alert is in a state
+  other than `open`/`active` (upstream credential exposure resolved).
+- `gitlab:vulnerabilities`: every GitLab vulnerability finding is
+  `dismissed` or `resolved`, with project and severity captured.
+- `crowdstrike:vulnerabilities`: every endpoint vulnerability is `closed`
+  or `remediated`, with CVE ID, severity, and hostname captured.
+- `qualys:container_software`: the container package inventory identifies
+  each package by name and version (image SHA, registry, repository, and
+  tag are snapshotted). This group is any-pass: it proves the inventory
+  feed is live.
+- `qualys:container_vulnerabilities`: no high or critical container
+  vulnerability (severity label `high`/`critical`, or Qualys numeric 4/5)
+  is open. Statuses `closed`, `fixed`, `remediated`, `resolved`, `ignored`,
+  `accepted`, and `not_affected` all count as handled, a documented risk
+  acceptance passes; silence does not. Medium and low findings do not fail
+  this signal.
+
+## Common gaps
+
+1. **Open Dependabot alerts.** Only `dismissed` or `fixed` pass. The
+   failure message names the package and severity, so an assessor sees
+   "lodash, severity=high, open", not an abstract count.
+2. **GitLab vulnerabilities detected but never triaged.** Findings that are
+   neither `dismissed` nor `resolved` fail per finding; a working scanner
+   with an unworked queue still fails.
+3. **Secret scanning alerts left open or active.** Each one fails as an
+   upstream credential exposure, with the secret type recorded.
+4. **CrowdStrike CVEs open on hosts.** Endpoint findings must reach
+   `closed`/`remediated`; anything else is an open upstream vulnerability
+   on a running system.
+5. **High/critical container vulnerabilities open in Qualys**: or a
+   container inventory whose rows are missing package name/version, which
+   fails the inventory assertion because the monitoring cannot say what it
+   is monitoring.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-20, CA-3, IR-6(3), PS-7, RA-5, SA-9, SI-5,
+  SR-5, SR-6, SR-8

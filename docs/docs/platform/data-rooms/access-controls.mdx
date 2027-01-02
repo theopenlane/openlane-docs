@@ -1,0 +1,146 @@
+---
+title: Access controls
+description: Control who can open a share link, how recipients verify, and when a link stops working
+sidebar_position: 2
+sidebar_label: Access controls
+keywords:
+  - share link access
+  - recipient verification
+  - one-time code
+  - link expiry
+  - download cap
+  - revoke share link
+tags:
+  - data rooms
+  - share links
+  - access control
+---
+
+# Access controls
+
+Every share link carries its own rules for who can open it and for how long. You choose most of them when you create the link, and Openlane checks all of them on each request, including every individual download.
+
+## Who can open a link
+
+A share link can be opened in one of three ways. You pick the way when you create the link, and it cannot be changed afterward.
+
+### Anyone with the link
+
+With no recipients set, the URL is the only thing a person needs. Anyone who has it can open the share page and download the files until the link expires, is revoked, or reaches its download cap.
+
+Treat the URL like a password. If it is forwarded, the person it was forwarded to has the same access as the person you sent it to, and the download log cannot tell them apart.
+
+### Verified recipients
+
+Bind the link to between 1 and 5 email addresses when the files should reach particular people. Openlane stores the addresses in lowercase with duplicates removed, so capitalization does not matter when a recipient types their address.
+
+A recipient who opens the link sees a prompt for their email address in place of the file list. The page does not show any file names until verification succeeds. See [how verification behaves](#how-verification-behaves) for the full sequence.
+
+You can have Openlane email the URL to every recipient when you create the link. The email names your organization, tells the recipient the link is addressed to them, and asks them not to forward it. If you skip this, send the URL yourself.
+
+### Openlane session required
+
+A link created with the session requirement serves a download only to the member who created it, and only while that member is signed in to Openlane and can still read the file. It is narrower than "any signed-in Openlane user". A different member of your organization who opens the link while signed in is refused, and so is the creator after losing access to the file.
+
+Use it when an application acting with your credentials needs to fetch a file through a link that is useless to anyone else. It is not a way to share files with other people.
+
+Someone who is not signed in sees "Sign in to access this share." Someone signed in as anyone other than the creator sees "You do not have access to this share."
+
+## How verification behaves
+
+1. The recipient enters an email address on the share page.
+1. If the address is one of the link's recipients, Openlane emails it a 6-digit code. The page shows the same confirmation whether or not the address matched, so the page cannot be used to find out who a link was sent to.
+1. The recipient enters the code. The code is valid for 10 minutes and only works together with the address it was sent to.
+1. The share page lists the files, and the recipient can download them.
+
+Verification lasts 15 minutes in the browser that completed it, and it covers that one share link. Openlane checks it again on every download, so a recipient who returns after 15 minutes, or opens the link in a different browser, verifies again with a new code.
+
+A share link holds one code at a time. While a code is still valid, asking for another one sends nothing, whether the request is for the same address or for another recipient of the same link. A second recipient who wants to verify during that window waits until the first code is used or expires.
+
+Each code allows 5 attempts. After the fifth attempt the code stops working, and because a new code is not issued while the old one is still within its 10 minutes, the recipient waits for it to expire before requesting another.
+
+### What verification proves
+
+Verification shows that the person downloading could read an email sent to one of the addresses on the link within the last 15 minutes. That stops a forwarded URL from working for someone who cannot read a recipient's mailbox.
+
+It does not identify which recipient downloaded a file, because [download activity](./activity.mdx) records no email address. It also does not stop a verified recipient from passing along a file after downloading it.
+
+## Expiry
+
+A share link stops serving downloads at its expiry. The default is 7 days after you create the link, and you can choose any time up to 30 days out. Openlane rejects an expiry in the past or more than 30 days away.
+
+The expiry is fixed when the link is created. To give a recipient more time, create a new link.
+
+## Download cap
+
+A download cap is the total number of downloads a link allows, counted across all of its files and all of the people using it. A link with a cap of 3 and two files stops after three downloads in any combination.
+
+Only downloads count. Opening the share page, requesting a code, and verifying do not. A link with a cap always opens a share page, so that a download happens only when someone selects **Download**.
+
+You can raise, lower, or remove the cap on an existing link. The one exception is a direct link, which serves its single file without a page. Openlane does not accept a cap on it later, because every request to a direct link counts as a download. If a single-file link might need a cap, set the cap or ask for a share page when you create it.
+
+## Revocation
+
+Revoking a share link stops it immediately. The next page view or download is refused, and a recipient who is already verified loses access at the same moment.
+
+Revocation is permanent. A revoked link cannot be restored, and its URL never works again. Create a new link if you revoked one by mistake.
+
+## How the settings work together
+
+The settings are independent. A link can have recipients and a download cap, and the expiry and revocation apply to every link. On each download Openlane checks recipient verification first, then the session requirement if the link has one, and then whether the link is revoked, expired, or out of downloads.
+
+### Scenarios
+
+<details>
+<summary>An auditor needs five evidence files for two weeks</summary>
+
+You create a share link for the five files, set the expiry 14 days out, and bind it to the auditor's email address.
+
+The auditor opens the URL, enters their address, and receives a code. After entering it they see the five files and download them. When they come back the next day, the 15-minute verification has lapsed, so they verify again with a new code. After 14 days the link shows "This share link has expired."
+
+</details>
+
+<details>
+<summary>A recipient forwards the URL to a colleague</summary>
+
+The link is bound to `jordan@customer.example.com`. Jordan forwards the URL to a colleague, Sam, who is not a recipient.
+
+Sam opens the URL and enters `sam@customer.example.com`. The page shows the same confirmation Jordan saw, but no email is sent, and Sam never sees the file names. For Sam to get in, Jordan would have to pass along a code from their own mailbox, or you would have to create a new link that lists Sam as a recipient.
+
+</details>
+
+<details>
+<summary>A link with no recipients is forwarded</summary>
+
+You send an open link with a download cap of 2 to one person, who downloads the file once and forwards the URL to a mailing list.
+
+The first person on the list to select **Download** uses the second download. Everyone after that sees "This share link has reached its download limit." The download log shows two downloads with their IP addresses and browsers, and nothing in it distinguishes the intended recipient from the person on the list.
+
+</details>
+
+<details>
+<summary>Two recipients try to verify at the same time</summary>
+
+A link lists `jordan@customer.example.com` and `sam@customer.example.com`. Jordan requests a code, and one minute later Sam requests one from a different computer.
+
+Jordan receives a code. Sam's request sends nothing, because the link already holds a valid code. Once Jordan enters their code, or after it expires, Sam can request one and verify.
+
+</details>
+
+<details>
+<summary>You revoke a link while a recipient is downloading</summary>
+
+A verified recipient has downloaded two of four files when you revoke the link.
+
+The recipient's next download is refused, and when they reload the page they see "This share link has been revoked." The two completed downloads stay in the download log.
+
+</details>
+
+<details>
+<summary>External sharing is turned off for the organization</summary>
+
+An owner turns off external sharing while several links are still within their expiry.
+
+Every link in the organization stops at once. Recipients see "This share link has been revoked.", and no verification codes are sent. The links themselves are unchanged, so if external sharing is turned back on, each one that has not expired or been revoked individually works again.
+
+</details>

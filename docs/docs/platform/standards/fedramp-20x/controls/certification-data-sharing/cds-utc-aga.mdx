@@ -1,0 +1,34 @@
+---
+title: "CDS-UTC-AGA"
+description: "Agency Access"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-UTC-AGA
+
+<ControlMeta
+  refCode={"CDS-UTC-AGA"}
+  name={"Agency Access"}
+  category={"Certification Data Sharing"}
+  subcategory={"Using a Trust Center"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD supply access to the FedRAMP <Term t="certification-package">Certification Package</Term> with agencies upon request.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| URL or explanation of how to request these materials. |
+| Explanation of how the provider decides whether or not to share these materials or other related policies. |
+
+## Defined terms
+
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."

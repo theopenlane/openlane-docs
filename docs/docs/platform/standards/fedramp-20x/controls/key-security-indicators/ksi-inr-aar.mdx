@@ -1,0 +1,27 @@
+---
+title: "KSI-INR-AAR"
+description: "Generating After Action Reports"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# KSI-INR-AAR
+
+<ControlMeta
+  refCode={"KSI-INR-AAR"}
+  name={"Generating After Action Reports"}
+  category={"Key Security Indicators"}
+  subcategory={"Incident Response"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+<Term t="incident">Incident</Term> after action reports are generated and lessons learned are <Term t="persistently">persistently</Term> incorporated.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Incident** - Has the meaning given in 44 USC § 3552 (b)(2) which is "an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system; or (B) constitutes a violation or imminent threat of violation of law, security policies, security procedures, or acceptable use policies."
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.

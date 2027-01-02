@@ -1,0 +1,594 @@
+---
+title: "FedRAMP 20x"
+description: "FedRAMP 20x"
+---
+
+import FrameworkMeta from '@site/src/components/FrameworkMeta';
+
+# FedRAMP 20x
+
+<FrameworkMeta
+  fullName={"FedRAMP 20x"}
+  shortName={"FedRAMP 20x"}
+  type={"cybersecurity"}
+  version={"CR26.v33"}
+  governingBody={"Federal Risk and Authorization Management Program (FedRAMP)"}
+  domains={"18"}
+  controls={"275"}
+  reference={"https://www.fedramp.gov/20x/"}
+/>
+
+<a id="addressing-fedramp-communication"></a>
+
+<details>
+<summary>Addressing FedRAMP Communication</summary>
+
+The Addressing FedRAMP Communication rules (formerly FedRAMP Security Inbox) ensure FedRAMP can reliably contact the security and compliance staff responsible for every FedRAMP-authorized cloud service offering. These rules also set expectations for urgent communications, response time testing, and routing important messages separately from general support or customer service channels.
+
+| Control | Name |
+| --- | --- |
+| [AFC-CSO-ACK](addressing-fedramp-communication/afc-cso-ack.mdx) | Acknowledge Receipt |
+| [AFC-CSO-CRA](addressing-fedramp-communication/afc-cso-cra.mdx) | Complete Required Actions |
+| [AFC-CSO-EMR](addressing-fedramp-communication/afc-cso-emr.mdx) | Emergency Message Routing |
+| [AFC-CSO-IMA](addressing-fedramp-communication/afc-cso-ima.mdx) | Important Message Actions |
+| [AFC-CSO-INB](addressing-fedramp-communication/afc-cso-inb.mdx) | Maintain a FedRAMP Security Inbox |
+| [AFC-CSO-NOC](addressing-fedramp-communication/afc-cso-noc.mdx) | Notification of Changes |
+| [AFC-CSO-RCV](addressing-fedramp-communication/afc-cso-rcv.mdx) | Receive Email Without Disruption |
+| [AFC-CSO-TFG](addressing-fedramp-communication/afc-cso-tfg.mdx) | Trust @fedramp.gov and @gsa.gov |
+| [AFC-FRP-CDS](addressing-fedramp-communication/afc-frp-cds.mdx) | Criticality Designators |
+| [AFC-FRP-COR](addressing-fedramp-communication/afc-frp-cor.mdx) | Explain Corrective Actions |
+| [AFC-FRP-ERT](addressing-fedramp-communication/afc-frp-ert.mdx) | Elevated Reaction Timeframes |
+| [AFC-FRP-PNT](addressing-fedramp-communication/afc-frp-pnt.mdx) | Public Notice of Emergency Tests |
+| [AFC-FRP-RPM](addressing-fedramp-communication/afc-frp-rpm.mdx) | Reaction Metrics |
+| [AFC-FRP-RQA](addressing-fedramp-communication/afc-frp-rqa.mdx) | Required Actions |
+| [AFC-FRP-UFS](addressing-fedramp-communication/afc-frp-ufs.mdx) | Use FedRAMP_Security Email in Emergencies |
+| [AFC-FRP-VRE](addressing-fedramp-communication/afc-frp-vre.mdx) | Verified Emails |
+
+</details>
+
+<a id="agency-use-of-fedramp-certified-cloud-services"></a>
+
+<details>
+<summary>Agency Use of FedRAMP Certified Cloud Services</summary>
+
+The Agency Use rules summarize the many demands made on agencies by the FedRAMP Authorization Act and OMB Memorandum M-24-15 in a simple, clear, easy-to-follow set of FedRAMP-style rules. These rules align agency policies, authorization letters, machine-readable tools, secure configuration review, continuous monitoring, and communication with FedRAMP so certifications can be reused consistently across government.
+
+| Control | Name |
+| --- | --- |
+| [AGU-AGC-AIP](agency-use-of-fedramp-certified-cloud-services/agu-agc-aip.mdx) | Agency Internal Policies |
+| [AGU-AGC-GRC](agency-use-of-fedramp-certified-cloud-services/agu-agc-grc.mdx) | Governance, Risk, and Compliance Tools |
+| [AGU-AGC-LIA](agency-use-of-fedramp-certified-cloud-services/agu-agc-lia.mdx) | Agency Liaison Program |
+| [AGU-AGC-NAA](agency-use-of-fedramp-certified-cloud-services/agu-agc-naa.mdx) | Notify FedRAMP After Authorization |
+| [AGU-AGC-NAI](agency-use-of-fedramp-certified-cloud-services/agu-agc-nai.mdx) | Notify Additional Information Requests |
+| [AGU-AGC-NAR](agency-use-of-fedramp-certified-cloud-services/agu-agc-nar.mdx) | No Additional Security Requirements |
+| [AGU-AGC-SIN](agency-use-of-fedramp-certified-cloud-services/agu-agc-sin.mdx) | Shared FedRAMP Inbox |
+| [AGU-AGC-TPP](agency-use-of-fedramp-certified-cloud-services/agu-agc-tpp.mdx) | No Certification Type or Path Preferences |
+| [AGU-AGC-WKG](agency-use-of-fedramp-certified-cloud-services/agu-agc-wkg.mdx) | FedRAMP Working Groups |
+| [AGU-USE-ABU](agency-use-of-fedramp-certified-cloud-services/agu-use-abu.mdx) | Authorization Before Use |
+| [AGU-USE-AFR](agency-use-of-fedramp-certified-cloud-services/agu-use-afr.mdx) | Accept FedRAMP Rules |
+| [AGU-USE-CLA](agency-use-of-fedramp-certified-cloud-services/agu-use-cla.mdx) | Using FedRAMP Class A Certifications |
+| [AGU-USE-DSO](agency-use-of-fedramp-certified-cloud-services/agu-use-dso.mdx) | Designate Senior Official |
+| [AGU-USE-NFC](agency-use-of-fedramp-certified-cloud-services/agu-use-nfc.mdx) | Notify FedRAMP of Monitoring Concerns |
+| [AGU-USE-NPC](agency-use-of-fedramp-certified-cloud-services/agu-use-npc.mdx) | Notify Provider of Concerns |
+| [AGU-USE-RCF](agency-use-of-fedramp-certified-cloud-services/agu-use-rcf.mdx) | Resolve Certification Package Conflicts |
+| [AGU-USE-RIR](agency-use-of-fedramp-certified-cloud-services/agu-use-rir.mdx) | Review All Information Resources |
+| [AGU-USE-ROR](agency-use-of-fedramp-certified-cloud-services/agu-use-ror.mdx) | Review Ongoing Certification Reports |
+| [AGU-USE-RSG](agency-use-of-fedramp-certified-cloud-services/agu-use-rsg.mdx) | Review Secure Configuration Guides |
+
+</details>
+
+<a id="collaborative-continuous-monitoring"></a>
+
+<details>
+<summary>Collaborative Continuous Monitoring</summary>
+
+The Collaborative Continuous Monitoring rules help agencies use shared, current authorization information from providers as part of each agency's own Information Security Continuous Monitoring strategy. These rules reduce unnecessary manual burden by encouraging automated monitoring and review while allowing each agency to make its own risk-based decisions about ongoing authorization.
+
+| Control | Name |
+| --- | --- |
+| [CCM-AGM-CSC](collaborative-continuous-monitoring/ccm-agm-csc.mdx) | Consider Security Category |
+| [CCM-AGM-ROR](collaborative-continuous-monitoring/ccm-agm-ror.mdx) | Review Ongoing Reports |
+| [CCM-OCR-AFS](collaborative-continuous-monitoring/ccm-ocr-afs.mdx) | Anonymized Feedback Summary |
+| [CCM-OCR-AVL](collaborative-continuous-monitoring/ccm-ocr-avl.mdx) | Report Availability |
+| [CCM-OCR-FBM](collaborative-continuous-monitoring/ccm-ocr-fbm.mdx) | Feedback Mechanism |
+| [CCM-OCR-LSI](collaborative-continuous-monitoring/ccm-ocr-lsi.mdx) | Limit Sensitive Information |
+| [CCM-OCR-NRD](collaborative-continuous-monitoring/ccm-ocr-nrd.mdx) | Next Report Date |
+| [CCM-OCR-RPS](collaborative-continuous-monitoring/ccm-ocr-rps.mdx) | Responsible Public Certification Report Sharing |
+| [CCM-OCR-SOR](collaborative-continuous-monitoring/ccm-ocr-sor.mdx) | Spread Out Reports |
+| [CCM-QTR-ACT](collaborative-continuous-monitoring/ccm-qtr-act.mdx) | Additional Content |
+| [CCM-QTR-MTG](collaborative-continuous-monitoring/ccm-qtr-mtg.mdx) | Quarterly Review Meeting |
+| [CCM-QTR-NID](collaborative-continuous-monitoring/ccm-qtr-nid.mdx) | No Irresponsible Disclosure |
+| [CCM-QTR-NRD](collaborative-continuous-monitoring/ccm-qtr-nrd.mdx) | Next Review Date |
+| [CCM-QTR-REG](collaborative-continuous-monitoring/ccm-qtr-reg.mdx) | Meeting Registration Info |
+| [CCM-QTR-RTP](collaborative-continuous-monitoring/ccm-qtr-rtp.mdx) | Restrict Third Parties |
+| [CCM-QTR-RTR](collaborative-continuous-monitoring/ccm-qtr-rtr.mdx) | Record/Transcribe Reviews |
+| [CCM-QTR-SAR](collaborative-continuous-monitoring/ccm-qtr-sar.mdx) | Schedule Around Reports |
+| [CCM-QTR-SCR](collaborative-continuous-monitoring/ccm-qtr-scr.mdx) | Share Content Responsibly |
+| [CCM-QTR-SRR](collaborative-continuous-monitoring/ccm-qtr-srr.mdx) | Share Recordings Responsibly |
+
+</details>
+
+<a id="certification-data-sharing"></a>
+
+<details>
+<summary>Certification Data Sharing</summary>
+
+The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and compliance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.
+
+| Control | Name |
+| --- | --- |
+| [CDS-CSO-AVR](certification-data-sharing/cds-cso-avr.mdx) | Availability Reporting |
+| [CDS-CSO-CBF](certification-data-sharing/cds-cso-cbf.mdx) | Consistency Between Formats |
+| [CDS-CSO-FID](certification-data-sharing/cds-cso-fid.mdx) | Always Include FedRAMP ID |
+| [CDS-CSO-FRC](certification-data-sharing/cds-cso-frc.mdx) | FedRAMP Certification Reports |
+| [CDS-CSO-HAD](certification-data-sharing/cds-cso-had.mdx) | Historical FedRAMP Certification Data |
+| [CDS-CSO-IRP](certification-data-sharing/cds-cso-irp.mdx) | Include Relevant Policies |
+| [CDS-CSO-PSM](certification-data-sharing/cds-cso-psm.mdx) | Per-Service Certification Materials |
+| [CDS-CSO-PUB](certification-data-sharing/cds-cso-pub.mdx) | Public Information |
+| [CDS-CSO-RIS](certification-data-sharing/cds-cso-ris.mdx) | Responsible Information Sharing |
+| [CDS-CSO-RPS](certification-data-sharing/cds-cso-rps.mdx) | Responsible Public Package Sharing |
+| [CDS-CSO-SVC](certification-data-sharing/cds-cso-svc.mdx) | Public Service List |
+| [CDS-CSO-UTC](certification-data-sharing/cds-cso-utc.mdx) | Use Trust Centers |
+| [CDS-TRC-AAI](certification-data-sharing/cds-trc-aai.mdx) | Agency Access Inventory |
+| [CDS-TRC-ACL](certification-data-sharing/cds-trc-acl.mdx) | Access Logging |
+| [CDS-TRC-HMR](certification-data-sharing/cds-trc-hmr.mdx) | Human and Machine-Readable Certification Data |
+| [CDS-TRC-NAA](certification-data-sharing/cds-trc-naa.mdx) | No Required Agreements for Agencies |
+| [CDS-TRC-NDA](certification-data-sharing/cds-trc-nda.mdx) | No Required Agreements for FedRAMP |
+| [CDS-TRC-PAC](certification-data-sharing/cds-trc-pac.mdx) | Programmatic Access |
+| [CDS-TRC-SSM](certification-data-sharing/cds-trc-ssm.mdx) | Self-Service Access Management |
+| [CDS-TRC-USH](certification-data-sharing/cds-trc-ush.mdx) | Uninterrupted Sharing |
+| [CDS-UTC-AGA](certification-data-sharing/cds-utc-aga.mdx) | Agency Access |
+
+</details>
+
+<a id="cryptographic-module-use"></a>
+
+<details>
+<summary>Cryptographic Module Use</summary>
+
+The Cryptographic Module Use rules clarify how providers should select and use cryptographic modules. These rules allow risk-based decisions for some services while still encouraging validated cryptographic modules whenever they are technically feasible and reasonable.
+
+| Control | Name |
+| --- | --- |
+| [CMU-CSO-CAT](cryptographic-module-use/cmu-cso-cat.mdx) | Configuration of Agency Tenants |
+| [CMU-CSO-CMD](cryptographic-module-use/cmu-cso-cmd.mdx) | Cryptographic Module Documentation |
+| [CMU-CSO-UVM](cryptographic-module-use/cmu-cso-uvm.mdx) | Using Validated Cryptographic Modules |
+
+</details>
+
+<a id="certification-package-overview"></a>
+
+<details>
+<summary>Certification Package Overview</summary>
+
+The Certification Package Overview rules outline the expectations for a simple overview of the cloud service offering that must be included within a FedRAMP Certification Package. This overview replaces the historically required base System Security Plan for FedRAMP Rev5 and is intended to provide a clear, concise, and consistent summary of the offering and the information included in the package to help customers understand the offering at a high level.
+
+| Control | Name |
+| --- | --- |
+| [CPO-CSO-MTD](certification-package-overview/cpo-cso-mtd.mdx) | Certification Package Overview Metadata |
+| [CPO-CSO-OSA](certification-package-overview/cpo-cso-osa.mdx) | Overall Summary of Assessment in Certification Package |
+| [CPO-CSO-OVR](certification-package-overview/cpo-cso-ovr.mdx) | Overview of the Cloud Service Offering |
+| [CPO-CSX-CPM](certification-package-overview/cpo-csx-cpm.mdx) | Certification Package Maintenance for 20x |
+
+</details>
+
+<a id="fedramp-certification"></a>
+
+<details>
+<summary>FedRAMP Certification</summary>
+
+This ruleset explains how cloud service offerings obtain and maintain FedRAMP Certification across certification classes and paths.
+
+| Control | Name |
+| --- | --- |
+| [FRC-APP-AFC](fedramp-certification/frc-app-afc.mdx) | Applying for FedRAMP Certification |
+| [FRC-APP-FCP](fedramp-certification/frc-app-fcp.mdx) | Fresh FedRAMP Certification Package |
+| [FRC-APP-FIA](fedramp-certification/frc-app-fia.mdx) | Fresh Independent Assessment |
+| [FRC-APP-MLF](fedramp-certification/frc-app-mlf.mdx) | Marketplace Listing First |
+| [FRC-APP-NTP](fedramp-certification/frc-app-ntp.mdx) | No Third-Party Applicants |
+| [FRC-APP-USA](fedramp-certification/frc-app-usa.mdx) | Updating Stale Assessments |
+| [FRC-CCL-DCC](fedramp-certification/frc-ccl-dcc.mdx) | Downgrading Certification Class |
+| [FRC-CCL-DNP](fedramp-certification/frc-ccl-dnp.mdx) | Downgrade Notification Period |
+| [FRC-CCL-UCC](fedramp-certification/frc-ccl-ucc.mdx) | Upgrading Certification Class |
+| [FRC-CLA-ASF](fedramp-certification/frc-cla-asf.mdx) | Approved Alternative Security Frameworks |
+| [FRC-CLA-EAM](fedramp-certification/frc-cla-eam.mdx) | External Assessment Materials |
+| [FRC-CLA-KSI](fedramp-certification/frc-cla-ksi.mdx) | Class A Key Security Indicators |
+| [FRC-CSO-FCP](fedramp-certification/frc-cso-fcp.mdx) | FedRAMP Certification Profile |
+| [FRC-CSO-JSN](fedramp-certification/frc-cso-jsn.mdx) | FedRAMP JSON Schemas |
+| [FRC-CSO-MRA](fedramp-certification/frc-cso-mra.mdx) | Maintain Responsibility and Accountability |
+| [FRC-CSO-PKG](fedramp-certification/frc-cso-pkg.mdx) | FedRAMP Certification Package |
+| [FRC-CSO-POP](fedramp-certification/frc-cso-pop.mdx) | Pick One Program Certification Type |
+| [FRC-CSX-MAS](fedramp-certification/frc-csx-mas.mdx) | Application within MAS |
+| [FRC-CSX-VVK](fedramp-certification/frc-csx-vvk.mdx) | Automated Verification and Validation of Key Security Indicators |
+| [FRC-CSX-VVR](fedramp-certification/frc-csx-vvr.mdx) | Automated Verification and Validation of FedRAMP Rules |
+
+</details>
+
+<a id="incident-evaluation-and-communication"></a>
+
+<details>
+<summary>Incident Evaluation and Communication</summary>
+
+The Incident Evaluation and Communication rules explain how providers must communicate incident information to FedRAMP and government customers when they are affected by an incident or likely to be affected by an incident.
+
+| Control | Name |
+| --- | --- |
+| [IEC-CSO-AIR](incident-evaluation-and-communication/iec-cso-air.mdx) | Automated Incident Reporting |
+| [IEC-CSO-DPR](incident-evaluation-and-communication/iec-cso-dpr.mdx) | Default PAIN Rating |
+| [IEC-CSO-EFI](incident-evaluation-and-communication/iec-cso-efi.mdx) | Estimate Federal Impact |
+| [IEC-CSO-EFR](incident-evaluation-and-communication/iec-cso-efr.mdx) | Evaluate FedRAMP Reportability |
+| [IEC-CSO-FIR](incident-evaluation-and-communication/iec-cso-fir.mdx) | Final Incident Report |
+| [IEC-CSO-IIR](incident-evaluation-and-communication/iec-cso-iir.mdx) | Initial Incident Report |
+| [IEC-CSO-OIR](incident-evaluation-and-communication/iec-cso-oir.mdx) | Ongoing Incident Reports |
+| [IEC-FRP-ORV](incident-evaluation-and-communication/iec-frp-orv.mdx) | Ongoing Review |
+
+</details>
+
+<a id="independent-verification-and-validation"></a>
+
+<details>
+<summary>Independent Verification and Validation</summary>
+
+This ruleset explains the expectations for independent verification and validation assessments.
+
+| Control | Name |
+| --- | --- |
+| [IVV-CSO-DUS](independent-verification-and-validation/ivv-cso-dus.mdx) | Document Use of Representative Samples |
+| [IVV-CSO-FIA](independent-verification-and-validation/ivv-cso-fia.mdx) | FedRAMP Independent Assessments |
+| [IVV-CSO-ICP](independent-verification-and-validation/ivv-cso-icp.mdx) | Inclusion in Certification Package |
+| [IVV-CSO-RAA](independent-verification-and-validation/ivv-cso-raa.mdx) | Receiving Assessor Advice |
+| [IVV-CSO-SEE](independent-verification-and-validation/ivv-cso-see.mdx) | Supply Evidence of Effectiveness |
+| [IVV-CSO-SEI](independent-verification-and-validation/ivv-cso-sei.mdx) | Supply Evidence of Implementation |
+| [IVV-CSO-STE](independent-verification-and-validation/ivv-cso-ste.mdx) | Supply Technical Explanations |
+| [IVV-CSO-USR](independent-verification-and-validation/ivv-cso-usr.mdx) | Use Representative Samples |
+| [IVV-CSX-AIA](independent-verification-and-validation/ivv-csx-aia.mdx) | Annual Independent Assessments for 20x |
+| [IVV-IAS-EPX](independent-verification-and-validation/ivv-ias-epx.mdx) | Engage Provider Experts |
+| [IVV-IAS-OSA](independent-verification-and-validation/ivv-ias-osa.mdx) | Overall Summary of Assessment |
+| [IVV-IAS-SHA](independent-verification-and-validation/ivv-ias-sha.mdx) | Sharing Advice |
+| [IVV-IAS-SUM](independent-verification-and-validation/ivv-ias-sum.mdx) | Assessment Summary |
+| [IVV-IAS-VEF](independent-verification-and-validation/ivv-ias-vef.mdx) | Validate Effectiveness |
+| [IVV-IAS-VIM](independent-verification-and-validation/ivv-ias-vim.mdx) | Verify Implementation |
+| [IVV-IAS-VIP](independent-verification-and-validation/ivv-ias-vip.mdx) | Verify Inclusion in Certification Package |
+
+</details>
+
+<a id="key-security-indicators"></a>
+
+<details>
+<summary>Key Security Indicators</summary>
+
+| Control | Name |
+| --- | --- |
+| [KSI-CED-RAT](key-security-indicators/ksi-ced-rat.mdx) | Reviewing All Training |
+| [KSI-CMT-LMC](key-security-indicators/ksi-cmt-lmc.mdx) | Logging Changes |
+| [KSI-CMT-RMV](key-security-indicators/ksi-cmt-rmv.mdx) | Redeploying vs Modifying |
+| [KSI-CMT-RVP](key-security-indicators/ksi-cmt-rvp.mdx) | Reviewing Change Procedures |
+| [KSI-CMT-VTD](key-security-indicators/ksi-cmt-vtd.mdx) | Validating Throughout Deployment |
+| [KSI-CNA-DFP](key-security-indicators/ksi-cna-dfp.mdx) | Defining Functionality and Privileges |
+| [KSI-CNA-EIS](key-security-indicators/ksi-cna-eis.mdx) | Enforcing Intended State |
+| [KSI-CNA-IBP](key-security-indicators/ksi-cna-ibp.mdx) | Implementing Best Practices |
+| [KSI-CNA-MAT](key-security-indicators/ksi-cna-mat.mdx) | Minimizing Attack Surface |
+| [KSI-CNA-OFA](key-security-indicators/ksi-cna-ofa.mdx) | Optimizing for Availability |
+| [KSI-CNA-RNT](key-security-indicators/ksi-cna-rnt.mdx) | Restricting Network Traffic |
+| [KSI-CNA-RVP](key-security-indicators/ksi-cna-rvp.mdx) | Reviewing Protections |
+| [KSI-CNA-ULN](key-security-indicators/ksi-cna-uln.mdx) | Using Logical Networking |
+| [KSI-IAM-AAM](key-security-indicators/ksi-iam-aam.mdx) | Automating Account Management |
+| [KSI-IAM-APM](key-security-indicators/ksi-iam-apm.mdx) | Adopting Passwordless Methods |
+| [KSI-IAM-ELP](key-security-indicators/ksi-iam-elp.mdx) | Ensuring Least Privilege |
+| [KSI-IAM-JIT](key-security-indicators/ksi-iam-jit.mdx) | Authorizing Just-in-Time |
+| [KSI-IAM-SNU](key-security-indicators/ksi-iam-snu.mdx) | Securing Non-User Authentication |
+| [KSI-IAM-SUS](key-security-indicators/ksi-iam-sus.mdx) | Responding to Suspicious Activity |
+| [KSI-INR-AAR](key-security-indicators/ksi-inr-aar.mdx) | Generating After Action Reports |
+| [KSI-INR-RIR](key-security-indicators/ksi-inr-rir.mdx) | Reviewing Incident Response Procedures |
+| [KSI-INR-RPI](key-security-indicators/ksi-inr-rpi.mdx) | Reviewing Past Incidents |
+| [KSI-MLA-ALA](key-security-indicators/ksi-mla-ala.mdx) | Authorizing Log Access |
+| [KSI-MLA-EVC](key-security-indicators/ksi-mla-evc.mdx) | Evaluating Configurations |
+| [KSI-MLA-LET](key-security-indicators/ksi-mla-let.mdx) | Logging Event Types |
+| [KSI-MLA-OSM](key-security-indicators/ksi-mla-osm.mdx) | Operating SIEM Capability |
+| [KSI-MLA-RVL](key-security-indicators/ksi-mla-rvl.mdx) | Reviewing Logs |
+| [KSI-PIY-GIV](key-security-indicators/ksi-piy-giv.mdx) | Generating Inventories |
+| [KSI-PIY-RES](key-security-indicators/ksi-piy-res.mdx) | Reviewing Executive Support |
+| [KSI-PIY-RIS](key-security-indicators/ksi-piy-ris.mdx) | Reviewing Investments in Security |
+| [KSI-PIY-RSD](key-security-indicators/ksi-piy-rsd.mdx) | Reviewing Security in the SDLC |
+| [KSI-PIY-RVD](key-security-indicators/ksi-piy-rvd.mdx) | Reviewing Vulnerability Disclosures |
+| [KSI-RPL-ABO](key-security-indicators/ksi-rpl-abo.mdx) | Aligning Backups with Objectives |
+| [KSI-RPL-ARP](key-security-indicators/ksi-rpl-arp.mdx) | Aligning Recovery Plan |
+| [KSI-RPL-RRO](key-security-indicators/ksi-rpl-rro.mdx) | Reviewing Recovery Objectives |
+| [KSI-RPL-TRC](key-security-indicators/ksi-rpl-trc.mdx) | Testing Recovery Capabilities |
+| [KSI-SCR-MIT](key-security-indicators/ksi-scr-mit.mdx) | Mitigating Supply Chain Risk |
+| [KSI-SCR-MON](key-security-indicators/ksi-scr-mon.mdx) | Monitoring Supply Chain Risk |
+| [KSI-SVC-ACM](key-security-indicators/ksi-svc-acm.mdx) | Automating Configuration Management |
+| [KSI-SVC-ASM](key-security-indicators/ksi-svc-asm.mdx) | Automating Secret Management |
+| [KSI-SVC-EIS](key-security-indicators/ksi-svc-eis.mdx) | Evaluating and Improving Security |
+| [KSI-SVC-PRR](key-security-indicators/ksi-svc-prr.mdx) | Preventing Residual Risk |
+| [KSI-SVC-RUD](key-security-indicators/ksi-svc-rud.mdx) | Removing Unwanted Data |
+| [KSI-SVC-SIN](key-security-indicators/ksi-svc-sin.mdx) | Securing Information |
+| [KSI-SVC-VCM](key-security-indicators/ksi-svc-vcm.mdx) | Validating Communications |
+| [KSI-SVC-VRI](key-security-indicators/ksi-svc-vri.mdx) | Validating Resource Integrity |
+
+</details>
+
+<a id="minimum-assessment-scope"></a>
+
+<details>
+<summary>Minimum Assessment Scope</summary>
+
+The Minimum Assessment Scope rules help providers define assessment boundaries narrowly enough to avoid unnecessary review of components that do not affect the offering's security. These rules still ensure the assessment includes the resources and connections needed to understand the offering's confidentiality, integrity, and availability.
+
+| Control | Name |
+| --- | --- |
+| [MAS-CSO-FLO](minimum-assessment-scope/mas-cso-flo.mdx) | Information Flows and Security Categories |
+| [MAS-CSO-IIR](minimum-assessment-scope/mas-cso-iir.mdx) | Identify Information Resources |
+| [MAS-CSO-MDI](minimum-assessment-scope/mas-cso-mdi.mdx) | Metadata Inclusion |
+| [MAS-CSO-SUP](minimum-assessment-scope/mas-cso-sup.mdx) | Supplemental Information |
+| [MAS-CSO-TPR](minimum-assessment-scope/mas-cso-tpr.mdx) | Third-Party Information Resources |
+
+</details>
+
+<a id="marketplace-listing"></a>
+
+<details>
+<summary>Marketplace Listing</summary>
+
+The Marketplace Listing rules define how FedRAMP decides which cloud service offerings, assessors, and advisors may be listed in the FedRAMP Marketplace. These rules help agencies and other customers rely on the Marketplace as a consistent source of eligible services and supporting organizations, while requiring listed organizations to supply accurate, accessible, and machine-readable information.
+
+| Control | Name |
+| --- | --- |
+| [MKT-CAS-LRQ](marketplace-listing/mkt-cas-lrq.mdx) | Listing Requests for Advisors |
+| [MKT-CAS-RFR](marketplace-listing/mkt-cas-rfr.mdx) | Advisor Responses to FedRAMP |
+| [MKT-CAS-WEB](marketplace-listing/mkt-cas-web.mdx) | Website Requirements for Advisors |
+| [MKT-CSO-MLR](marketplace-listing/mkt-cso-mlr.mdx) | Marketplace Listing Requirements |
+| [MKT-CSO-PML](marketplace-listing/mkt-cso-pml.mdx) | Provider Marketplace Listing Requests |
+| [MKT-FRP-SOF](marketplace-listing/mkt-frp-sof.mdx) | Scope of FedRAMP |
+| [MKT-IAS-LRQ](marketplace-listing/mkt-ias-lrq.mdx) | Listing Requests for Assessors |
+| [MKT-IAS-OFR](marketplace-listing/mkt-ias-ofr.mdx) | Only FedRAMP Recognized Assessors |
+| [MKT-IAS-WEB](marketplace-listing/mkt-ias-web.mdx) | Website Requirements for Assessors |
+| [MKT-IIP-AGU](marketplace-listing/mkt-iip-agu.mdx) | Agency Use Cases |
+| [MKT-IIP-DCP](marketplace-listing/mkt-iip-dcp.mdx) | Demonstrating Continuous Progress |
+| [MKT-IIP-DLA](marketplace-listing/mkt-iip-dla.mdx) | Deadline for Assessment |
+
+</details>
+
+<a id="fedramp-recognition-of-independent-assessment-services"></a>
+
+<details>
+<summary>FedRAMP Recognition of Independent Assessment Services</summary>
+
+The FedRAMP Recognition of independent assessment services rules explain the requirements for assessors to obtain and maintain FedRAMP Recognition in order to support the FedRAMP Certification process.
+
+| Control | Name |
+| --- | --- |
+| [REC-FRP-DRD](fedramp-recognition-of-independent-assessment-services/rec-frp-drd.mdx) | Double Revocation Disqualification |
+| [REC-FRP-FOC](fedramp-recognition-of-independent-assessment-services/rec-frp-foc.mdx) | Foreign Ownership Collection |
+| [REC-FRP-RAO](fedramp-recognition-of-independent-assessment-services/rec-frp-rao.mdx) | Recognized Assessors Only |
+| [REC-IAS-ACC](fedramp-recognition-of-independent-assessment-services/rec-ias-acc.mdx) | A2LA Accreditation |
+| [REC-IAS-ADA](fedramp-recognition-of-independent-assessment-services/rec-ias-ada.mdx) | Actually Do Assessments |
+| [REC-IAS-AFI](fedramp-recognition-of-independent-assessment-services/rec-ias-afi.mdx) | Annual Foreign Interest Reports |
+| [REC-IAS-ANR](fedramp-recognition-of-independent-assessment-services/rec-ias-anr.mdx) | Annual Surveillance Assessment |
+| [REC-IAS-CAP](fedramp-recognition-of-independent-assessment-services/rec-ias-cap.mdx) | Corrective Action Plan |
+| [REC-IAS-CFI](fedramp-recognition-of-independent-assessment-services/rec-ias-cfi.mdx) | Changes in Foreign Interest |
+| [REC-IAS-INV](fedramp-recognition-of-independent-assessment-services/rec-ias-inv.mdx) | Invalid Deliverables |
+| [REC-IAS-PSC](fedramp-recognition-of-independent-assessment-services/rec-ias-psc.mdx) | Policy and Standards Compliance |
+| [REC-IAS-PST](fedramp-recognition-of-independent-assessment-services/rec-ias-pst.mdx) | Performance Standards |
+| [REC-IAS-RAR](fedramp-recognition-of-independent-assessment-services/rec-ias-rar.mdx) | Re-entry after Revocation |
+| [REC-IAS-RAS](fedramp-recognition-of-independent-assessment-services/rec-ias-ras.mdx) | Full A2LA Reassessment |
+| [REC-IAS-RQU](fedramp-recognition-of-independent-assessment-services/rec-ias-rqu.mdx) | Roles and Qualifications |
+| [REC-IAS-SEP](fedramp-recognition-of-independent-assessment-services/rec-ias-sep.mdx) | Advisory Separation |
+
+</details>
+
+<a id="secure-configuration-guide"></a>
+
+<details>
+<summary>Secure Configuration Guide</summary>
+
+The Secure Configuration Guide rules help agencies and other customers understand how to configure a cloud service offering securely. These rules require providers to clearly explain the security impact of common settings so customers can make informed configuration choices.
+
+| Control | Name |
+| --- | --- |
+| [SCG-CSO-AUP](secure-configuration-guide/scg-cso-aup.mdx) | Use Instructions |
+| [SCG-CSO-PUB](secure-configuration-guide/scg-cso-pub.mdx) | Public Secure Configuration Guidance |
+| [SCG-CSO-RSC](secure-configuration-guide/scg-cso-rsc.mdx) | Recommended Secure Configuration |
+| [SCG-CSO-SDF](secure-configuration-guide/scg-cso-sdf.mdx) | Secure Defaults |
+| [SCG-ENH-API](secure-configuration-guide/scg-enh-api.mdx) | API Capability |
+| [SCG-ENH-CMP](secure-configuration-guide/scg-enh-cmp.mdx) | Comparison Capability |
+| [SCG-ENH-EXP](secure-configuration-guide/scg-enh-exp.mdx) | Export Capability |
+| [SCG-ENH-MRG](secure-configuration-guide/scg-enh-mrg.mdx) | Machine-Readable Guidance |
+| [SCG-ENH-VRH](secure-configuration-guide/scg-enh-vrh.mdx) | Versioning and Release History |
+
+</details>
+
+<a id="significant-change-notification"></a>
+
+<details>
+<summary>Significant Change Notification</summary>
+
+The Significant Change Notification rules supply a simple framework allowing providers to make significant changes to their own products while keeping agency customers in the loop. These rules organize significant changes into clear categories so agencies can understand the expected risk and make authorization decisions accordingly.
+
+| Control | Name |
+| --- | --- |
+| [SCN-ADP-NTF](significant-change-notification/scn-adp-ntf.mdx) | Notification Requirements |
+| [SCN-CSO-ARI](significant-change-notification/scn-cso-ari.mdx) | Additional Relevant Information |
+| [SCN-CSO-EMG](significant-change-notification/scn-cso-emg.mdx) | Emergency Changes |
+| [SCN-CSO-EVA](significant-change-notification/scn-cso-eva.mdx) | Evaluate Changes |
+| [SCN-CSO-HIS](significant-change-notification/scn-cso-his.mdx) | Historical Notifications |
+| [SCN-CSO-HRM](significant-change-notification/scn-cso-hrm.mdx) | Human and Machine-Readable Notifications |
+| [SCN-CSO-INF](significant-change-notification/scn-cso-inf.mdx) | Required Information |
+| [SCN-CSO-MAR](significant-change-notification/scn-cso-mar.mdx) | Maintain Audit Records |
+| [SCN-CSO-NOM](significant-change-notification/scn-cso-nom.mdx) | Notification Mechanisms |
+| [SCN-FRP-CAP](significant-change-notification/scn-frp-cap.mdx) | Corrective Action Plan Conditions |
+| [SCN-RTR-NNR](significant-change-notification/scn-rtr-nnr.mdx) | No Notification Requirements |
+| [SCN-TRF-NAF](significant-change-notification/scn-trf-naf.mdx) | Notification After Finishing |
+| [SCN-TRF-NAV](significant-change-notification/scn-trf-nav.mdx) | Notification After Verification |
+| [SCN-TRF-NFP](significant-change-notification/scn-trf-nfp.mdx) | Notification of Final Plans |
+| [SCN-TRF-NIP](significant-change-notification/scn-trf-nip.mdx) | Notification of Initial Plans |
+| [SCN-TRF-TPR](significant-change-notification/scn-trf-tpr.mdx) | Third-Party Review |
+| [SCN-TRF-UPD](significant-change-notification/scn-trf-upd.mdx) | Update Documentation |
+
+</details>
+
+<a id="security-decision-record"></a>
+
+<details>
+<summary>Security Decision Record</summary>
+
+The Security Decision Record replaced a traditional System Security Plan with a persistently maintained, verified, and validated record of the security decisions made by the cloud service provider over the lifecycle of their cloud service offering.
+
+| Control | Name |
+| --- | --- |
+| [SDR-CSO-FRR](security-decision-record/sdr-cso-frr.mdx) | FedRAMP Rules |
+| [SDR-CSO-MTD](security-decision-record/sdr-cso-mtd.mdx) | Security Decision Record Metadata |
+| [SDR-CSX-KMT](security-decision-record/sdr-csx-kmt.mdx) | Key Security Indicator Metrics |
+| [SDR-CSX-KSI](security-decision-record/sdr-csx-ksi.mdx) | Key Security Indicators |
+
+</details>
+
+<a id="vulnerability-detection-and-response"></a>
+
+<details>
+<summary>Vulnerability Detection and Response</summary>
+
+The Vulnerability Detection and Response rules require providers to continuously identify, analyze, prioritize, mitigate, and remediate vulnerabilities and related exposures through automated systems. These rules give providers flexibility in implementation while ensuring agencies receive the information needed to support ongoing authorization decisions.
+
+| Control | Name |
+| --- | --- |
+| [VDR-CSO-ADT](vulnerability-detection-and-response/vdr-cso-adt.mdx) | Automate Detection |
+| [VDR-CSO-AKE](vulnerability-detection-and-response/vdr-cso-ake.mdx) | Avoid KEVs |
+| [VDR-CSO-DAC](vulnerability-detection-and-response/vdr-cso-dac.mdx) | Detect After Changes |
+| [VDR-CSO-DET](vulnerability-detection-and-response/vdr-cso-det.mdx) | Vulnerability Detection |
+| [VDR-CSO-DFR](vulnerability-detection-and-response/vdr-cso-dfr.mdx) | Design For Resilience |
+| [VDR-CSO-FAV](vulnerability-detection-and-response/vdr-cso-fav.mdx) | Failures Are Vulnerabilities |
+| [VDR-CSO-MSP](vulnerability-detection-and-response/vdr-cso-msp.mdx) | Maintain Security |
+| [VDR-CSO-RES](vulnerability-detection-and-response/vdr-cso-res.mdx) | Vulnerability Response |
+| [VDR-CSO-SIR](vulnerability-detection-and-response/vdr-cso-sir.mdx) | Sampling |
+| [VDR-TFR-KEV](vulnerability-detection-and-response/vdr-tfr-kev.mdx) | Remediate KEVs |
+| [VDR-TFR-MVX](vulnerability-detection-and-response/vdr-tfr-mvx.mdx) | Persistent Machine Verification and Validation for 20x |
+| [VDR-TFR-NMV](vulnerability-detection-and-response/vdr-tfr-nmv.mdx) | Non-Machine Verification and Validation |
+| [VDR-TFR-PCD](vulnerability-detection-and-response/vdr-tfr-pcd.mdx) | Persistently Complete Detection |
+| [VDR-TFR-PDD](vulnerability-detection-and-response/vdr-tfr-pdd.mdx) | Persistent Drift Detection |
+| [VDR-TFR-PSD](vulnerability-detection-and-response/vdr-tfr-psd.mdx) | Persistent Sample Detection |
+| [VDR-TFR-PVR](vulnerability-detection-and-response/vdr-tfr-pvr.mdx) | Mitigation and Remediation Expectations |
+| [VDR-TFR-RMN](vulnerability-detection-and-response/vdr-tfr-rmn.mdx) | Remaining Vulnerabilities |
+
+</details>
+
+<a id="vulnerability-evaluation-and-reporting"></a>
+
+<details>
+<summary>Vulnerability Evaluation and Reporting</summary>
+
+The Vulnerability Evaluation and Reporting rules require cloud service providers to determine when vulnerabilities are likely to impact federal customers and report the status of such vulnerabilities to all necessary parties.
+
+| Control | Name |
+| --- | --- |
+| [VER-AGM-MAP](vulnerability-evaluation-and-reporting/ver-agm-map.mdx) | Maintain Agency Plans of Action and Milestones |
+| [VER-AGM-RVR](vulnerability-evaluation-and-reporting/ver-agm-rvr.mdx) | Review Vulnerability Reports |
+| [VER-EVA-AIA](vulnerability-evaluation-and-reporting/ver-eva-aia.mdx) | Assume It's Automatable |
+| [VER-EVA-EFA](vulnerability-evaluation-and-reporting/ver-eva-efa.mdx) | Evaluation Factors |
+| [VER-EVA-EFP](vulnerability-evaluation-and-reporting/ver-eva-efp.mdx) | Evaluate False Positives |
+| [VER-EVA-EIR](vulnerability-evaluation-and-reporting/ver-eva-eir.mdx) | Evaluate Internet-Reachability |
+| [VER-EVA-ELX](vulnerability-evaluation-and-reporting/ver-eva-elx.mdx) | Evaluate Exploitability |
+| [VER-EVA-EPA](vulnerability-evaluation-and-reporting/ver-eva-epa.mdx) | Estimate Potential Agency Impact |
+| [VER-EVA-GRV](vulnerability-evaluation-and-reporting/ver-eva-grv.mdx) | Group Vulnerabilities |
+| [VER-FRP-ADV](vulnerability-evaluation-and-reporting/ver-frp-adv.mdx) | Sensitive Details |
+| [VER-FRP-ARP](vulnerability-evaluation-and-reporting/ver-frp-arp.mdx) | Additional Requirements |
+| [VER-RPT-AVI](vulnerability-evaluation-and-reporting/ver-rpt-avi.mdx) | Accepted Vulnerability Info |
+| [VER-RPT-HLO](vulnerability-evaluation-and-reporting/ver-rpt-hlo.mdx) | High-Level Overviews |
+| [VER-RPT-NID](vulnerability-evaluation-and-reporting/ver-rpt-nid.mdx) | Responsible Disclosure |
+| [VER-RPT-PER](vulnerability-evaluation-and-reporting/ver-rpt-per.mdx) | Persistent Reporting |
+| [VER-RPT-RPD](vulnerability-evaluation-and-reporting/ver-rpt-rpd.mdx) | Responsible Public Disclosure |
+| [VER-RPT-VDT](vulnerability-evaluation-and-reporting/ver-rpt-vdt.mdx) | Vulnerability Details |
+| [VER-TFR-EVU](vulnerability-evaluation-and-reporting/ver-tfr-evu.mdx) | Evaluate Vulnerabilities Quickly |
+| [VER-TFR-IRI](vulnerability-evaluation-and-reporting/ver-tfr-iri.mdx) | Internet-Reachable Incidents |
+| [VER-TFR-MAV](vulnerability-evaluation-and-reporting/ver-tfr-mav.mdx) | Mark Accepted Vulnerabilities |
+| [VER-TFR-MHR](vulnerability-evaluation-and-reporting/ver-tfr-mhr.mdx) | Monthly Activity Report |
+| [VER-TFR-MRH](vulnerability-evaluation-and-reporting/ver-tfr-mrh.mdx) | Historical Activity |
+| [VER-TFR-NRI](vulnerability-evaluation-and-reporting/ver-tfr-nri.mdx) | Non-Internet-Reachable Incidents |
+
+</details>
+
+## Definitions
+
+| Term | Category | Definition |
+| --- | --- | --- |
+| All Affected Parties | Stakeholder | All federal entities whose interests are affected directly or are likely to be affected directly in the event of a vulnerability or incident related to federal customer data. This always includes FedRAMP and directly impacted federal customer agencies. |
+| Accepted Vulnerability | Vulnerability | A vulnerability that the provider does not intend to fully mitigate or remediate, OR that has not or will not be fully mitigated or remediated within the maximum overdue period in FedRAMP Vulnerability Detection and Response rules. |
+| Adaptive Change | Significant Changes | A type of significant change that does not routinely recur and does not introduce substantive potential security risks that need to be assessed in depth.<br/><br/>Adaptive changes typically require careful planning that focuses on engineering execution instead of customer adoption, can be verified with minor changes to existing automated validation procedures, and do not require large changes to operational procedures, deployment plans, or documentation. |
+| Advisor | Stakeholder | An entity that helps a provider understand, prepare for, or maintain FedRAMP Certification without replacing the provider's responsibility or the assessor's independence. |
+| Agency | Stakeholder | Has the meaning given in 44 U.S. Code § 3502 (1), which is "any executive department, military department, Government corporation, Government controlled corporation, or other establishment in the executive branch of the Government (including the Executive Office of the President), or any independent regulatory agency, but does not include—(A) the Government Accountability Office; (B) Federal Election Commission; (C) the governments of the District of Columbia and of the territories and possessions of the United States, and their various subdivisions; or (D) Government-owned contractor-operated facilities, including laboratories engaged in national defense research and production activities."<br/><br/>[44 U.S. Code § 3502 (1)](https://www.govinfo.gov/app/details/USCODE-2023-title44/USCODE-2023-title44-chap35-subchapI-sec3502) |
+| All Necessary Assessors | Stakeholder | All entities who participate in the FedRAMP assessment of a cloud service offering in the context of a FedRAMP Certification. This always includes FedRAMP and any FedRAMP Recognized independent assessor contracted by a provider to perform a FedRAMP assessment. |
+| All Necessary Parties | Stakeholder | All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications. This always includes FedRAMP and any agency customer who is using the cloud service offering, but may include additional parties depending on agreements made by the cloud service provider (such as consultants or independent assessors). Potential agency customers or third-party cloud service providers should also be included in most cases but this is not a mandatory requirement under FedRAMP because the cloud service provider may choose who they wish to do business with. |
+| Artifacts | Certification | Security-related materials that supply information regarding or evidence of functions, policies, decisions, procedures, operations, or other such activities, for the purposes of obtaining and maintaining a FedRAMP Certification. All such artifacts are considered FedRAMP Certification Data and are included in the FedRAMP Certification Package. |
+| Assessor | Stakeholder | An assessor that performs assessment, verification, or validation activities for a cloud service offering seeking to obtain or maintain FedRAMP Certification; FedRAMP is the final assessor for FedRAMP Certification, but FedRAMP Recognized independent assessment services are typically also utilized.<br/><br/>FedRAMP has transitioned from using the historical term "Third-Party Assessment Organization (3PAO)" to align with the explicit terminology used in the FedRAMP Authorization Act and to avoid the confusion caused when the same organizations provide both assessment and advisory services to different customers while being referred to as a 3PAO. |
+| Certification Class Change | Significant Changes | A type of significant change that is likely to change the FedRAMP Certification class for the entire cloud service offering (e.g. from Class B to Class C or from Class D to Class C). |
+| Certification Class | Certification | The category of assurance that a cloud service offering supplies to federal government customers following FedRAMP Practices, increasing from minimal assurance at Class A to significant assurance at Class D; currently available categories are Class A, B, C, or D. |
+| Certification Profile | Certification | The combination of a FedRAMP Certification Type (Rev5 or 20x), FedRAMP Certification Path (Program or Agency), and FedRAMP Certification Class (A, B, C, or D) for a cloud service offering. |
+| Certification Path | Certification | The underlying source of the FedRAMP Certification, either from a federal agency sponsored authorization to operate or directly from FedRAMP itself. The agency path is a legacy path that is only available for FedRAMP Rev5 and still requires review and approval from FedRAMP. |
+| Certification Data | Certification | The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.<br/><br/>In FedRAMP documentation, certification data always refers to FedRAMP Certification Data unless otherwise specified. |
+| Certification Package | Certification | Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."<br/><br/>In FedRAMP documentation, certification package always refers to a FedRAMP Certification Package unless otherwise specified.<br/><br/>[44 USC § 3607 (b)(8)](https://fedramp.gov/2026/authority/law/#b-additional-definitions) |
+| Cloud Service Offering |  | A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.<br/><br/>The FedRAMP Minimum Assessment Scope defines the full scope of the cloud service offering from the perspective of a FedRAMP Certification. |
+| Certification Type | Certification | The form of assurance that a cloud service offering supplies to federal government customers following FedRAMP Practices, either Rev5 or 20x. Rev5 follows a legacy approach based primarily on documented plans while 20x follows a modern approach based primarily on measured outcomes. |
+| Debilitating Customer Effect | Customer Effect | An unwanted customer effect that interrupts use of the cloud service for most users or compromises the integrity or confidentiality of most federal customer data. If the adverse customer effect is unknown then it should be treated as if it is debilitating until proven otherwise. |
+| Disruptive Customer Effect | Customer Effect | An unwanted customer effect that interrupts use of the cloud service for many users for less than 24 hours, or that compromises the integrity or confidentiality of large amounts or many types of federal customer data. |
+| Drift |  | Changes to information resources that cause deviations from the intended and assessed state; common forms of drift include changes to configurations, deployed software, privileges, running processes, and availability. |
+| Deterministic Telemetry |  | Verifiable data collected directly from an authoritative source that represents a factual and reproducible observation of the attributes of a system such as the system's state, configuration, or behavior.<br/><br/>Probabilistic inferences, generative outputs, or predictive assessments such as those produced using generative transformer models (commonly referred to as “Generative AI”) do not constitute a factual record of the system state and must not be used to generate deterministic telemetry. |
+| Federal Customer Data |  | All electronic information, content, and materials that an agency or its authorized users upload, store, or otherwise supply to a cloud service for processing or storage. This does NOT include account information, service metadata, analytics, telemetry, or other similar metadata generated by the cloud service provider.<br/><br/>In the context of FedRAMP Certification, "federal customer data" ONLY ever refers to data owned by federal agency customers. Agreements and contracts with specific agencies may require providers to protect additional data or even transfer ownership of telemetry or usage data to the agency; always consult a lawyer that is familiar with company agreements and contracts when determining the scope of federal customer data. |
+| FedRAMP Certification Report | Certification | A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package. |
+| FedRAMP Certified | Certification | The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.<br/><br/>FedRAMP uses "FedRAMP Certified" as the current program term for cloud service offerings that satisfy the statutory concept of FedRAMP authorization. |
+| FedRAMP Independent Assessment |  | An independent verification and validation assessment, performed by a FedRAMP Recognized independent assessment service or FedRAMP following FedRAMP rules. These assessments are typically first performed to obtain an initial FedRAMP Certification then repeated on an annual basis to maintain FedRAMP Certification. |
+| Final Incident Report (FIR) | Incident | A final report after recovery from an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules. |
+| Fully Mitigated Vulnerability | Vulnerability | A vulnerability where the likelihood of exploitation or Potential Agency Impact N-rating has been reduced from the original evaluation until either are negligible, but the vulnerability is still detected. |
+| FedRAMP Practices |  | The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc. that are expected to be in place by FedRAMP to demonstrate that information resources are properly protected, expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules. |
+| False Positive Vulnerability | Vulnerability | A detected vulnerability that is not actually present in an exploitable state in the information resource<br/><br/>This includes situations where vulnerable software or code exist on a machine-based information resource but are not loaded, running, or otherwise in an operating state required for exploitation.<br/><br/>This only applies if the vulnerability is not and was not present; a remediated vulnerability or a fully mitigated vulnerability cannot also be a false positive vulnerability. |
+| FedRAMP Recognized |  | The status of independent assessment services that are recognized by FedRAMP to perform assessment activities on behalf of FedRAMP for cloud service offerings seeking to obtain or maintain FedRAMP Certification. |
+| FedRAMP Reportable Incident | Incident | An incident that affects the confidentiality or integrity of federal customer data or is likely to affect the confidentiality or integrity of federal customer data. |
+| FedRAMP Security Inbox |  | An email address that follows the FedRAMP Security Inbox rules. |
+| Handle |  | Has the plain language meaning inclusive of any possible action taken with information, such as access, collect, control, create, display, disclose, disseminate, dispose, maintain, manipulate, process, receive, review, store, transmit, use... etc. |
+| Initial FedRAMP Assessment | Assessment | The first full assessment of a cloud service offering obtaining FedRAMP Certification, coordinated by the provider with all necessary assessors, that results in a FedRAMP Certification. |
+| Initial Incident Report (IIR) | Incident | An initial report about an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules. |
+| Initial Certification | Certification | The first FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices. |
+| Incident | Incident | Has the meaning given in 44 USC § 3552 (b)(2) which is "an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system; or (B) constitutes a violation or imminent threat of violation of law, security policies, security procedures, or acceptable use policies."<br/><br/>[44 USC § 3552 (b)(2)](https://www.govinfo.gov/app/details/USCODE-2024-title44/USCODE-2024-title44-chap35-subchapII-sec3552) |
+| Information Resource | Information Resource | Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.<br/><br/>Information resources are either machine-based or non-machine-based; any requirement or recommendation that references information resources without specifying a type is inclusive of all information resources.<br/><br/>[44 USC § 3502 (6)](https://www.govinfo.gov/app/details/USCODE-2023-title44/USCODE-2023-title44-chap35-subchapI-sec3502) |
+| Internet-Reachable Vulnerability (IRV) | Vulnerability | A vulnerability in a machine-based information resource that might be exploited or otherwise triggered by a payload originating from a source on the public internet.<br/><br/>This includes machine-based information resources that have no direct route to/from the internet but receive payloads or otherwise take action triggered by internet activity.<br/><br/>Internet-reachability applies only to the specific vulnerable machine-based information resources processing the payload.<br/><br/>The opposite of this is a Not Internet-reachable Vulnerability (NIRV). |
+| Known Exploited Vulnerability (KEV) | Vulnerability | Has the meaning given in CISA Binding Operational Directive 26-04, which is any vulnerability identified in CISA's Known Exploited Vulnerabilities catalog.<br/><br/>[CISA BOD 26-04](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) |
+| Likely Exploitable Vulnerability (LEV) | Vulnerability | A vulnerability that is not fully mitigated AND is reachable by a likely threat actor; AND a likely threat actor with knowledge of the vulnerability would likely gain unauthorized access, cause harm, disrupt operations, or otherwise have an undesired adverse impact within the cloud service offering by exploiting the vulnerability.<br/><br/>At the absolute minimum, any vulnerability that an automated unauthenticated system can exploit over the internet is a likely exploitable vulnerability.<br/><br/>The opposite of this is a Not Likely Exploitable Vulnerability (NLEV). |
+| Likely |  | A reasonable degree of probability based on context. |
+| Minimum Assessment Scope |  | The boundary of the assessment and FedRAMP Certification for the cloud service offering, which effectively defines the cloud service offering itself for the purposes of a FedRAMP Certification Package; anything that is not entirely included in the Minimum Assessment Scope is a third-party information resource.<br/><br/>The Minimum Assessment Scope ruleset explains how to determine the Minimum Assessment Scope for a cloud service offering. |
+| MAY | Force of the Rule | The rule is truly optional. Parties SHOULD address such rules in their security documentation by explaining their decisions about how they handle such rules.<br/><br/>This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies. |
+| Machine-Based (Information Resources) | Information Resource | Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.<br/><br/>All other information resources that do not rely on computers are non-machine-based information resources. |
+| Minimal Customer Effect | Customer Effect | An unwanted customer effect that is only noticeable by some users. This includes minor inconveniences such as reduced performance. |
+| Machine-Generated |  | Automatically produced by a computer process, application, or other mechanism without the intervention or manipulation of a human during production. |
+| MUST NOT | Force of the Rule | The rule is an absolute prohibition. Parties MUST meet such rules and address them in their security documentation. Failure to follow the rule is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification.<br/><br/>This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies. |
+| Machine-Readable |  | Has the meaning from 44 U.S. Code § 3502 (18) which is "the term "machine-readable", when used with respect to data, means data in a format that can be easily processed by a computer without human intervention while ensuring no semantic meaning is lost"<br/><br/>[44 U.S. Code § 3502 (18)](https://www.govinfo.gov/app/details/USCODE-2023-title44/USCODE-2023-title44-chap35-subchapI-sec3502) |
+| MUST | Force of the Rule | The rule is an absolute requirement. Parties MUST meet such rules and address them in their security documentation. Failure to follow the rule is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification.<br/><br/>This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies. |
+| Narrow Customer Effect | Customer Effect | An unwanted customer effect that interrupts use of the cloud service for some users for less than 12 hours, or that compromises the integrity or confidentiality of an extremely limited amount and type of federal customer data. |
+| Ongoing Certification Report (OCR) |  | A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules. |
+| Overdue Vulnerability | Vulnerability | A vulnerability that the provider intends to fully mitigate or remediate but has not or will not do so within the time frames recommended or required by FedRAMP. |
+| Ongoing Incident Report (OIR) | Incident | A recurring report about an ongoing incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following the FedRAMP Incident Evaluation and Communication rules. |
+| Ongoing Certification | Certification | The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices. |
+| Privileged Account | Accounts | An account with elevated privileges that enables administrative functions over some aspect of the cloud service offering that may affect the confidentiality, integrity, or availability of information beyond those given to normal users; levels of privilege may vary wildly.<br/><br/>Any references to privileged accounts in FedRAMP materials should be presumed to apply to privileged roles or other similar capabilities that are used to assign privileges to privileged accounts. |
+| Potential Agency Impact |  | The estimated cumulative effect of unauthorized access, disruption, harm, or other adverse impacts to all agencies using the cloud service that are likely to result from security incidents or the exploitation of vulnerabilities in the cloud service offering; as estimated following appropriate FedRAMP rules to calculate the Potential Agency Impact N-rating (PAIN).<br/><br/>Potential Agency Impact N-rating (PAIN) levels are defined in VER-EVA-EPA (Estimate Potential Agency Impact) |
+| Persistently |  | Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.<br/><br/>The use of persistently indicates a process that may not always occur continuously (without interruption or gaps) or regularly (on a consistent, predictable basis) but will repeat frequently in cycles. It aligns generally with historical misuse of "continuous" in federal information security policies. |
+| Persistent FedRAMP Assessment | Assessment | Follow-on assessments of a cloud service offering focused on Key Security Indicators, coordinated by the provider with all necessary assessors, to maintain FedRAMP Certification or change its FedRAMP Certification class. |
+| Partially Mitigated Vulnerability | Vulnerability | A vulnerability where the likelihood or Potential Agency Impact N-rating has been reduced from the original evaluation but the risk of exploitation still exists and the vulnerability is still detected. |
+| Promptly |  | Without unnecessary delay.<br/><br/>The use of promptly in FedRAMP materials frames conveys a need for urgent action where the expected time frame will vary by circumstance but earlier action is more likely to improve security outcomes and increase the security posture of a cloud service offering. |
+| Provider | Stakeholder | The cloud service provider responsible for a cloud service offering in the context of FedRAMP Certification.<br/><br/>FedRAMP Consolidated Rules frequently refer to providers without using the full term "cloud service provider" or acronym "CSP". |
+| Quarterly Review | Certification | A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules. |
+| Regularly |  | Performing the activity on a consistent, predictable, and repeated basis, at set intervals, automatically if possible, following a documented plan. These intervals may vary as appropriate between different activities. |
+| Remediated Vulnerability | Vulnerability | A vulnerability that has been neutralized or eliminated and is no longer detected. |
+| Responsibly |  | In a way that shows that you have good judgment and the ability to act correctly and make decisions on your own.<br/><br/>Refrain from broadcasting any details that might assist adversaries in their endeavors, disclosing vulnerabilities prior to full remediation, or providing overly specific technical information that could potentially facilitate further compromise. |
+| Routine Recurring Change | Significant Changes | The type of significant change that regularly and routinely recurs as part of ongoing operations, vulnerability mitigation, or vulnerability remediation. |
+| Security Category |  | Has the meaning from NIST FIPS 199, which is "The characterization of information or an information system based on an assessment of the potential impact that a loss of confidentiality, integrity, or availability of such information or information system would have on organizational operations, organizational assets, or individuals." Security categories are often referred to as "impact levels" and include Low, Moderate, and High.<br/><br/>[NIST FIPS 199 Standards for Security Categorization of Federal Information and Information Systems](https://csrc.nist.gov/pubs/fips/199/final) |
+| Security Decision Record (SDR) |  | A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts. |
+| Significant Change | Significant Changes | Has the meaning given in NIST SP 800-37 Rev. 2 which is "a change that is likely to substantively affect the security or privacy posture of a system."<br/><br/>[NIST SP 800-37 Rev. 2](https://csrc.nist.gov/pubs/sp/800/37/r2/final) |
+| SHOULD | Force of the Rule | There may exist valid reasons in particular circumstances to ignore this rule, but the full implications must be understood and carefully weighed. Parties MUST address such rules in their security documentation by explaining their decisions about how they handle such rules.<br/><br/>This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies. |
+| SHOULD NOT | Force of the Rule | There may exist valid reasons in particular circumstances when the particular action is acceptable or even useful, but the full implications must be understood and carefully weighed. Parties MUST address such rules in their security documentation by explaining their decisions about how they handle such rules.<br/><br/>This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies. |
+| Top-Level Administrative Account | Accounts | The most privileged account with the highest level of access within a cloud service offering for a customer organization, typically with complete control over all aspects of the cloud service offering, including managing resources, users, access, privileges, and the account itself.<br/><br/>Any references to top-level administrative accounts in FedRAMP materials should be presumed to apply to top-level administrative roles or other similar capabilities that are used to assign top-level administrative account privileges. |
+| Third-Party Information Resource | Information Resource | Any information resource that is not entirely included in the Minimum Assessment Scope for the cloud service offering obtaining FedRAMP Certification. |
+| Trust Center |  | A secure repository or service used by cloud service providers to store and share FedRAMP Certification Data. Trust centers are the complete and definitive source for FedRAMP Certification Data and must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible.<br/><br/>In FedRAMP documentation, all references to trust centers indicate FedRAMP-compatible trust centers unless otherwise specified. |
+| Transformative Change | Significant Changes | The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth.<br/><br/>Transformative changes typically introduce major features or capabilities that may change how a customer uses the service (in whole or in part) and require extensive updates to security assessments, operational procedures, deployment plans, and documentation. |
+| Vulnerability Detection | Vulnerability | The systematic process of discovering and identifying security vulnerabilities in information resources through assessment, scanning, threat intelligence, vulnerability disclosure mechanisms, bug bounties, supply chain monitoring, and other capabilities. This process includes the initial discovery of a vulnerability's existence and the determination of affected information resources within a cloud service offering.<br/><br/>This definition applies to other forms such as "detect vulnerabilities" or simply "detection" / "detected" used in FedRAMP materials. |
+| Validation |  | Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.<br/><br/>This adapts the ISO conformity assessment concept of validation to the FedRAMP Certification context. |
+| Vulnerability Response | Vulnerability | The systematic process of tracking, evaluating, mitigating, monitoring, remediating, assessing exploitation, reporting, and otherwise managing detected vulnerabilities.<br/><br/>This definition applies to other forms such as "respond to vulnerabilities" or simply "response" / "responded" used in FedRAMP materials. |
+| Verification |  | Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.<br/><br/>This adapts the ISO conformity assessment concept of verification to the FedRAMP Certification context. |
+| Vulnerability | Vulnerability | Has the meaning given to "security vulnerability" in 6 USC § 650 (25), which is "any attribute of hardware, software, process, or procedure that could enable or facilitate the defeat of [...] management, operational, and technical controls used to protect against an unauthorized effort to adversely affect the confidentiality, integrity, and availability of an information system or its information." This includes gaps in Rev5 Controls and 20x Key Security Indicators, software vulnerabilities, misconfigurations, exposures, weak credentials, insecure services, and all other such potential weaknesses in protection (intentional or unintentional).<br/><br/>[6 USC § 650 (25)](https://www.govinfo.gov/app/details/USCODE-2024-title6/USCODE-2024-title6-chap1-subchapXVIII-sec650) |

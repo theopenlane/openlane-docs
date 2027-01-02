@@ -1,0 +1,93 @@
+---
+title: "KSI-CNA-ULN"
+description: "Using Logical Networking"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-ULN
+
+<ControlMeta
+  refCode={"KSI-CNA-ULN"}
+  name={"Using Logical Networking"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Logical networking and related capabilities are used and <Term t="persistently">persistently</Term> reviewed to enforce traffic flow controls.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI asks whether logical networking is actually enforcing traffic flow controls, port restriction, encryption in transit, flow visibility, and no public data paths. Four proof points:
+
+1. **Network rules restrict ports.** No security group, NSG, or firewall rule allows all ports or all protocols inbound.
+2. **Traffic flows are encrypted.** No plain-HTTP load balancer listeners; HTTPS-only and TLS 1.2 minimums on storage and app services; SSL required on databases; S3 policies that deny non-TLS requests.
+3. **Flows are observable.** VPC flow logs are enabled, you cannot enforce what you cannot see.
+4. **Storage is not a public network path.** S3 Block Public Access fully on, Azure public blob access off, GCS uniform bucket-level access.
+
+Every assertion here is scored per resource, one wide-open rule or one HTTP listener is an individually counted failure. The most common way CSPs fail it: a load balancer still serving a plain HTTP listener that was meant to be a redirect and never got converted.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **ELBv2**: every listener uses an encrypted protocol; any `HTTP` listener fails the load balancer. A load balancer with no listeners passes (nothing to protect).
+- **S3**: two assertions per bucket: the bucket policy contains a `Deny` statement on `aws:SecureTransport: false` (a bucket with no policy at all fails, no enforcement), and all four Block Public Access settings are enabled.
+- **VPC**: flow logs enabled per VPC.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+- **NSGs**: no `Allow`/`Inbound` rule with destination port range `*` or `0-65535`.
+- **App Service**: two assertions per app: HTTPS-only enforced, and minimum TLS version at least 1.2 (read from the app's configuration).
+- **Storage accounts**: three assertions per account: HTTPS-only traffic enforced, minimum TLS version at least `TLS1_2`, and public blob access not allowed.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Firewall rules**: no rule allowing all protocols or all ports.
+- **Cloud SQL**: SSL required per instance.
+- **Cloud Storage**: uniform bucket-level access per bucket (disables object-level public ACLs).
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing evidence shows every matched resource conforming, all of these signals are per-resource (no any-pass), and the score is passing resources over total evaluated resources:
+
+- `aws:security_groups`: no all-ports inbound rules per group.
+- `azure:network_security_groups`: no all-ports Allow rules per NSG.
+- `gcp:firewall_rules`: protocols/ports restricted per rule.
+- `aws:elbv2`: all listeners on encrypted protocols per load balancer.
+- `azure:app`: HTTPS-only and TLS 1.2 minimum per App Service (two assertions).
+- `azure:storage_accounts`: HTTPS-only, TLS 1.2 minimum, and no public blob access per account (three assertions).
+- `gcp:cloudsql`: SSL required per instance.
+- `aws:s3_buckets`: SecureTransport enforced in the bucket policy and Block Public Access fully enabled per bucket (two assertions).
+- `aws:vpc`: flow logs enabled per VPC.
+- `gcp:storage_buckets`: uniform bucket-level access per bucket.
+
+Evidence is refreshed on every connector scan; there is no manual-upload path for this KSI.
+
+## Common gaps
+
+1. **An all-ports rule.** Protocol `-1`, port range `0–65535`, destination port `*`, or a GCP allow entry with no port list, each is a per-resource failure on the segmentation leg.
+2. **A plain HTTP listener.** Load balancers still carrying an unencrypted `HTTP` listener fail even when the HTTPS listener next to it is perfect.
+3. **VPCs without flow logs.** No flow logs means no network visibility evidence for the CA-9 leg, a frequent gap in secondary regions.
+4. **Weak TLS floors.** Storage accounts or App Services accepting TLS below 1.2 fail their minimum-version assertions even with HTTPS-only turned on.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-12, AC-17(3), CA-9, SC-4, SC-7, SC-7(7), SC-8, SC-10

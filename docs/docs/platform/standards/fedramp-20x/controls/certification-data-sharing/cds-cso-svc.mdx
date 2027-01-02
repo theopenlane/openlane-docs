@@ -1,0 +1,41 @@
+---
+title: "CDS-CSO-SVC"
+description: "Public Service List"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-SVC
+
+<ControlMeta
+  refCode={"CDS-CSO-SVC"}
+  name={"Public Service List"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST publicly share a detailed list of specific services and their <Term t="security-category">security categories</Term> that are included in the <Term t="cloud-service-offering">cloud service offering</Term> using clear feature or service names that align with standard public marketing materials; this list MUST be complete enough for a potential customer to determine which services are and are not included in the FedRAMP <Term t="minimum-assessment-scope">Minimum Assessment Scope</Term> without requesting access to underlying FedRAMP <Term t="certification-data">Certification Data</Term>.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| URL to the human-readable data. |
+| URL to the machine-readable data (if applicable). |
+
+## Artifact schema
+
+- [FedRAMP Certification Package Overview (FRC-CSO-PKG)](https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json)
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Minimum Assessment Scope** - The boundary of the assessment and FedRAMP Certification for the cloud service offering, which effectively defines the cloud service offering itself for the purposes of a FedRAMP Certification Package; anything that is not entirely included in the Minimum Assessment Scope is a third-party information resource.
+- **Security Category** - Has the meaning from NIST FIPS 199, which is "The characterization of information or an information system based on an assessment of the potential impact that a loss of confidentiality, integrity, or availability of such information or information system would have on organizational operations, organizational assets, or individuals." Security categories are often referred to as "impact levels" and include Low, Moderate, and High.

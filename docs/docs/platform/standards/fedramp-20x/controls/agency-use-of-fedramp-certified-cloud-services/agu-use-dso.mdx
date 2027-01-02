@@ -1,0 +1,29 @@
+---
+title: "AGU-USE-DSO"
+description: "Designate Senior Official"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-DSO
+
+<ControlMeta
+  refCode={"AGU-USE-DSO"}
+  name={"Designate Senior Official"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"SHOULD"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Agencies SHOULD designate a federal senior information security official to review <Term t="ongoing-certification">Ongoing Certification</Term> Reports and represent the agency at <Term t="quarterly-review">Quarterly Reviews</Term> for <Term t="cloud-service-offering">cloud service offerings</Term> included in agency information systems.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

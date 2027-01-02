@@ -1,0 +1,28 @@
+---
+title: "CCM-QTR-NRD"
+description: "Next Review Date"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-QTR-NRD
+
+<ControlMeta
+  refCode={"CCM-QTR-NRD"}
+  name={"Next Review Date"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Quarterly Reviews"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST publicly supply the target date for their next <Term t="quarterly-review">Quarterly Review</Term> with other public FedRAMP <Term t="certification-data">Certification Data</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

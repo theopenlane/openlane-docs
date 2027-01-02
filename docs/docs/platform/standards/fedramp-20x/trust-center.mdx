@@ -1,0 +1,137 @@
+---
+title: FedRAMP-Compatible Trust Centers
+sidebar_label: Trust Center
+sidebar_position: 5
+description: What the FedRAMP Certification Data Sharing rules require of a FedRAMP-compatible trust center and what you must publish through it
+keywords:
+  - FedRAMP 20x
+  - FedRAMP-compatible trust center
+  - Certification Data Sharing
+  - CDS
+  - trust center
+  - Certification Data
+  - Certification Package
+tags:
+  - FedRAMP
+  - FedRAMP 20x
+  - trust center
+  - federal compliance
+  - compliance
+---
+
+# FedRAMP-compatible trust centers
+
+Under the FedRAMP Consolidated Rules for 2026 (CR26), a trust center is where FedRAMP and your agency customers get your Certification Data. FedRAMP defines it as the "complete and definitive source" for that data, which is a different job from the commercial trust page most teams run for sales reviews. The Certification Data Sharing ruleset (`CDS`) sets what the trust center must do and what you must put in it.
+
+Rule codes appear next to each requirement. The source text for each is in the [control inventory](./controls/index.mdx), and the figures here come from rules release CR26.v33.
+
+## Who must use one
+
+| | Class A | Class B | Class C |
+| --- | --- | --- | --- |
+| Use a FedRAMP-compatible trust center to store and share Certification Data (`CDS-CSO-UTC`) | MAY | MUST | MUST |
+| Rules for the trust center itself (`CDS-TRC`) | Do not apply | Apply | Apply |
+
+Class A providers may keep a basic trust center that is not FedRAMP-compatible. FedRAMP's note on the rule says some kind of trust center is still necessary and that emailing security materials back and forth is not an acceptable substitute.
+
+A trust center is FedRAMP-compatible when it follows the `CDS` rules. The rules let you choose the platform and describe no separate approval or listing step for a trust center product. Every `CDS-TRC` rule names providers as the affected party, so the obligation stays with you whichever product you use. Several of them ask for an artifact, such as the URL of your programmatic access documentation or an explanation of how FedRAMP can obtain the access inventory.
+
+## Who gets access
+
+The rules refer to _all necessary parties_. That always includes FedRAMP and every agency customer using the offering, and it can include others you have agreed to include, such as assessors or consultants. Potential agency customers "should also be included in most cases", though FedRAMP does not make that mandatory. Share the Certification Package with agencies when they ask (`CDS-UTC-AGA`, SHOULD).
+
+## What the trust center must do
+
+These rules apply to the trust center for Class B and Class C.
+
+| Requirement | Force | Rule |
+| --- | --- | --- |
+| Share Certification Data with all necessary parties without interruption | MUST | `CDS-TRC-USH` |
+| Provide documented programmatic access to all Certification Data, including human-readable materials | MUST | `CDS-TRC-PAC` |
+| Keep an inventory and history of federal agency users or systems with access, available to FedRAMP on request | MUST | `CDS-TRC-AAI` |
+| Log access to Certification Data and keep summaries of access for at least six months | MUST | `CDS-TRC-ACL` |
+| Do not require FedRAMP to accept any agreement to get access | MUST NOT | `CDS-TRC-NDA` |
+| Do not require federal agency representatives to accept an agreement on behalf of their agency | SHOULD NOT | `CDS-TRC-NAA` |
+| Make Certification Data available to view and download in human-readable and machine-readable formats | SHOULD | `CDS-TRC-HMR` |
+| Let necessary parties provision and manage access for their own users and services | SHOULD | `CDS-TRC-SSM` |
+
+### Without interruption
+
+FedRAMP's note on `CDS-TRC-USH` says parties should not have to request manual approval each time they need the data or go through a complicated process. The preferred design is on-demand, just-in-time access provisioning. A workflow where a person approves every download does not meet the rule.
+
+### Agreements and NDAs
+
+A trust center built for commercial buyers usually puts sensitive documents behind a non-disclosure agreement (NDA). `CDS-TRC-NDA` prohibits that for FedRAMP: no NDA, terms of service, license agreement, or other agreement accepted on behalf of the General Services Administration. FedRAMP added the rule on December 1, 2026.
+
+For agencies the force is SHOULD NOT, because an agreement is sometimes legally required or appropriate. FedRAMP's notes explain the reasoning: federal personnel cannot sign agreements on behalf of the government without review by counsel, and the Trade Secrets Act (18 U.S.C. § 1905) already prohibits the government from disclosing a company's sensitive information without authorization. FedRAMP adds that these notes are not legal advice.
+
+## What you must publish and share
+
+The provider rules apply to every class unless the table says otherwise.
+
+| Requirement | Class A | Class B and Class C | Rule |
+| --- | --- | --- | --- |
+| Publicly share up-to-date information about the offering, in human-readable and JSON formats | MUST | MUST, with two more items | `CDS-CSO-PUB` |
+| Publicly share a list of the specific services in the offering and their security categories | MUST | MUST | `CDS-CSO-SVC` |
+| Include the FedRAMP ID in all Certification Data | MUST | MUST | `CDS-CSO-FID` |
+| Make FedRAMP Certification Reports available, unmodified, within 2 weeks of receiving them | MUST | MUST | `CDS-CSO-FRC` |
+| Use automation to keep human-readable and machine-readable versions consistent | MUST | MUST | `CDS-CSO-CBF` |
+| Supply all relevant policies and procedures with an index in both formats | MUST | MUST | `CDS-CSO-IRP` |
+| Maintain a web service showing current and historical availability for at least the past 30 days | SHOULD | MUST | `CDS-CSO-AVR` |
+| Supply snapshots of Certification Data aligned to each Ongoing Certification Report | MAY | MUST | `CDS-CSO-HAD` |
+| Publish the target date of the next Ongoing Certification Report | MUST | MUST | `CCM-OCR-NRD` |
+| Publish the target date of the next Quarterly Review | Does not apply | MUST | `CCM-QTR-NRD` |
+
+### Public information
+
+`CDS-CSO-PUB` lists what the public page and its JSON counterpart contain, where available and applicable:
+
+* FedRAMP ID
+* Service model and deployment model
+* Business category
+* Unique Entity Identifier (UEI) number
+* Sales contact and security contact
+* Product website link and a link to the product logo
+* Overall service description
+* The public service list
+* An overview of the documentation you supply
+* A link to the trust center landing page, with instructions for getting access
+* The next Ongoing Certification Report date
+
+Class B and Class C add a link to your Secure Configuration Guidance and the name of your current FedRAMP Recognized independent assessment service.
+
+FedRAMP expects its own tools and agency tools to consume the JSON over the web, and recommends involving application engineers in how you serve it. The public service list must be complete enough that a prospective customer can tell which services are in scope without requesting access to anything.
+
+### Availability reporting
+
+The availability service must cover core services, include availability incidents, exist in human-readable and machine-readable forms, and stay reachable when the offering itself is down. FedRAMP notes that it may be separate from the trust center.
+
+### What to leave out
+
+Give agencies enough to make an authorization decision, and leave out detail that would likely help a threat actor (`CDS-CSO-RIS`). FedRAMP's examples of what to abstract are credentials, methodology detail that exposes weaknesses, and personal information about employees. The same note says this is not permission to omit accurate risk information, and that a provider should anticipate a breach of confidentiality of its Certification Data.
+
+You may share some or all of the package publicly when you judge that doing so will not likely harm the offering (`CDS-CSO-RPS`).
+
+## Moving a commercial trust center toward compatibility
+
+If you already run a trust center for commercial customers, the order below addresses the MUST rules first.
+
+1. Publish the `CDS-CSO-PUB` information and the service list on public pages.
+1. Decide which Certification Data can be public under `CDS-CSO-RPS` and `CDS-CSO-RIS`, and which needs controlled access.
+1. Remove any agreement from the access path FedRAMP uses, and review the path agencies use with counsel.
+1. Replace per-request manual approval for agencies with rules or just-in-time provisioning.
+1. Stand up the JSON output, programmatic access, access logging, and the availability service.
+1. Record how each rule is met, and each gap, in your Security Decision Record.
+
+You should end with a landing page that tells a federal reviewer how to get access, and an access path that does not ask them to sign anything.
+
+## Dates that apply
+
+For 20x, the `CDS` rules are effective July 4, 2026 for obtaining an initial certification and January 1, 2027 for maintaining one. FedRAMP lists a grace period that ends at the first FedRAMP independent assessment started after January 1, 2027. See the [roadmap](./roadmap.mdx) for the other CR26 dates.
+
+## Additional resources
+
+* [FedRAMP Certification Data Sharing rules](https://www.fedramp.gov/2026/reference/certification-data-sharing/)
+* [FedRAMP Collaborative Continuous Monitoring rules](https://www.fedramp.gov/2026/reference/collaborative-continuous-monitoring/)
+* [FedRAMP Definitions](https://www.fedramp.gov/2026/definitions/)
+* [Evidence readiness](./evidence-readiness.mdx) for the records the trust center shares

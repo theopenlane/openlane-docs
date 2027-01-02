@@ -1,0 +1,32 @@
+---
+title: "IVV-IAS-VEF"
+description: "Validate Effectiveness"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-IAS-VEF
+
+<ControlMeta
+  refCode={"IVV-IAS-VEF"}
+  name={"Validate Effectiveness"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Independent Assessor Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Assessors"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Assessors MUST <Term t="validation">validate</Term> the effectiveness of the implemented measures to ensure they have the intended outcome for meeting <Term t="fedramp-practices">FedRAMP Practices</Term>.
+
+</ControlMeta>
+
+## Guidance
+
+- This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots.
+
+## Defined terms
+
+- **FedRAMP Practices** - The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc. that are expected to be in place by FedRAMP to demonstrate that information resources are properly protected, expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.

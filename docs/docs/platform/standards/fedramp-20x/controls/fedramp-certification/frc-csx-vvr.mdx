@@ -1,0 +1,56 @@
+---
+title: "FRC-CSX-VVR"
+description: "Automated Verification and Validation of FedRAMP Rules"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-CSX-VVR
+
+<ControlMeta
+  refCode={"FRC-CSX-VVR"}
+  name={"Automated Verification and Validation of FedRAMP Rules"}
+  category={"FedRAMP Certification"}
+  subcategory={"20x-Specific Provider Responsibilities"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+/>
+
+## Statements
+
+- Providers SHOULD implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of the <Term t="security-decision-record">Security Decision Record</Term> for FedRAMP rules when applicable.
+
+## Class requirements
+
+<details>
+<summary>Class B</summary>
+
+Providers SHOULD implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of the <Term t="security-decision-record">Security Decision Record</Term> for FedRAMP rules when applicable.
+
+</details>
+
+<details>
+<summary>Class C</summary>
+
+Providers SHOULD implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of the <Term t="security-decision-record">Security Decision Record</Term> for FedRAMP rules when applicable.
+
+</details>
+
+<details>
+<summary>Class D</summary>
+
+Providers SHOULD implement automated methods to <Term t="persistently">persistently</Term> <Term t="verification">verify</Term> and <Term t="validation">validate</Term> the accuracy and completeness of the <Term t="security-decision-record">Security Decision Record</Term> for FedRAMP rules when applicable.
+
+</details>
+
+## Guidance
+
+- Different rules will be easy to automate for different providers, depending on the implementation, so FedRAMP generally leaves this implementation up to providers based on what makes the most sense for their own business and approach.
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+- **Security Decision Record (SDR)** - A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

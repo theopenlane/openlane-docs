@@ -1,0 +1,34 @@
+---
+title: "SCN-CSO-HIS"
+description: "Historical Notifications"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCN-CSO-HIS
+
+<ControlMeta
+  refCode={"SCN-CSO-HIS"}
+  name={"Historical Notifications"}
+  category={"Significant Change Notification"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST keep 12 months of historical <Term t="significant-change">Significant Change</Term> Notifications available with their FedRAMP <Term t="certification-data">Certification Data</Term>.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Explanation of how FedRAMP can obtain this information. |
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Significant Change** - Has the meaning given in NIST SP 800-37 Rev. 2 which is "a change that is likely to substantively affect the security or privacy posture of a system."

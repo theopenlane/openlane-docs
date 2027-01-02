@@ -1,0 +1,40 @@
+---
+title: "AFC-CSO-NOC"
+description: "Notification of Changes"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AFC-CSO-NOC
+
+<ControlMeta
+  refCode={"AFC-CSO-NOC"}
+  name={"Notification of Changes"}
+  category={"Addressing FedRAMP Communication"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST immediately notify FedRAMP of any changes to the email address for their <Term t="fedramp-security-inbox">FedRAMP Security Inbox</Term>.
+
+</ControlMeta>
+
+## Notifications
+
+| Party | Method | Target | Note |
+| --- | --- | --- | --- |
+| FedRAMP | update | CDS-CSO-PUB (Public Information) | FedRAMP will automatically update the FedRAMP Security Inbox using the information in CDS-CSO-PUB (Public Information) without any additional action needed by the provider. |
+| FedRAMP | form | [[CSPs] Security Inbox Email Change - Significant Change Notification](https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51829466938011) | This only applies if the FedRAMP Security Inbox is not publicly listed in CDS-CSO-PUB (Public Information)! Otherwise updating CDS-CSO-PUB (Public Information) is sufficient. |
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Process, manual or automated, to notify FedRAMP of changes in the FedRAMP Security Inbox |
+
+## Defined terms
+
+- **FedRAMP Security Inbox** - An email address that follows the FedRAMP Security Inbox rules.

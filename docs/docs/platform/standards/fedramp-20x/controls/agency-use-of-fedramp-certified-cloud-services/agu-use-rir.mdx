@@ -1,0 +1,29 @@
+---
+title: "AGU-USE-RIR"
+description: "Review All Information Resources"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-RIR
+
+<ControlMeta
+  refCode={"AGU-USE-RIR"}
+  name={"Review All Information Resources"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"SHOULD"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Agencies SHOULD consider <Term t="third-party-information-resource">third-party information resources</Term> used by the <Term t="cloud-service-offering">cloud service offering</Term> during initial and ongoing authorization activities.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Third-Party Information Resource** - Any information resource that is not entirely included in the Minimum Assessment Scope for the cloud service offering obtaining FedRAMP Certification.

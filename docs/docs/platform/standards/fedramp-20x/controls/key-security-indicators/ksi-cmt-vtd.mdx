@@ -1,0 +1,93 @@
+---
+title: "KSI-CMT-VTD"
+description: "Validating Throughout Deployment"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CMT-VTD
+
+<ControlMeta
+  refCode={"KSI-CMT-VTD"}
+  name={"Validating Throughout Deployment"}
+  category={"Key Security Indicators"}
+  subcategory={"Change Management"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+<Term t="persistently">Persistent</Term> testing and <Term t="validation">validation</Term> of changes throughout deployment is automated.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.
+
+## Plain English
+
+"Throughout deployment" is the operative phrase: validation has to be automated both before a change merges and after it is running. Four proof points:
+
+1. CI pipelines exist in version control, `.github/workflows/` on GitHub, `.gitlab-ci.yml` on GitLab, `bitbucket-pipelines.yml` on Bitbucket.
+2. Those pipelines actually run, recent workflow/pipeline executions, not dormant config committed a year ago.
+3. Those pipelines actually test, detectable test commands in the CI config, not just build-and-push steps.
+4. Validation continues after deploy: patch compliance and vulnerability scanning on running resources (AWS SSM Patch Manager, AWS Inspector), continuous posture and managed-config assessment (Azure Defender secure score, Azure VM Guest Configuration), and automated inventory tracking of resource changes (GCP Cloud Asset Inventory).
+
+The most common way CSPs fail it: CI exists but doesn't validate, a pipeline that lints and deploys proves automation, not testing. The "has tests" question is checked separately from "has CI" for exactly this reason.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+Two post-deploy signals prove that validation keeps running after changes ship.
+
+- **SSM Patch Manager** (`aws:ssm_patch_compliance`), every managed instance must be patch-compliant: no missing critical or security patches, no failed patch operations, managed by a patch baseline. Scored per instance, one non-compliant instance is a listed failure. When no instances are managed at all, the evidence is an explicit failing row with a reason, so the KSI does not false-pass on an unscanned environment.
+- **Inspector v2** (`aws:inspector`), satisfied by any one region where Inspector is enabled **and** actually covering more than zero resources. Enabled-but-covering-nothing fails. The evidence reports enabled scan types and active finding counts (critical/high), proving post-deploy CVE detection is live, CI tests catch issues before merge; Inspector catches vulnerabilities introduced into running resources after.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+Two signals prove continuous post-deploy assessment.
+
+- **Defender for Cloud secure score** (`azure:defender_secure_score`), every subscription must have an active Defender secure score. An unavailable score fails: it means the Defender assessment baseline is not running for that subscription. The evidence records the current/max score and percentage as continuous posture measurement.
+- **VM Guest Configuration** (`azure:vm_guest_config`), every VM with a Guest Configuration assignment must report Compliant. NonCompliant, NotAssigned, or missing assignments fail: managed configuration drift is not being detected and remediated on that VM.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+One signal.
+
+- **Cloud Asset Inventory** (`gcp:cloudasset`), satisfied by any one project where Cloud Asset Inventory is enabled **and** tracking more than zero assets. Enabled-but-tracking-nothing fails. This proves automated component-inventory updates: every resource change in the project is captured, the automation CM-8(1) asks for.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing automated evidence contains these signals (each row carries the `collected_at` timestamp of the most recent connector scan; no separate freshness gate applies):
+
+- `scm:ci_exists`: org-level, satisfied by any one connected SCM (GitHub, GitLab, or Bitbucket) that has CI configuration in version control; the evidence reports how many repos have CI out of the total.
+- `scm:ci_runs`: org-level: any SCM **that has CI config** shows recent pipeline/workflow runs. SCMs with no CI at all are filtered out of this signal so the missing-config failure isn't double-counted.
+- `scm:ci_has_tests`: org-level: any SCM-with-CI has test commands detected in its CI config. Same filter applies.
+- `aws:ssm_patch_compliance`: per managed instance, patch-compliant (see Implementation: AWS)
+- `aws:inspector`: any one region enabled and covering resources (see Implementation: AWS)
+- `azure:defender_secure_score`: per subscription, Defender secure score active (see Implementation: Azure)
+- `azure:vm_guest_config`: per VM, Guest Configuration assignment Compliant (see Implementation: Azure)
+- `gcp:cloudasset`: any one project with Cloud Asset Inventory enabled and tracking assets (see Implementation: GCP)
+
+## Common gaps
+
+1. **CI with no test step.** Pipelines that build, package, and deploy but contain no detectable test commands, `scm:ci_has_tests` fails even while `scm:ci_exists` passes.
+2. **Dormant pipelines.** CI config is committed but there are no recent runs, automated validation is configured, not executing.
+3. **Scanners that scan nothing.** AWS Inspector enabled but covering zero resources, or SSM Patch Manager with no managed instances, both are explicit failures, not silent passes.
+4. **Post-deploy drift unwatched on Azure.** VMs whose Guest Configuration assignment reports NonCompliant (or was never assigned), or subscriptions where the Defender secure score is unavailable because the assessment baseline isn't running.
+5. **Inventory blind spot on GCP.** Cloud Asset Inventory disabled, or enabled but tracking zero assets, resource changes aren't feeding any automated inventory.
+
+## References
+
+- NIST SP 800-53 Rev 5: CM-3, CM-3(2), CM-4(2), SI-2

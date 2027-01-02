@@ -1,0 +1,27 @@
+---
+title: "AFC-CSO-TFG"
+description: "Trust @fedramp.gov and @gsa.gov"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AFC-CSO-TFG
+
+<ControlMeta
+  refCode={"AFC-CSO-TFG"}
+  name={"Trust @fedramp.gov and @gsa.gov"}
+  category={"Addressing FedRAMP Communication"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST treat any email originating from an @fedramp.gov or @gsa.gov email address as if it was sent from FedRAMP by default; if such a message is confirmed to originate from someone other than FedRAMP then the <Term t="fedramp-security-inbox">FedRAMP Security Inbox</Term> rules no longer apply.
+
+</ControlMeta>
+
+## Defined terms
+
+- **FedRAMP Security Inbox** - An email address that follows the FedRAMP Security Inbox rules.

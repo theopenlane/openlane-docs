@@ -1,0 +1,38 @@
+---
+title: "AGU-USE-NPC"
+description: "Notify Provider of Concerns"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-USE-NPC
+
+<ControlMeta
+  refCode={"AGU-USE-NPC"}
+  name={"Notify Provider of Concerns"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"Use of FedRAMP Certifications"}
+  requirementLevel={"SHOULD"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Agencies SHOULD formally notify the cloud service provider if information presented in an <Term t="ongoing-certification-report">Ongoing Certification Report</Term>, <Term t="quarterly-review">Quarterly Review</Term>, or other FedRAMP <Term t="certification-data">Certification Data</Term> causes significant concerns for the authorizing official that would <Term t="likely">likely</Term> result in rescission of their Authorization to Operate.
+
+</ControlMeta>
+
+## Notifications
+
+| Party | Method | Target |
+| --- | --- | --- |
+| Provider | varies | varies by provider |
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **FedRAMP Certification Report** - A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.
+- **Likely** - A reasonable degree of probability based on context.
+- **Ongoing Certification** - The continued FedRAMP Certification of a cloud service offering based on the applicable FedRAMP Practices.
+- **Ongoing Certification Report (OCR)** - A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

@@ -1,0 +1,33 @@
+---
+title: "IVV-IAS-VIM"
+description: "Verify Implementation"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# IVV-IAS-VIM
+
+<ControlMeta
+  refCode={"IVV-IAS-VIM"}
+  name={"Verify Implementation"}
+  category={"Independent Verification and Validation"}
+  subcategory={"General Independent Assessor Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Assessors"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Assessors MUST <Term t="verification">verify</Term> that the measures implemented by the <Term t="cloud-service-offering">cloud service offering</Term> matches the measures they documented to meet <Term t="fedramp-practices">FedRAMP Practices</Term>.
+
+</ControlMeta>
+
+## Guidance
+
+- This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots.
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Practices** - The security measures, safeguards, precautions, procedures, activities, policies, capabilities, mechanisms, etc. that are expected to be in place by FedRAMP to demonstrate that information resources are properly protected, expressed in FedRAMP 20x Key Security Indicators or FedRAMP Rev5 Controls and supplemented by FedRAMP rules.
+- **Verification** - Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.

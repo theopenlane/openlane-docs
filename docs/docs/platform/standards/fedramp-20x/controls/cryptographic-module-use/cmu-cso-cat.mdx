@@ -1,0 +1,33 @@
+---
+title: "CMU-CSO-CAT"
+description: "Configuration of Agency Tenants"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CMU-CSO-CAT
+
+<ControlMeta
+  refCode={"CMU-CSO-CAT"}
+  name={"Configuration of Agency Tenants"}
+  category={"Cryptographic Module Use"}
+  subcategory={"Cloud Service Provider Responsibilities"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD configure agency tenants by default to use cryptographic services that use cryptographic modules or update streams of cryptographic modules with active validations under the NIST Cryptographic Module <Term t="validation">Validation</Term> Program when such modules are available.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| List of cryptographic modules used by default including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules. |
+
+## Defined terms
+
+- **Validation** - Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.

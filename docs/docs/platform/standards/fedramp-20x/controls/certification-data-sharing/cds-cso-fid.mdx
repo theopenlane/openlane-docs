@@ -1,0 +1,33 @@
+---
+title: "CDS-CSO-FID"
+description: "Always Include FedRAMP ID"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-FID
+
+<ControlMeta
+  refCode={"CDS-CSO-FID"}
+  name={"Always Include FedRAMP ID"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST always include the FedRAMP ID of the related <Term t="cloud-service-offering">cloud service offering</Term> in all FedRAMP <Term t="certification-data">Certification Data</Term> once assigned, including all reports, notifications, and other communication that results from FedRAMP rules.
+
+</ControlMeta>
+
+## Guidance
+
+- The FedRAMP ID is supplied by FedRAMP after a cloud service offering is registered to be listed on the FedRAMP Marketplace - providers will need to use a placeholder until the FedRAMP ID is assigned.
+- Many providers have multiple cloud service offerings or use internal names that don't align to public materials; using the FedRAMP ID ensures we can easily align the communication with a specific cloud service offering.
+
+## Defined terms
+
+- **Certification Data** - The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.

@@ -1,0 +1,94 @@
+---
+title: "KSI-CNA-RVP"
+description: "Reviewing Protections"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-RVP
+
+<ControlMeta
+  refCode={"KSI-CNA-RVP"}
+  name={"Reviewing Protections"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+The effectiveness of protection against denial of service attacks and other unwanted activity for <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term> is <Term t="persistently">persistently</Term> reviewed.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI is not just "do you have DDoS protection", it is "do you persistently review whether that protection works." It is a hybrid: automated signals prove the protections exist, and a human-produced artifact proves someone reviewed their effectiveness. Three proof points:
+
+1. **DoS and unwanted-traffic protections are actually deployed**: Shield and WAFv2 on AWS, WAF policies on Azure, Cloud Armor on GCP.
+2. **A network firewall or IDS backs them up**: AWS Network Firewall, Azure Firewall, or GCP Cloud IDS.
+3. **You can produce a recent review of effectiveness**: a penetration test, DDoS simulation report, WAF rule-tuning review, or equivalent, and it recurs: evidence older than 365 days fails.
+
+The most common way CSPs fail it: the protections exist and the dashboards are green, but nobody can produce a document showing the protections were ever reviewed for effectiveness. Tooling without review is only half this KSI.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+- **Shield**: at least one Shield protection active.
+- **WAFv2**: at least one web ACL configured (the traffic-filtering layer).
+- **Network Firewall**: a named Network Firewall deployment.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+- **WAF**: WAF/DDoS protection active in the subscription (Application Gateway WAF or Front Door WAF).
+- **Azure Firewall**: active in the subscription.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Cloud Armor**: security policies present in the project (the DDoS/WAF layer).
+- **Cloud IDS**: endpoints active in the project.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+A passing evidence package has two parts.
+
+Automated signals (all any-pass, one conforming resource satisfies each):
+
+- `aws:shield`: a Shield protection is active.
+- `aws:waf`: a WAFv2 web ACL is configured.
+- `azure:waf`: WAF/DDoS protection is active in the subscription.
+- `gcp:cloud_armor`: Cloud Armor DDoS/WAF protection exists in the project.
+- `aws:networkfirewall`: a Network Firewall is deployed.
+- `azure:firewall`: Azure Firewall is active.
+- `gcp:cloud_ids`: Cloud IDS is active.
+
+Manual evidence (always counted in the score, passing or not):
+
+- `manual:availability_protections_review`: your uploaded effectiveness review.
+
+Automated evidence refreshes on every connector scan; the manual review is the only part with an explicit freshness gate.
+
+## Common gaps
+
+1. **Stale review.** A pen test or DDoS simulation from two years ago fails the 365-day freshness check; "persistently" means a recurring cycle.
+2. **A connected cloud with no protection evidence.** AWS is fully covered but the Azure subscription has neither WAF nor Azure Firewall, that signal set stays failing.
+3. **WAF removed during a migration and never replaced.** The web ACL was deleted with the old load balancer; the any-pass signal quietly flips to failing at the next scan.
+
+## References
+
+- NIST SP 800-53 Rev 5: SC-5, SI-8, SI-8(2)

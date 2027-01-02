@@ -1,0 +1,38 @@
+---
+title: "AGU-AGC-NAI"
+description: "Notify Additional Information Requests"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# AGU-AGC-NAI
+
+<ControlMeta
+  refCode={"AGU-AGC-NAI"}
+  name={"Notify Additional Information Requests"}
+  category={"Agency Use of FedRAMP Certified Cloud Services"}
+  subcategory={"General Agency Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Agencies"]}
+  classRequirements={[{class: "A", applicable: true, level: "MUST"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Agencies MUST notify FedRAMP after requesting any additional information or materials from a <Term t="fedramp-certified">FedRAMP Certified</Term> <Term t="cloud-service-offering">cloud service offering</Term> beyond those required by FedRAMP.
+
+</ControlMeta>
+
+## Notifications
+
+| Party | Method | Target |
+| --- | --- | --- |
+| FedRAMP | form | [[For Agencies] Additional Information, Security Requirements, or Certification Change, or After Request Form](https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51822364715035) |
+
+## Guidance
+
+- Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a).
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **FedRAMP Certified** - The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.

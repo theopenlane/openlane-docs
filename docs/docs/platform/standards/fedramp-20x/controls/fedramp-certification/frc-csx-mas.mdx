@@ -1,0 +1,28 @@
+---
+title: "FRC-CSX-MAS"
+description: "Application within MAS"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# FRC-CSX-MAS
+
+<ControlMeta
+  refCode={"FRC-CSX-MAS"}
+  name={"Application within MAS"}
+  category={"FedRAMP Certification"}
+  subcategory={"20x-Specific Provider Responsibilities"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD apply ALL Key Security Indicators to ALL aspects of their <Term t="cloud-service-offering">cloud service offering</Term> that are within the FedRAMP <Term t="minimum-assessment-scope">Minimum Assessment Scope</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Minimum Assessment Scope** - The boundary of the assessment and FedRAMP Certification for the cloud service offering, which effectively defines the cloud service offering itself for the purposes of a FedRAMP Certification Package; anything that is not entirely included in the Minimum Assessment Scope is a third-party information resource.

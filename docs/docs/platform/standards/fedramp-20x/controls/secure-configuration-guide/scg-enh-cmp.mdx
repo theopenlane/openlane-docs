@@ -1,0 +1,34 @@
+---
+title: "SCG-ENH-CMP"
+description: "Comparison Capability"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCG-ENH-CMP
+
+<ControlMeta
+  refCode={"SCG-ENH-CMP"}
+  name={"Comparison Capability"}
+  category={"Secure Configuration Guide"}
+  subcategory={"Enhanced Capabilities"}
+  requirementLevel={"SHOULD"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "SHOULD"}, {class: "C", applicable: true, level: "SHOULD"}, {class: "D", applicable: true, level: "SHOULD"}]}
+>
+
+Providers SHOULD offer the capability to compare all current settings for <Term t="top-level-administrative-account">top-level administrative accounts</Term> and <Term t="privileged-account">privileged accounts</Term> to the recommended secure defaults.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| Explanation of how to access this information or explanation why this functionality is not available |
+
+## Defined terms
+
+- **Privileged Account** - An account with elevated privileges that enables administrative functions over some aspect of the cloud service offering that may affect the confidentiality, integrity, or availability of information beyond those given to normal users; levels of privilege may vary wildly.
+- **Top-Level Administrative Account** - The most privileged account with the highest level of access within a cloud service offering for a customer organization, typically with complete control over all aspects of the cloud service offering, including managing resources, users, access, privileges, and the account itself.

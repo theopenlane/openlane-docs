@@ -1,0 +1,109 @@
+---
+title: "KSI-CNA-IBP"
+description: "Implementing Best Practices"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-IBP
+
+<ControlMeta
+  refCode={"KSI-CNA-IBP"}
+  name={"Implementing Best Practices"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+The use and configuration of third-party <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term> is <Term t="persistently">persistently</Term> compared against the original provider's best practices and guidance.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+This KSI asks whether your use of third-party machine-based resources, in practice, your cloud services, is persistently compared against the provider's own best practices. Two proof points:
+
+1. **The provider's best-practice tooling is running.** AWS Security Hub, Well-Architected, and Trusted Advisor; Azure Defender for Cloud, Advisor, and Policy; GCP Security Command Center, Recommender, and Cloud Asset Inventory. These are the mechanisms each provider ships for exactly this comparison.
+2. **Your service configurations actually follow the provider's published guidance.** Public access blocked on storage, databases encrypted and private, IMDSv2 enforced, supported runtimes, TLS 1.2 minimums, purge protection on key vaults, the flagship recommendations from each provider's own baseline.
+
+The most common way CSPs fail it: the advisory tooling is enabled (so the dashboard looks green) but flagship misconfigurations remain in the estate, an S3 bucket missing Block Public Access settings, a Lambda on a deprecated runtime.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+Tool presence:
+
+- **Security Hub**: hub status must be `ACTIVE`.
+- **Well-Architected**: at least one registered workload.
+- **Trusted Advisor**: checks are available (requires a support plan that exposes them).
+
+- **S3**: all four Block Public Access settings enabled per bucket.
+- **RDS**: instances encrypted at rest and not publicly accessible.
+- **EC2**: instances require IMDSv2 (`http_tokens: required`).
+- **EKS**: clusters have private endpoint access enabled.
+- **GuardDuty**: a detector is enabled.
+- **VPC**: flow logs enabled.
+
+</TabItem>
+<TabItem value={"azure"} label={"Azure"}>
+
+Tool presence:
+
+- **Defender for Cloud**: active with a nonzero max secure score.
+- **Advisor**: accessible for the subscription.
+- **Azure Policy**: at least one assignment in enforcement mode (`Default`).
+
+- **Storage accounts**: HTTPS-only traffic enforced, and minimum TLS version at least `TLS1_2` (two separate assertions).
+- **SQL Server**: auditing enabled (at least one auditing policy in `Enabled` state).
+- **Key Vault**: purge protection enabled.
+- **AKS**: Kubernetes RBAC enabled.
+- **Virtual machines**: Trusted Launch secure boot enabled.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+Tool presence:
+
+- **Recommender**: accessible for the project.
+- **Security Command Center**: enabled.
+- **Cloud Asset Inventory**: accessible.
+
+- **Cloud SQL**: SSL required and no public IP assigned (two separate assertions).
+- **GKE**: private cluster (private endpoint enabled).
+- **Cloud Storage**: uniform bucket-level access.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing evidence combines tool-presence and service-configuration signals. Every signal here is any-pass, one conforming resource satisfies it, and each signal with evidence contributes one point to the score. Non-conforming resources are still individually listed so you see every improvement option.
+
+- AWS: `aws:securityhub`, `aws:wellarchitected`, `aws:trusted_advisor`, `aws:s3_buckets`, `aws:rds`, `aws:ec2_instances`, `aws:eks`, `aws:guardduty`, `aws:vpc`, `aws:lambda`
+- Azure: `azure:defender_secure_score`, `azure:advisor`, `azure:policy`, `azure:storage_accounts` (HTTPS-only and TLS 1.2 as separate assertions), `azure:sql`, `azure:key_vault`, `azure:aks`, `azure:vm`
+- GCP: `gcp:recommender`, `gcp:scc`, `gcp:cloudasset`, `gcp:cloudsql` (SSL and no-public-IP as separate assertions), `gcp:gke`, `gcp:storage_buckets`, `gcp:compute_instances`
+
+Evidence is refreshed on every connector scan; there is no manual-upload path for this KSI.
+
+## Common gaps
+
+1. **The provider's security service was never enabled.** No Security Hub, no Defender for Cloud, no SCC, the "persistent comparison" mechanism simply does not exist in the account.
+2. **Deprecated Lambda runtimes still deployed.** Functions on `python3.7`, `nodejs14.x`, `go1.x`, and similar runtimes no longer receive patches and fail the runtime assertion.
+3. **Storage accepting weak transport.** Azure storage accounts that permit TLS below 1.2 or non-HTTPS traffic fail two separate assertions.
+4. **EC2 fleet not enforcing IMDSv2.** Instances with `http_tokens` not set to `required` leave the metadata service open to SSRF-style credential theft.
+
+## References
+
+- NIST SP 800-53 Rev 5: AC-17(3), CM-2, PL-10

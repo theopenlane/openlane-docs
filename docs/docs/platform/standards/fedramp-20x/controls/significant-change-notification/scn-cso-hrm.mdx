@@ -1,0 +1,38 @@
+---
+title: "SCN-CSO-HRM"
+description: "Human and Machine-Readable Notifications"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCN-CSO-HRM
+
+<ControlMeta
+  refCode={"SCN-CSO-HRM"}
+  name={"Human and Machine-Readable Notifications"}
+  category={"Significant Change Notification"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MUST"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Providers MUST make ALL <Term t="significant-change">Significant Change</Term> Notifications and related audit records available in human-readable and JSON formats.
+
+</ControlMeta>
+
+## Evidence Requests
+
+| Description |
+| --- |
+| URL or explanation of how to request these materials. |
+| Explanation of how the provider decides whether or not to share these materials or other related policies. |
+
+## Artifact schema
+
+- [FedRAMP Significant Change Notifications Schema](https://fedramp.gov/schemas/fedramp-significant-change-notifications-schema-2026-06-24.json)
+
+## Defined terms
+
+- **Significant Change** - Has the meaning given in NIST SP 800-37 Rev. 2 which is "a change that is likely to substantively affect the security or privacy posture of a system."

@@ -1,0 +1,76 @@
+---
+title: "CDS-CSO-AVR"
+description: "Availability Reporting"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CDS-CSO-AVR
+
+<ControlMeta
+  refCode={"CDS-CSO-AVR"}
+  name={"Availability Reporting"}
+  category={"Certification Data Sharing"}
+  subcategory={"General Provider Responsibilities"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "SHOULD"}, {class: "B", applicable: true, level: "MUST"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+/>
+
+## Statements
+
+- Providers SHOULD maintain a web service, available to <Term t="all-necessary-parties">all necessary parties</Term>, that indicates current and historical availability of core services within the <Term t="cloud-service-offering">cloud service offering</Term> over at least the past 30 days, including availability <Term t="incident">incidents</Term>, in both human-readable and <Term t="machine-readable">machine-readable</Term> formats; this service SHOULD be available even if the primary cloud service offering is unavailable.
+- Providers MUST maintain a web service, available to <Term t="all-necessary-parties">all necessary parties</Term>, that indicates current and historical availability of core services within the <Term t="cloud-service-offering">cloud service offering</Term> over at least the past 30 days, including availability <Term t="incident">incidents</Term>, in both human-readable and <Term t="machine-readable">machine-readable</Term> formats; this service MUST be available even if the primary cloud service offering is unavailable.
+
+## Class requirements
+
+<details>
+<summary>Class A</summary>
+
+Providers SHOULD maintain a web service, available to <Term t="all-necessary-parties">all necessary parties</Term>, that indicates current and historical availability of core services within the <Term t="cloud-service-offering">cloud service offering</Term> over at least the past 30 days, including availability <Term t="incident">incidents</Term>, in both human-readable and <Term t="machine-readable">machine-readable</Term> formats; this service SHOULD be available even if the primary cloud service offering is unavailable.
+
+**Guidance**
+
+- This service may be separate from the trust center.
+
+</details>
+
+<details>
+<summary>Class B</summary>
+
+Providers MUST maintain a web service, available to <Term t="all-necessary-parties">all necessary parties</Term>, that indicates current and historical availability of core services within the <Term t="cloud-service-offering">cloud service offering</Term> over at least the past 30 days, including availability <Term t="incident">incidents</Term>, in both human-readable and <Term t="machine-readable">machine-readable</Term> formats; this service MUST be available even if the primary cloud service offering is unavailable.
+
+**Guidance**
+
+- This service may be separate from the trust center.
+
+</details>
+
+<details>
+<summary>Class C</summary>
+
+Providers MUST maintain a web service, available to <Term t="all-necessary-parties">all necessary parties</Term>, that indicates current and historical availability of core services within the <Term t="cloud-service-offering">cloud service offering</Term> over at least the past 30 days, including availability <Term t="incident">incidents</Term>, in both human-readable and <Term t="machine-readable">machine-readable</Term> formats; this service MUST be available even if the primary cloud service offering is unavailable.
+
+**Guidance**
+
+- This service may be separate from the trust center.
+
+</details>
+
+<details>
+<summary>Class D</summary>
+
+Providers MUST maintain a web service, available to <Term t="all-necessary-parties">all necessary parties</Term>, that indicates current and historical availability of core services within the <Term t="cloud-service-offering">cloud service offering</Term> over at least the past 30 days, including availability <Term t="incident">incidents</Term>, in both human-readable and <Term t="machine-readable">machine-readable</Term> formats; this service MUST be available even if the primary cloud service offering is unavailable.
+
+**Guidance**
+
+- This service may be separate from the trust center.
+
+</details>
+
+## Defined terms
+
+- **All Necessary Parties** - All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications. This always includes FedRAMP and any agency customer who is using the cloud service offering, but may include additional parties depending on agreements made by the cloud service provider (such as consultants or independent assessors). Potential agency customers or third-party cloud service providers should also be included in most cases but this is not a mandatory requirement under FedRAMP because the cloud service provider may choose who they wish to do business with.
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Incident** - Has the meaning given in 44 USC § 3552 (b)(2) which is "an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system; or (B) constitutes a violation or imminent threat of violation of law, security policies, security procedures, or acceptable use policies."
+- **Machine-Readable** - Has the meaning from 44 U.S. Code § 3502 (18) which is "the term "machine-readable", when used with respect to data, means data in a format that can be easily processed by a computer without human intervention while ensuring no semantic meaning is lost"

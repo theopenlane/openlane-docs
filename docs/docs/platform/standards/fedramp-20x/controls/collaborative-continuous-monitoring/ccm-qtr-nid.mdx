@@ -1,0 +1,29 @@
+---
+title: "CCM-QTR-NID"
+description: "No Irresponsible Disclosure"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# CCM-QTR-NID
+
+<ControlMeta
+  refCode={"CCM-QTR-NID"}
+  name={"No Irresponsible Disclosure"}
+  category={"Collaborative Continuous Monitoring"}
+  subcategory={"Quarterly Reviews"}
+  requirementLevel={"MUST NOT"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MUST NOT"}, {class: "C", applicable: true, level: "MUST NOT"}, {class: "D", applicable: true, level: "MUST NOT"}]}
+>
+
+Providers MUST NOT irresponsibly disclose sensitive information in a <Term t="quarterly-review">Quarterly Review</Term> that would <Term t="likely">likely</Term> have an adverse effect on the <Term t="cloud-service-offering">cloud service offering</Term>.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Cloud Service Offering** - A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.
+- **Likely** - A reasonable degree of probability based on context.
+- **Quarterly Review** - A regular synchronous meeting hosted by a FedRAMP Certified cloud service provider for agency customers, following FedRAMP Collaborative Continuous Monitoring rules.

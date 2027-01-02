@@ -1,0 +1,90 @@
+---
+title: "KSI-MLA-EVC"
+description: "Evaluating Configurations"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-MLA-EVC
+
+<ControlMeta
+  refCode={"KSI-MLA-EVC"}
+  name={"Evaluating Configurations"}
+  category={"Key Security Indicators"}
+  subcategory={"Monitoring, Logging, and Auditing"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+The configuration of <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term>, especially infrastructure as code, is <Term t="persistently">persistently</Term> evaluated and tested.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+You need to prove three things, continuously, and not just on paper:
+
+1. You have a documented configuration baseline for every in-scope resource.
+2. Your system actually checks live cloud configuration against that baseline on an ongoing basis (not "we'll look at this monthly").
+3. When configuration drifts from baseline, you detect it, alert a human, and remediate within a stated SLA, with an audit trail that proves all three steps happened.
+
+The most common reason 3PAOs reject evidence for this KSI: a CSP shows a configuration document but cannot produce the runtime detection signal. Documents alone do not satisfy this, you need a running detector with evidence of triggering and remediating drift.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"aws"} label={"AWS"}>
+
+The minimum viable architecture uses four AWS services. The Terraform in `implementations/aws/ksi-mla-evc/` deploys a complete reference implementation, it is standalone, you can `terraform plan` it against your own AWS account to see what is created.
+
+### Required services
+- **AWS Config**: configuration recording and rule evaluation
+- **AWS Config Rules**: the actual conformance checks (managed + custom)
+- **EventBridge + SNS**: drift detection alerting
+- **SSM Automation**: automated remediation runbooks
+
+### Caveats
+1. AWS Config **must be enabled in every region in your boundary**, not just primary. The most-cited gap on this KSI is "Config disabled in us-west-2 even though we said us-east-1 + us-west-2 are in scope."
+2. Config rule evaluations cost approximately $0.001 per evaluation. Budget impact becomes meaningful at thousands of resources × hundreds of rules × monthly evaluations.
+3. Remediation must be **provably automatic**. SSM Automation runbook execution generates audit-trail evidence; manual `kubectl apply` does not. The 3PAO will ask "show me the runbook that fired", if the answer is a Slack thread, this KSI fails.
+4. The "timely" requirement is not defined in the FRMR text. Industry norms: detect within 15 minutes, alert within 5 minutes of detection, remediate within 1 hour for high-severity. Document your SLA in the SSP; the 3PAO will hold you to it.
+5. Match the baseline in your SSP to the baseline deployed. Tie the baseline document to a git commit hash referenced from the SSP narrative.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+The OSCAL evidence package for KSI-MLA-EVC should include:
+
+- A `system-component` entry for each AWS Config recorder
+- An `implementation` block tying the recorder back to KSI-MLA-EVC by ID
+- Per-region status (active/inactive) for each recorder
+- A pointer to the audit log location where Config evaluation results land
+- Remediation runbook ARNs + recent execution timestamps
+
+See `implementations/aws/ksi-mla-evc/evidence/` for an annotated sample. (Phase 2 backlog: ship the annotated sample.)
+
+## Common gaps
+
+Drawn from real 3PAO findings (sanitized):
+
+1. **Config enabled in 3 of 4 in-scope regions.** Most common single finding. Always audit your boundary regions against your Config coverage.
+2. **Drift events generated, no SNS subscriber.** EventBridge fires the event but nobody is listening, no alerting evidence to produce.
+3. **Remediation triggered, no execution audit trail.** SSM Automation runbook ran but logs were rotated before evidence was captured. Set minimum 18-month retention with object-lock.
+4. **Baseline document version 2 in SSP, version 4 deployed.** The documented baseline drifts from the deployed baseline.
+5. **"Continuously" defined as "monthly" in the SSP.** "Continuously" in FedRAMP 20x means more frequent than review cadence. Industry safe definition: ≤ 24h detection latency.
+
+## References
+
+- AWS Config: https://aws.amazon.com/config/
+- NIST SP 800-53 Rev 5: AC-2, CM-2, CM-6, CM-7, SI-4

@@ -1,0 +1,191 @@
+---
+title: Download activity
+description: See what Openlane records each time a file is downloaded through a share link, and read it through the API
+sidebar_position: 3
+sidebar_label: Download activity
+keywords:
+  - share link activity
+  - download log
+  - access events
+  - share link audit
+  - revoke share link
+tags:
+  - data rooms
+  - share links
+  - audit
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Download activity
+
+Openlane writes one access event each time a file is downloaded through a share link, and keeps a running use count on the link. Together they tell you whether a link was used, how often, for which files, and from where.
+
+## What is recorded
+
+Each access event holds the following:
+
+* The share link the download came through
+* The file that was downloaded
+* The time of the download
+* The IP address the request came from
+* The user agent the browser or client reported
+
+The event is written in the same step that counts the download against the link, at the moment Openlane allows it and before the file is sent. An event therefore means a download was allowed and started. It does not confirm that the recipient received the whole file.
+
+## What is not recorded
+
+Access events cover downloads only. The following leave no access event:
+
+* Opening the share page
+* Requesting or entering a verification code
+* A download that was refused because the link was revoked, expired, out of downloads, or not verified
+
+Access events also carry no email address. On a link with several recipients, the log shows that a verified recipient downloaded a file, and it does not show which one. When you need to attribute downloads to one person, create a separate share link for each recipient.
+
+## Use count
+
+The use count on a share link is the number of downloads it has served, across all of its files. It goes up by one with every access event, and it is the number Openlane compares against the download cap. The count is updated in a way that keeps two downloads arriving at the same moment from both passing a cap that has room for one.
+
+## Where to read it
+
+You can read a share link's use count and access events in the console or through the API. Reading access events requires the Share Link Manager role or an organization owner or admin, the same as managing the link.
+
+## API examples
+
+The share URL is returned in the `url` field, and only to the member who created the link.
+
+### Create a share link
+
+<Tabs groupId="api-format" queryString>
+  <TabItem value="graphql" label="GraphQL">
+
+```graphql
+mutation {
+  createShareLink(
+    input: {
+      name: "Q3 audit evidence"
+      fileIDs: ["01J9FILE1111111111111111111", "01J9FILE2222222222222222222"]
+      expiresAt: "2027-01-15T00:00:00Z"
+      recipientEmails: ["auditor@example.com"]
+      maxUses: 10
+      notifyRecipients: true
+    }
+  ) {
+    shareLink {
+      id
+      url
+      expiresAt
+      landingPage
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="go-client" label="Go Client">
+
+```go
+name := "Q3 audit evidence"
+expiresAt := time.Now().Add(14 * 24 * time.Hour)
+maxUses := int64(10)
+
+resp, err := client.CreateShareLink(ctx, graphclient.CreateShareLinkInput{
+ Name:            &name,
+ FileIDs:         []string{"01J9FILE1111111111111111111", "01J9FILE2222222222222222222"},
+ ExpiresAt:       &expiresAt,
+ RecipientEmails: []string{"auditor@example.com"},
+ MaxUses:         &maxUses,
+})
+if err != nil {
+ return err
+}
+
+shareURL := resp.CreateShareLink.ShareLink.URL
+```
+
+  </TabItem>
+</Tabs>
+
+### List access events
+
+<Tabs groupId="api-format" queryString>
+  <TabItem value="graphql" label="GraphQL">
+
+```graphql
+query {
+  shareLink(id: "01J9SHARE111111111111111111") {
+    name
+    useCount
+    maxUses
+    expiresAt
+    revokedAt
+    shareLinkAccessEvents(first: 50, orderBy: { field: created_at, direction: DESC }) {
+      totalCount
+      edges {
+        node {
+          createdAt
+          fileID
+          ipAddress
+          userAgent
+        }
+      }
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="go-client" label="Go Client">
+
+```go
+resp, err := client.GetShareLinkByID(ctx, "01J9SHARE111111111111111111")
+if err != nil {
+ return err
+}
+
+fmt.Println("downloads:", resp.ShareLink.UseCount)
+
+for _, edge := range resp.ShareLink.ShareLinkAccessEvents.Edges {
+ fmt.Println(edge.Node.CreatedAt, edge.Node.FileID, edge.Node.IPAddress, edge.Node.UserAgent)
+}
+```
+
+  </TabItem>
+</Tabs>
+
+### Revoke a share link
+
+Revoke a link by setting the time it was revoked. Revocation cannot be undone.
+
+<Tabs groupId="api-format" queryString>
+  <TabItem value="graphql" label="GraphQL">
+
+```graphql
+mutation {
+  updateShareLink(
+    id: "01J9SHARE111111111111111111"
+    input: { revokedAt: "2026-12-16T15:00:00Z" }
+  ) {
+    shareLink {
+      id
+      revokedAt
+    }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="go-client" label="Go Client">
+
+```go
+now := time.Now()
+
+_, err := client.UpdateShareLink(ctx, "01J9SHARE111111111111111111", graphclient.UpdateShareLinkInput{
+ RevokedAt: &now,
+})
+```
+
+  </TabItem>
+</Tabs>

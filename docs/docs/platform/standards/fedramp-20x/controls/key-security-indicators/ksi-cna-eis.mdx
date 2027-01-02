@@ -1,0 +1,78 @@
+---
+title: "KSI-CNA-EIS"
+description: "Enforcing Intended State"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# KSI-CNA-EIS
+
+<ControlMeta
+  refCode={"KSI-CNA-EIS"}
+  name={"Enforcing Intended State"}
+  category={"Key Security Indicators"}
+  subcategory={"Cloud Native Architecture"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: true, level: "MAY"}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MUST"}, {class: "D", applicable: true, level: "MUST"}]}
+>
+
+Automated services are used to <Term t="persistently">persistently</Term> assess the security of all <Term t="machine-based">machine-based</Term> <Term t="information-resource">information resources</Term> and automatically enforce their intended operational state.
+
+</ControlMeta>
+
+## Defined terms
+
+- **Information Resource** - Has the meaning from 44 USC § 3502 (6): "information and related resources, such as personnel, equipment, funds, and information technology." This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.
+- **Machine-Based (Information Resources)** - Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.
+- **Persistently** - Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.
+
+## Plain English
+
+KSI-CNA-EIS (not to be confused with KSI-SVC-EIS, a different indicator) is about automated enforcement of intended state. What you need to show:
+
+1. **An automated service, not a human on a schedule, persistently assesses your machine-based resources.** Point-in-time audits and quarterly reviews do not qualify.
+2. **That service enforces (or at minimum detects departure from) the intended operational state:** AWS Config actively recording, Azure Policy assignments in enforcement mode, or GCP Security Command Center / Cloud Asset Inventory watching the project.
+
+One nuance worth knowing before you invest: in the upstream FRMR data this indicator's requirement varies by class, it is marked Optional for Class B and required as written for Class C. Check which class your offering targets before treating a gap here as blocking.
+
+The most common way CSPs fail it: the enforcement tooling is deployed in audit-only mode. Visibility without enforcement gives you a drift report, not an enforced intended state.
+
+## Implementation
+
+<Tabs groupId="implementation">
+<TabItem value={"azure"} label={"Azure"}>
+
+- **Azure Policy**: at least one policy assignment with `enforcementMode: Default`. Assignments in `DoNotEnforce` mode are audit-only and fail the condition.
+
+</TabItem>
+<TabItem value={"gcp"} label={"GCP"}>
+
+- **Security Command Center**: SCC enabled on the project (actively scanning project resources), or
+- **Cloud Asset Inventory**: CAI accessible for the project, accepted as an alternative because it proves configuration state is being monitored.
+
+</TabItem>
+</Tabs>
+
+## Evidence example
+
+Passing automated evidence contains one or more of these signals. Each is an any-pass check, one conforming resource satisfies the signal, and each signal with evidence contributes one point to the score:
+
+- `aws:config`: an AWS Config recorder is actively recording.
+- `azure:policy`: an Azure Policy assignment is in enforcement mode (`Default`).
+- `gcp:scc`: the GCP project has Security Command Center enabled.
+- `gcp:cloudasset`: the GCP project's Cloud Asset Inventory is accessible.
+
+Evidence is refreshed on every connector scan; there is no manual-upload path for this KSI.
+
+## Common gaps
+
+1. **Config recorder created once, then stopped.** The recorder object survives in the account, but `recording` is false, the assessor sees a disabled control.
+2. **Every Azure Policy assignment in `DoNotEnforce`.** Teams often stage policies in audit mode and never flip them; that fails this indicator's condition outright.
+3. **GCP project with neither SCC nor CAI reachable.** No automated assessment service means no evidence at all for that cloud.
+
+## References
+
+- NIST SP 800-53 Rev 5: CA-2(1), CA-7(1)

@@ -1,0 +1,35 @@
+---
+title: "SCN-CSO-EMG"
+description: "Emergency Changes"
+---
+
+import ControlMeta from '@site/src/components/ControlMeta';
+import Term from '@site/src/components/Term';
+
+# SCN-CSO-EMG
+
+<ControlMeta
+  refCode={"SCN-CSO-EMG"}
+  name={"Emergency Changes"}
+  category={"Significant Change Notification"}
+  subcategory={"General Provider Responsibilities"}
+  requirementLevel={"MAY"}
+  affects={["Providers"]}
+  classRequirements={[{class: "A", applicable: false, level: ""}, {class: "B", applicable: true, level: "MAY"}, {class: "C", applicable: true, level: "MAY"}, {class: "D", applicable: true, level: "MAY"}]}
+>
+
+Providers MAY execute <Term t="significant-change">significant changes</Term> (including <Term t="transformative-change">transformative changes</Term>) during an emergency or <Term t="incident">incident</Term> without following the Significant Change Notification rules in advance. In such emergencies, providers MUST follow all relevant procedures, notify <Term t="all-necessary-parties">all necessary parties</Term>, retroactively provide all Significant Change Notification materials, and complete appropriate assessment after the incident.
+
+</ControlMeta>
+
+## Guidance
+
+- Procedures for emergency changes should be documented in the FedRAMP Certification Package.
+
+## Defined terms
+
+- **All Necessary Parties** - All entities whose interests are affected directly by activity related to a specific cloud service offering in the context of FedRAMP Certifications. This always includes FedRAMP and any agency customer who is using the cloud service offering, but may include additional parties depending on agreements made by the cloud service provider (such as consultants or independent assessors). Potential agency customers or third-party cloud service providers should also be included in most cases but this is not a mandatory requirement under FedRAMP because the cloud service provider may choose who they wish to do business with.
+- **Certification Package** - Has meaning from 44 USC § 3607 (b)(8) given to "authorization package", which is "the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP."
+- **Incident** - Has the meaning given in 44 USC § 3552 (b)(2) which is "an occurrence that (A) actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system; or (B) constitutes a violation or imminent threat of violation of law, security policies, security procedures, or acceptable use policies."
+- **Significant Change** - Has the meaning given in NIST SP 800-37 Rev. 2 which is "a change that is likely to substantively affect the security or privacy posture of a system."
+- **Transformative Change** - The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth.
