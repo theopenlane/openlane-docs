@@ -10,7 +10,7 @@ require (
 	github.com/cenkalti/backoff/v7 v7.0.3
 	github.com/googleapis/gax-go/v2 v2.27.1
 	github.com/rs/zerolog v1.36.0
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.17.1
 	google.golang.org/api v0.319.0
 )
 
