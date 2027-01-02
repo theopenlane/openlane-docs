@@ -9,7 +9,7 @@ require (
 	github.com/PuerkitoBio/goquery v1.14.0
 	github.com/cenkalti/backoff/v7 v7.0.3
 	github.com/googleapis/gax-go/v2 v2.27.1
-	github.com/rs/zerolog v1.35.1
+	github.com/rs/zerolog v1.36.0
 	github.com/urfave/cli/v3 v3.14.0
 	google.golang.org/api v0.319.0
 )
@@ -38,7 +38,7 @@ require (
 	github.com/google/s2a-go v0.1.11 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
-	github.com/mattn/go-colorable v0.1.14 // indirect
+	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect
 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
 	github.com/spiffe/go-spiffe/v2 v2.8.2 // indirect
