@@ -319,7 +319,7 @@ html[data-theme='light'] body .scalar-api-reference {
 
 /* the "Powered by Scalar" sidebar-footer link is a hardcoded slot fallback
    with no config flag to disable it */
-.scalar-api-reference a[href="https://www.scalar.com"] {
+.scalar-api-reference a[href^="https://scalar.com/?utm_source=powered-by"] {
   display: none;
 }
 

@@ -21,6 +21,25 @@ be certain to follow the documented [style guide](docs/docs/developers/contribut
 * Ensure your added section fits logically into the left hand nav ordering and/or adjust the ordering appropriately
 * Use the provided Taskfile and automation to locally render / view your changes prior to creating a PR
 
+## Deployment
+
+The site is a static Docusaurus build served by the `openlane-docs` Cloudflare Worker, configured in [`docs/wrangler.jsonc`](docs/wrangler.jsonc).
+Cloudflare's Git integration builds it with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `docs` |
+| Production branch | `main` |
+| Build command | `bun run build:cloudflare` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
+| Build variable | `PIRSCH_KEY` |
+
+The build command fetches the full git history first, because the "Last updated" line on each page comes from it.
+Pull requests get a `workers.dev` preview URL. The production hostname is managed in the Cloudflare dashboard, not in `wrangler.jsonc`. Response headers live in [`docs/static/_headers`](docs/static/_headers).
+
+To serve a build locally the way Cloudflare does, run `task build` and then `task preview`.
+
 ## Console docs corpus
 
 The in-context docs in the Openlane console are answered from a Vertex AI RAG corpus built from this site.
@@ -33,9 +52,10 @@ Tagging a release in GitHub runs the `publish docs RAG corpus` step in the [pipe
 It authenticates to GCP with workload identity federation, builds and verifies a new corpus, and posts the new corpus ID to Slack.
 The GCP project, bucket, and workload identity settings come from the `GCP_WIF_AUDIENCE`, `GCP_WIF_SERVICE_ACCOUNT`, `GCP_PROJECT`, and `CORPUS_BUCKET` Buildkite secrets.
 
-Once the message arrives, set `GOOGLE_DOCS_RAG_CORPUS_ID` in Vercel to the new ID and redeploy the console. To roll back, set it to the previous ID.
+Once the message arrives, open the `openlane-ui` Worker in Cloudflare and go to Settings > Builds > Variables and secrets.
+Set `GOOGLE_DOCS_RAG_CORPUS_ID` to the new ID, then start a new build of the console. To roll back, set the previous ID and build again.
 
-Old corpora are never deleted automatically. After Vercel points at the new ID, run `task corpus-prune` to keep the 3 newest release corpora (`openlane-docs-v*`)
+Old corpora are never deleted automatically. After the console points at the new ID, run `task corpus-prune` to keep the 3 newest release corpora (`openlane-docs-v*`)
 and delete the rest. Preview it first with `task corpus-prune -- --dry-run`.
 
 ### Running it locally

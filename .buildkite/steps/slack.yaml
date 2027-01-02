@@ -14,8 +14,8 @@ steps:
             *Build:* ${BUILDKITE_BUILD_URL}
 
             *To make it live in the console:*
-            1. In Vercel, set `GOOGLE_DOCS_RAG_CORPUS_ID` to `[corpusID]`
-            2. Redeploy the console and check the in-context docs answer
+            1. In Cloudflare, open the `openlane-ui` Worker > Settings > Builds > Variables and secrets, and set `GOOGLE_DOCS_RAG_CORPUS_ID` to `[corpusID]`
+            2. Start a new build of the console and check the in-context docs answer
             3. Run `task corpus-prune` from openlane-docs to delete old release corpora
 
-            The console keeps using the previous corpus until step 1 is done. To roll back, set the previous ID.
+            The console keeps using the previous corpus until step 2 is done. To roll back, set the previous ID.

@@ -55,7 +55,7 @@ steps:
       task corpus-verify CORPUS="$$corpusID"
 
       echo "--- notifying slack"
-      buildkite-agent annotate --style success "Docs corpus for \`$$tag\`: set \`GOOGLE_DOCS_RAG_CORPUS_ID=$$corpusID\` in Vercel"
+      buildkite-agent annotate --style success "Docs corpus for \`$$tag\`: set \`GOOGLE_DOCS_RAG_CORPUS_ID=$$corpusID\` in the build variables of the openlane-ui Worker in Cloudflare"
       sed -e "s|\[tag\]|$$tag|g" -e "s|\[corpusID\]|$$corpusID|g" .buildkite/steps/slack.yaml | buildkite-agent pipeline upload
 
   - label: ":docusaurus: generate branch changes"

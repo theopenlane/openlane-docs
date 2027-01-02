@@ -33,5 +33,6 @@ else
 fi
 
 rm -rf static/scalar
-cp -R node_modules/@scalar/api-reference/dist/browser static/scalar
+mkdir -p static/scalar
+cp node_modules/@scalar/api-reference/dist/browser/standalone.js static/scalar/
 echo "api-reference-assets: copied Scalar renderer to static/scalar"
