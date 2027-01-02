@@ -858,6 +858,7 @@
  "transformative-change": {
   "term": "Transformative Change",
   "def": "The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth. Defined by FedRAMP 20x (FRD-TRF)."
+ },
  "user-entity": {
   "term": "User Entity",
   "def": "An organization that uses the services of a service organization. In a SOC 2 report, the user entities are the customers of the company being audited. A user entity runs the complementary user entity controls that the report lists."
